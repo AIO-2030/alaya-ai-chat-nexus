@@ -37,12 +37,12 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
 
       case 'audio':
         return (
-          <div className="flex items-center gap-3 p-4 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
-            <div className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center">
-              <Play className="h-5 w-5 text-white" />
+          <div className="flex items-center gap-3 p-4 bg-secondary/40 backdrop-blur-sm rounded-xl border border-border">
+            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+              <Play className="h-5 w-5 text-primary-foreground" />
             </div>
             <div className="flex-1">
-              <span className="text-sm font-medium text-white">Audio message</span>
+              <span className="text-sm font-medium text-foreground">Audio message</span>
               {message.metadata?.audioUrl && (
                 <audio controls className="mt-2 w-full max-w-xs">
                   <source src={message.metadata.audioUrl} type="audio/webm" />
@@ -56,12 +56,12 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
         return (
           <div className="max-w-md">
             {message.metadata?.videoUrl && (
-              <video controls className="w-full rounded-xl border border-white/10">
+              <video controls className="w-full rounded-xl border border-border">
                 <source src={message.metadata.videoUrl} type="video/mp4" />
               </video>
             )}
             {message.content && (
-              <p className="mt-3 text-sm text-white/80">{message.content}</p>
+              <p className="mt-3 text-sm text-foreground/80">{message.content}</p>
             )}
           </div>
         );
@@ -69,24 +69,24 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
       case 'file':
         return (
           <div className="space-y-3">
-            <div className="flex items-center gap-3 p-4 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
-              <div className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center">
-                <Download className="h-5 w-5 text-white" />
+            <div className="flex items-center gap-3 p-4 bg-secondary/40 backdrop-blur-sm rounded-xl border border-border">
+              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                <Download className="h-5 w-5 text-primary-foreground" />
               </div>
               <div className="flex-1">
-                <div className="text-sm font-medium text-white">
+                <div className="text-sm font-medium text-foreground">
                   {message.metadata?.fileName || 'File'}
                 </div>
-                <div className="text-xs text-white/60">
+                <div className="text-xs text-muted-foreground">
                   {((message.metadata?.fileSize || 0) / 1024 / 1024).toFixed(2)} MB
                 </div>
               </div>
-              <Button size="sm" variant="outline" className="bg-white/10 border-white/20 text-white/80 hover:bg-white/20">
+              <Button size="sm" variant="outline" className="bg-secondary/60 border-border text-foreground/80 hover:bg-secondary/80">
                 Download
               </Button>
             </div>
             {message.content && (
-              <p className="text-sm text-white/80">{message.content}</p>
+              <p className="text-sm text-foreground/80">{message.content}</p>
             )}
           </div>
         );
@@ -94,21 +94,21 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
       default:
         return (
           <div className="space-y-3">
-            <div className="prose prose-sm prose-invert max-w-none">
-              <p className="whitespace-pre-wrap text-white/90 leading-relaxed">{message.content}</p>
+            <div className="prose prose-sm max-w-none text-inherit prose-p:text-inherit prose-strong:text-inherit">
+              <p className="whitespace-pre-wrap text-foreground/90 leading-relaxed">{message.content}</p>
             </div>
             
             {message.metadata?.alignmentExplanation && (
-              <div className="mt-4 p-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-xl border border-blue-400/20 backdrop-blur-sm">
+              <div className="mt-4 p-4 bg-secondary rounded-xl border border-border">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Info className="h-4 w-4 text-white" />
+                  <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                    <Info className="h-4 w-4 text-primary-foreground" />
                   </div>
                   <div className="flex-1">
-                    <h5 className="text-sm font-semibold text-blue-300 mb-2">
+                    <h5 className="text-sm font-semibold text-brand-600 mb-2">
                       Alignment Analysis
                     </h5>
-                    <p className="text-sm text-blue-200/80 leading-relaxed">
+                    <p className="text-sm text-brand-600/80 leading-relaxed">
                       {message.metadata.alignmentExplanation}
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   if (isSystem) {
     return (
       <div className={`flex justify-center mb-6 ${className}`}>
-        <div className="px-4 py-2 bg-white/5 backdrop-blur-sm rounded-full text-sm text-white/60 border border-white/10">
+        <div className="px-4 py-2 bg-secondary/40 backdrop-blur-sm rounded-full text-sm text-muted-foreground border border-border">
           {message.content}
         </div>
       </div>
@@ -134,23 +134,23 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-6 ${className}`}>
       <div className="flex items-start gap-3 max-w-[75%]">
         {!isUser && (
-          <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-            <Bot className="h-4 w-4 text-white" />
+          <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1 text-secondary-foreground">
+            <Bot className="h-4 w-4" />
           </div>
         )}
         
         <div
           className={`
-            px-5 py-4 rounded-2xl backdrop-blur-sm
+            px-5 py-4 rounded-2xl shadow-sm
             ${isUser
-              ? 'bg-gradient-to-r from-cyan-400/20 to-purple-400/20 border border-cyan-400/30 rounded-br-md text-white'
-              : 'bg-white/5 border border-white/10 rounded-bl-md text-white/90'
+              ? 'bg-primary border border-primary rounded-br-md text-primary-foreground'
+              : 'bg-warm-200 border border-warm-300 rounded-bl-md text-brand-900'
             }
           `}
         >
           {renderContent()}
           
-          <div className={`text-xs mt-3 flex items-center gap-2 ${isUser ? 'text-white/60' : 'text-white/40'}`}>
+          <div className={`text-xs mt-3 flex items-center gap-2 ${isUser ? 'text-primary-foreground/80' : 'text-brand-700'}`}>
             <span>
               {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </span>
@@ -164,8 +164,8 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
         </div>
 
         {isUser && (
-          <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-            <User className="h-4 w-4 text-white" />
+          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+            <User className="h-4 w-4 text-primary-foreground" />
           </div>
         )}
       </div>

@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -85,16 +86,15 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
   };
 
   return (
-    <div className={onClose ? "" : "min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900"}>
-      {!onClose && <div className="absolute inset-0 bg-black/20"></div>}
+    <div className={onClose ? "" : "min-h-screen flex items-center justify-center bg-background"}>
       
-      <Card className="relative w-full max-w-md mx-4 bg-white/10 backdrop-blur-lg border-white/20">
+      <Card className="relative w-full max-w-md mx-4 bg-card border-border shadow-xl">
         {onClose && (
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="absolute right-2 top-2 text-white/70 hover:text-white hover:bg-white/10 z-10"
+            className="absolute right-2 top-2 text-foreground/70 hover:text-foreground hover:bg-secondary/60 z-10"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -104,7 +104,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           variant="ghost"
           size="sm"
           onClick={onBackToLogin}
-          className="absolute left-2 top-2 text-white/70 hover:text-white hover:bg-white/10"
+          className="absolute left-2 top-2 text-foreground/70 hover:text-foreground hover:bg-secondary/60"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
           {t('register.backToLogin') || 'Back'}
@@ -121,10 +121,10 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
               }}
             />
           </div>
-          <CardTitle className="text-2xl font-bold text-white">
+          <CardTitle className="text-2xl font-bold text-foreground">
             {t('register.title') || 'Create Account'}
           </CardTitle>
-          <CardDescription className="text-gray-300">
+          <CardDescription className="text-muted-foreground">
             {t('register.subtitle') || 'Join Univoice community'}
           </CardDescription>
         </CardHeader>
@@ -133,11 +133,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Nickname Field */}
             <div className="space-y-2">
-              <Label htmlFor="nickname" className="text-white">
+              <Label htmlFor="nickname" className="text-foreground">
                 {t('register.nickname') || 'Nickname'}
               </Label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="nickname"
                   type="text"
@@ -145,18 +145,18 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
                   value={nickname}
                   onChange={(e) => setNickname(e.target.value)}
                   disabled={loading}
-                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="pl-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground"
                 />
               </div>
             </div>
 
             {/* Email Field */}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-white">
+              <Label htmlFor="email" className="text-foreground">
                 {t('register.email') || 'Email'}
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
@@ -164,18 +164,18 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={loading}
-                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="pl-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-white">
+              <Label htmlFor="password" className="text-foreground">
                 {t('register.password') || 'Password'}
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -183,12 +183,12 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
-                  className="pl-10 pr-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="pl-10 pr-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -197,11 +197,11 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
             {/* Confirm Password Field */}
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword" className="text-white">
+              <Label htmlFor="confirmPassword" className="text-foreground">
                 {t('register.confirmPassword') || 'Confirm Password'}
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
@@ -209,12 +209,12 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   disabled={loading}
-                  className="pl-10 pr-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="pl-10 pr-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
                   {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -223,8 +223,8 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 rounded-md bg-red-500/20 border border-red-500/50">
-                <p className="text-sm text-red-200">{error}</p>
+              <div role="alert" className={`p-3 rounded-md border ${errorStyles.message}`}>
+                <p className={`text-sm ${errorStyles.text}`}>{error}</p>
               </div>
             )}
 
@@ -232,13 +232,13 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white font-semibold"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
             >
               {loading ? (t('register.registering') || 'Creating account...') : (t('register.submit') || 'Create Account')}
             </Button>
           </form>
           
-          <p className="text-xs text-gray-400 text-center mt-6">
+          <p className="text-xs text-muted-foreground text-center mt-6">
             {t('register.terms') || 'By registering, you agree to our Terms of Service and Privacy Policy'}
           </p>
         </CardContent>

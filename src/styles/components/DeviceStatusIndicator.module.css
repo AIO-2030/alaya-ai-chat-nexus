@@ -1,0 +1,16 @@
+.status {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-full);
+  background: var(--device-card-bg);
+  color: var(--color-text-primary);
+}
+.connected { color: var(--status-success); }
+.error {
+  composes: message from "./ErrorMessage.module.css";
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-lg);
+
+
+}

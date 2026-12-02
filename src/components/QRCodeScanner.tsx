@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useRef, useEffect, useState } from 'react';
 import { QrCode, X, AlertCircle, CheckCircle, Camera, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -238,19 +239,19 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
   // Show mode selection if no mode is selected
   if (!scanMode) {
     return (
-      <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-slate-900 border border-white/20 rounded-2xl max-w-md w-full shadow-2xl" style={{ WebkitFontSmoothing: 'antialiased' }}>
+      <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="bg-background border border-border rounded-2xl max-w-md w-full shadow-2xl" style={{ WebkitFontSmoothing: 'antialiased' }}>
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-white/20">
+          <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="flex items-center gap-3">
-              <QrCode className="h-5 w-5 text-cyan-400" />
-              <h3 className="text-white font-semibold text-base" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.scanQRCode')}</h3>
+              <QrCode className="h-5 w-5 text-brand-600" />
+              <h3 className="text-foreground font-semibold text-base" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.scanQRCode')}</h3>
             </div>
             <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="text-white/90 hover:text-white hover:bg-white/20"
+              className="text-foreground/90 hover:text-foreground hover:bg-secondary/80"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -258,20 +259,20 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
 
           {/* Mode Selection */}
           <div className="p-6">
-            <p className="text-white text-sm mb-4 text-center font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
+            <p className="text-foreground text-sm mb-4 text-center font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
               {t('common.selectScanMode')}
             </p>
             <div className="flex flex-col gap-3">
               <Button
                 onClick={() => setScanMode('file')}
-                className="w-full bg-[#1E3A5F] hover:bg-[#4A2C5A] text-white border-2 border-white/20 hover:border-white/30 h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground border-2 border-border hover:border-border h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
               >
                 <ImageIcon className="h-5 w-5" />
                 <span>{t('common.selectFromGallery')}</span>
               </Button>
               <Button
                 onClick={() => setScanMode('camera')}
-                className="w-full bg-[#4A2C5A] hover:bg-[#1E3A5F] text-white border-2 border-white/20 hover:border-white/30 h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                className="w-full bg-secondary hover:bg-primary text-primary-foreground border-2 border-border hover:border-border h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
               >
                 <Camera className="h-5 w-5" />
                 <span>{t('common.useCameraScan')}</span>
@@ -284,13 +285,13 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-white/20 rounded-2xl max-w-md w-full shadow-2xl" style={{ WebkitFontSmoothing: 'antialiased' }}>
+    <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-background border border-border rounded-2xl max-w-md w-full shadow-2xl" style={{ WebkitFontSmoothing: 'antialiased' }}>
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-white/20">
+        <div className="flex items-center justify-between p-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <QrCode className="h-5 w-5 text-cyan-400" />
-            <h3 className="text-white font-semibold text-base" style={{ WebkitFontSmoothing: 'antialiased' }}>
+            <QrCode className="h-5 w-5 text-brand-600" />
+            <h3 className="text-foreground font-semibold text-base" style={{ WebkitFontSmoothing: 'antialiased' }}>
               {scanMode === 'camera' ? t('common.cameraScan') : t('common.imageRecognition')}
             </h3>
           </div>
@@ -304,7 +305,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
                 setError(null);
                 setSelectedFile(null);
               }}
-              className="text-white/90 hover:text-white hover:bg-white/20"
+              className="text-foreground/90 hover:text-foreground hover:bg-secondary/80"
               title={t('common.switchMode')}
             >
               <X className="h-4 w-4" />
@@ -313,7 +314,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="text-white/90 hover:text-white hover:bg-white/20"
+              className="text-foreground/90 hover:text-foreground hover:bg-secondary/80"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -339,7 +340,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
             <div className="mb-4">
               <Button
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full bg-[#1E3A5F] hover:bg-[#4A2C5A] text-white border-2 border-white/20 hover:border-white/30 h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground border-2 border-border hover:border-border h-12 flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
               >
                 <ImageIcon className="h-5 w-5" />
                 <span>{t('common.selectImage')}</span>
@@ -348,15 +349,15 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
           )}
 
           {scanMode === 'file' && selectedFile && (
-            <div className="mb-4 p-3 bg-white/10 rounded-lg border border-white/10">
-              <p className="text-white text-sm mb-2 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.fileSelected')}</p>
-              <p className="text-white/90 text-sm truncate" style={{ WebkitFontSmoothing: 'antialiased' }}>{selectedFile.name}</p>
+            <div className="mb-4 p-3 bg-secondary/60 rounded-lg border border-border">
+              <p className="text-foreground text-sm mb-2 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.fileSelected')}</p>
+              <p className="text-foreground/90 text-sm truncate" style={{ WebkitFontSmoothing: 'antialiased' }}>{selectedFile.name}</p>
             </div>
           )}
 
           {scanMode === 'camera' && (
             <>
-          <div className="relative bg-black rounded-lg overflow-hidden mb-4">
+          <div className="relative bg-background rounded-lg overflow-hidden mb-4">
             <video
               ref={videoRef}
               className="w-full h-64 object-cover"
@@ -366,18 +367,18 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
             
             {/* Overlay */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-48 h-48 border-2 border-cyan-400 rounded-lg relative">
-                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-cyan-400 rounded-tl-lg"></div>
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-cyan-400 rounded-tr-lg"></div>
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-cyan-400 rounded-bl-lg"></div>
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-cyan-400 rounded-br-lg"></div>
+              <div className="w-48 h-48 border-2 border-brand-500 rounded-lg relative">
+                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-brand-500 rounded-tl-lg"></div>
+                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-brand-500 rounded-tr-lg"></div>
+                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-brand-500 rounded-bl-lg"></div>
+                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-brand-500 rounded-br-lg"></div>
               </div>
             </div>
 
             {/* Status Messages */}
             {success && (
               <div className="absolute inset-0 bg-green-500/30 flex items-center justify-center">
-                <div className="bg-green-500 border border-green-400/50 text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium shadow-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
+                <div className="bg-green-500 border border-green-400/50 text-foreground px-4 py-2 rounded-lg flex items-center gap-2 font-medium shadow-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
                   <CheckCircle className="h-4 w-4" />
                   {t('common.qrCodeScannedSuccess')}
                 </div>
@@ -386,7 +387,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
 
             {error && (
               <div className="absolute inset-0 bg-red-500/30 flex items-center justify-center">
-                <div className="bg-red-500 border border-red-400/50 text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium shadow-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
+                <div className={`border px-4 py-2 rounded-lg flex items-center gap-2 font-medium shadow-lg ${errorStyles.message}`} style={{ WebkitFontSmoothing: 'antialiased' }}>
                   <AlertCircle className="h-4 w-4" />
                   {error}
                 </div>
@@ -395,7 +396,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
           </div>
 
           {/* Instructions */}
-          <div className="text-center text-white/60 text-sm mb-4">
+          <div className="text-center text-muted-foreground text-sm mb-4">
             {t('common.scanQRCodePlaceholder')}
           </div>
 
@@ -404,7 +405,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
               <Button
                 onClick={onClose}
                 variant="outline"
-                className="flex-1 bg-[#1a1a1a] border-white/15 text-white hover:bg-[#252525] hover:border-white/25 font-medium transition-all duration-200"
+                className="flex-1 bg-[#1a1a1a] border-border text-foreground hover:bg-[#252525] hover:border-border font-medium transition-all duration-200"
                 style={{ WebkitFontSmoothing: 'antialiased' }}
               >
                 {t('common.cancel')}
@@ -412,7 +413,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
               {!isScanning && !success && (
                 <Button
                   onClick={startScanning}
-                  className="flex-1 bg-[#4A2C5A] hover:bg-[#1E3A5F] text-white border-2 border-white/20 hover:border-white/30 font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  className="flex-1 bg-secondary hover:bg-primary text-primary-foreground border-2 border-border hover:border-border font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
                   style={{ WebkitFontSmoothing: 'antialiased' }}
                 >
                   {error ? t('common.retryCamera') : t('common.scanQRCode')}
@@ -439,8 +440,8 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
             
             {/* Camera Not Found Help */}
             {error && error.includes('No camera') && (
-              <div className="mt-3 p-3 bg-red-400/10 border border-red-400/20 rounded-lg">
-                <div className="text-red-400 text-xs">
+              <div className={`mt-3 p-3 border rounded-lg ${errorStyles.message}`}>
+                <div className={`text-xs ${errorStyles.text}`}>
                   <strong>{t('common.cameraNotFound')}</strong>
                   <br />
                   1. {t('common.cameraNotFoundStep1')}
@@ -456,10 +457,10 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
 
           {/* File scanning status */}
           {scanMode === 'file' && isScanning && (
-            <div className="relative bg-black rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
+            <div className="relative bg-background rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
               <div className="text-center">
-                <div className="w-12 h-12 border-4 border-cyan-400/50 border-t-cyan-400 rounded-full animate-spin mx-auto mb-4"></div>
-                <p className="text-white text-sm font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.recognizingQRCode')}</p>
+                <div className="w-12 h-12 border-4 border-brand-500/50 border-t-cyan-400 rounded-full animate-spin mx-auto mb-4"></div>
+                <p className="text-foreground text-sm font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>{t('common.recognizingQRCode')}</p>
               </div>
             </div>
           )}
@@ -468,19 +469,19 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
           {scanMode === 'file' && (
             <>
               {success && (
-                <div className="relative bg-black rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
+                <div className="relative bg-background rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
                   <div className="bg-green-500/20 rounded-lg p-4 flex items-center gap-2">
                     <CheckCircle className="h-5 w-5 text-green-400" />
-                    <span className="text-white">{t('common.qrCodeScannedSuccess')}</span>
+                    <span className="text-foreground">{t('common.qrCodeScannedSuccess')}</span>
                   </div>
                 </div>
               )}
 
               {error && (
-                <div className="relative bg-black rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
-                  <div className="bg-red-500/30 border border-red-400/40 rounded-lg p-4 flex items-center gap-2" style={{ WebkitFontSmoothing: 'antialiased' }}>
-                    <AlertCircle className="h-5 w-5 text-red-300" />
-                    <span className="text-white text-sm font-medium">{error}</span>
+                <div className="relative bg-background rounded-lg overflow-hidden mb-4 h-64 flex items-center justify-center">
+                  <div className={`border rounded-lg p-4 flex items-center gap-2 ${errorStyles.message}`} style={{ WebkitFontSmoothing: 'antialiased' }}>
+                    <AlertCircle className={`h-5 w-5 ${errorStyles.text}`} />
+                    <span className={`text-sm font-medium ${errorStyles.text}`}>{error}</span>
                   </div>
                 </div>
               )}
@@ -489,13 +490,13 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
 
           {/* Instructions */}
           {scanMode === 'camera' && (
-            <div className="text-center text-white/90 text-sm mb-4 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
+            <div className="text-center text-foreground/90 text-sm mb-4 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
               {t('common.scanQRCodePlaceholder')}
             </div>
           )}
 
           {scanMode === 'file' && !isScanning && !success && (
-            <div className="text-center text-white/90 text-sm mb-4 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
+            <div className="text-center text-foreground/90 text-sm mb-4 font-medium" style={{ WebkitFontSmoothing: 'antialiased' }}>
               {t('common.selectQRImageFile')}
             </div>
           )}
@@ -515,7 +516,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
                   }
                 }}
                 variant="outline"
-                className="flex-1 bg-[#1a1a1a] border-white/15 text-white hover:bg-[#252525] hover:border-white/25 font-medium transition-all duration-200"
+                className="flex-1 bg-[#1a1a1a] border-border text-foreground hover:bg-[#252525] hover:border-border font-medium transition-all duration-200"
                 style={{ WebkitFontSmoothing: 'antialiased' }}
               >
                 {t('common.goBack')}
@@ -523,7 +524,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
               {scanMode === 'camera' && !isScanning && !success && (
                 <Button
                   onClick={startScanning}
-                  className="flex-1 bg-[#4A2C5A] hover:bg-[#1E3A5F] text-white border-2 border-white/20 hover:border-white/30 font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  className="flex-1 bg-secondary hover:bg-primary text-primary-foreground border-2 border-border hover:border-border font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(74,44,90,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(74,44,90,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
                   style={{ WebkitFontSmoothing: 'antialiased' }}
                 >
                   {error ? t('common.retryCamera') : t('common.scanQRCode')}
@@ -532,7 +533,7 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
               {scanMode === 'file' && !isScanning && !success && (
                 <Button
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex-1 bg-[#1E3A5F] hover:bg-[#4A2C5A] text-white border-2 border-white/20 hover:border-white/30 font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground border-2 border-border hover:border-border font-medium transition-all duration-200 shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_6px_24px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
                   style={{ WebkitFontSmoothing: 'antialiased' }}
                 >
                   {selectedFile ? t('common.reselect') : t('common.selectImage')}
@@ -559,15 +560,15 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
             
             {/* Camera Not Found Help */}
             {scanMode === 'camera' && error && error.includes('No camera') && (
-              <div className="mt-3 p-3 bg-red-500/20 border border-red-400/40 rounded-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
-                <div className="text-red-300 text-sm leading-relaxed">
-                  <strong className="font-semibold text-red-200">{t('common.cameraNotFound')}</strong>
+              <div className={`mt-3 p-3 border rounded-lg ${errorStyles.message}`} style={{ WebkitFontSmoothing: 'antialiased' }}>
+                <div className={`text-sm leading-relaxed ${errorStyles.text}`}>
+                  <strong className={`font-semibold ${errorStyles.text}`}>{t('common.cameraNotFound')}</strong>
                   <br />
-                  <span className="text-red-300/90">1. {t('common.cameraNotFoundStep1')}</span>
+                  <span className={` ${errorStyles.text}`}>1. {t('common.cameraNotFoundStep1')}</span>
                   <br />
-                  <span className="text-red-300/90">2. {t('common.cameraNotFoundStep2')}</span>
+                  <span className={` ${errorStyles.text}`}>2. {t('common.cameraNotFoundStep2')}</span>
                   <br />
-                  <span className="text-red-300/90">3. {t('common.cameraNotFoundStep3')}</span>
+                  <span className={` ${errorStyles.text}`}>3. {t('common.cameraNotFoundStep3')}</span>
                 </div>
               </div>
             )}
@@ -605,17 +606,17 @@ const QRCodeScanner: React.FC<QRCodeScannerProps> = ({ onScan, onClose, isOpen }
 
             {/* File access permission info */}
             {scanMode === 'file' && !error && !isScanning && !success && (
-              <div className="mt-3 p-3 bg-blue-500/20 border border-blue-400/40 rounded-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
-                <div className="text-blue-300 text-sm leading-relaxed">
-                  <strong className="font-semibold text-blue-200">{t('common.usageInstructions')}</strong>
+              <div className="mt-3 p-3 bg-brand-1000/20 border border-brand-500/40 rounded-lg" style={{ WebkitFontSmoothing: 'antialiased' }}>
+                <div className="text-brand-600 text-sm leading-relaxed">
+                  <strong className="font-semibold text-brand-600">{t('common.usageInstructions')}</strong>
                   <br />
-                  <span className="text-blue-300/90">1. {t('common.usageStep1')}</span>
+                  <span className="text-brand-600/90">1. {t('common.usageStep1')}</span>
                   <br />
-                  <span className="text-blue-300/90">2. {t('common.usageStep2')}</span>
+                  <span className="text-brand-600/90">2. {t('common.usageStep2')}</span>
                   <br />
-                  <span className="text-blue-300/90">3. {t('common.usageStep3')}</span>
+                  <span className="text-brand-600/90">3. {t('common.usageStep3')}</span>
                   <br />
-                  <span className="text-blue-300/90">4. {t('common.usageStep4')}</span>
+                  <span className="text-brand-600/90">4. {t('common.usageStep4')}</span>
                 </div>
               </div>
             )}

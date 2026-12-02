@@ -3,7 +3,6 @@ import { ArrowLeft, Send, Smile, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '../lib/auth';
-import { AppSidebar } from '../components/AppSidebar';
 import { useToast } from '../hooks/use-toast';
 import { AppHeader } from '../components/AppHeader';
 import { PageLayout } from '../components/PageLayout';
@@ -269,12 +268,12 @@ const DeviceSend = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="relative">
-          <div className="w-16 h-16 border-4 border-gray-600 border-t-white rounded-full animate-spin"></div>
-          <div className="absolute inset-0 w-16 h-16 border-4 border-gray-700 border-r-gray-400 rounded-full animate-spin animation-delay-150"></div>
+          <div className="w-16 h-16 border-4 border-border border-t-white rounded-full animate-spin"></div>
+          <div className="absolute inset-0 w-16 h-16 border-4 border-border border-r-gray-400 rounded-full animate-spin animation-delay-150"></div>
           <div className="mt-4 text-center">
-            <div className="text-white text-xl font-semibold">
+            <div className="text-foreground text-xl font-semibold">
               {t('common.initializingAI')}
             </div>
           </div>
@@ -288,27 +287,23 @@ const DeviceSend = () => {
 
   return (
     <PageLayout>
-      <div className="min-h-screen w-full bg-black relative overflow-hidden">
+      <div className="min-h-screen w-full bg-background relative overflow-hidden">
 
         {/* Header */}
         <AppHeader />
 
         <div className="flex h-[calc(100vh-65px)] w-full">
-          {/* Sidebar for desktop only */}
-          <div className="hidden lg:block">
-            <AppSidebar />
-          </div>
 
           {/* Main Content */}
           <div className="flex-1 min-w-0">
             <div className="h-full p-2 md:p-4">
               <div 
-                className="h-full rounded-2xl bg-gray-900 shadow-2xl border border-gray-800 flex flex-col"
+                className="h-full rounded-2xl bg-secondary text-secondary-foreground shadow-sm border border-border flex flex-col"
                 style={performanceOptimizedContainer}
               >
                 {/* Device Header */}
                 <div 
-                  className="flex-shrink-0 p-3 sm:p-4 md:p-6 border-b border-gray-800 bg-gray-800"
+                  className="flex-shrink-0 p-3 sm:p-4 md:p-6 border-b border-border bg-card"
                   style={fontSmoothing}
                 >
                   <div className="flex items-center gap-3 sm:gap-4">
@@ -316,7 +311,7 @@ const DeviceSend = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="bg-gray-700 border-gray-600 text-white hover:bg-gray-600 hover:border-gray-500 p-2 sm:p-3"
+                      className="bg-secondary border-border text-foreground hover:bg-secondary hover:border-border p-2 sm:p-3"
                       onClick={handleBackToDevices}
                       style={buttonStyles}
                     >
@@ -326,14 +321,14 @@ const DeviceSend = () => {
                     {/* Device Info */}
                     <div className="flex items-center gap-2 sm:gap-3">
                       <div className="relative">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gray-700 rounded-lg flex items-center justify-center">
-                          <Smartphone className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-secondary rounded-lg flex items-center justify-center">
+                          <Smartphone className="h-4 w-4 sm:h-5 sm:w-5 text-foreground" />
                         </div>
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-1 sm:gap-2">
                           <h1 
-                            className="text-lg sm:text-xl font-bold text-white"
+                            className="text-lg sm:text-xl font-bold text-foreground"
                             style={headingStyles}
                           >
                             {deviceName}
@@ -346,7 +341,7 @@ const DeviceSend = () => {
                           </span>
                         </div>
                         <p 
-                          className="text-xs sm:text-sm text-white/80"
+                          className="text-xs sm:text-sm text-foreground/80"
                           style={textContainerStyles}
                         >
                           {deviceType} • ID: {deviceId}
@@ -358,34 +353,34 @@ const DeviceSend = () => {
 
                 {/* Device Details */}
                 <div 
-                  className="flex-shrink-0 p-3 sm:p-4 border-b border-gray-800 bg-gray-900"
+                  className="flex-shrink-0 p-3 sm:p-4 border-b border-border bg-background"
                   style={fontSmoothing}
                 >
-                  <div className="p-2 sm:p-3 bg-gray-800 rounded-lg border border-gray-700">
+                  <div className="p-2 sm:p-3 bg-card rounded-lg border border-border">
                     <div 
-                      className="text-xs sm:text-sm text-white/90 space-y-1"
+                      className="text-xs sm:text-sm text-foreground/90 space-y-1"
                       style={textContainerStyles}
                     >
-                      <p><span className="text-gray-400 font-semibold">Device Type:</span> {deviceType}</p>
-                      <p><span className="text-gray-400 font-semibold">Status:</span> {deviceStatus}</p>
-                      <p><span className="text-gray-400 font-semibold">Device ID:</span> <code className="text-gray-300 text-xs font-mono">{deviceId}</code></p>
+                      <p><span className="text-muted-foreground font-semibold">Device Type:</span> {deviceType}</p>
+                      <p><span className="text-muted-foreground font-semibold">Status:</span> {deviceStatus}</p>
+                      <p><span className="text-muted-foreground font-semibold">Device ID:</span> <code className="text-muted-foreground text-xs font-mono">{deviceId}</code></p>
                     </div>
                   </div>
                 </div>
 
                 {/* Send Area */}
-                <div className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-4 bg-gray-900">
+                <div className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-4 bg-background">
                   <div className="w-full max-w-2xl">
                     <div className="text-center mb-8">
                       <div className="text-6xl mb-4">📱</div>
                       <h2 
-                        className="text-2xl font-bold text-white mb-2"
+                        className="text-2xl font-bold text-foreground mb-2"
                         style={headingStyles}
                       >
                         {t('deviceSend.title')}
                       </h2>
                       <p 
-                        className="text-white/80"
+                        className="text-foreground/80"
                         style={textContainerStyles}
                       >
                         {t('deviceSend.subtitle')}
@@ -395,12 +390,12 @@ const DeviceSend = () => {
                     {/* Pending GIF Preview */}
                     {pendingGif && (
                       <div 
-                        className="bg-gray-800 rounded-lg p-3 border border-gray-700 mb-4"
+                        className="bg-card rounded-lg p-3 border border-border mb-4"
                         style={fontSmoothing}
                       >
                         <div className="flex items-center justify-between mb-2">
                           <span 
-                            className="text-white text-sm font-semibold"
+                            className="text-foreground text-sm font-semibold"
                             style={textContainerStyles}
                           >
                             {t('chat.readyToSend')}:
@@ -409,7 +404,7 @@ const DeviceSend = () => {
                             variant="ghost"
                             size="sm"
                             onClick={() => setPendingGif(null)}
-                            className="text-white/80 hover:text-white hover:bg-gray-700 p-1"
+                            className="text-foreground/80 hover:text-foreground hover:bg-secondary p-1"
                             style={buttonStyles}
                           >
                             ✕
@@ -419,15 +414,15 @@ const DeviceSend = () => {
                           <img 
                             src={pendingGif.thumbnailUrl} 
                             alt="GIF Preview"
-                            className="w-12 h-12 rounded border border-gray-700 object-cover"
+                            className="w-12 h-12 rounded border border-border object-cover"
                             style={imageOptimization}
                           />
                           <div 
-                            className="flex-1 text-white/90 text-xs"
+                            className="flex-1 text-foreground/90 text-xs"
                             style={textContainerStyles}
                           >
                             <div className="font-semibold">{pendingGif.title}</div>
-                            <div className="text-white/70">GIF • {pendingGif.width}x{pendingGif.height}</div>
+                            <div className="text-foreground/70">GIF • {pendingGif.width}x{pendingGif.height}</div>
                           </div>
                         </div>
                       </div>
@@ -440,7 +435,7 @@ const DeviceSend = () => {
                           value={newMessage}
                           onChange={(e) => setNewMessage(e.target.value)}
                           placeholder={t('deviceSend.placeholder') as string}
-                          className="w-full bg-gray-800 border-gray-700 text-white placeholder:text-gray-400 focus:border-gray-600 focus:ring-gray-600 text-xs sm:text-sm"
+                          className="w-full bg-card border-border text-foreground placeholder:text-muted-foreground focus:border-border focus:ring-gray-600 text-xs sm:text-sm"
                           style={textContainerStyles}
                           onKeyPress={(e) => {
                             if (e.key === 'Enter' && !loading) {
@@ -455,7 +450,7 @@ const DeviceSend = () => {
                       <Button
                         onClick={handleSendMessage}
                         disabled={loading || (!newMessage.trim() && !pendingGif)}
-                        className="bg-white text-black hover:bg-gray-100 border-0 p-2 sm:p-3 min-w-[44px] disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400 font-semibold"
+                        className="bg-card text-black hover:bg-secondary border-0 p-2 sm:p-3 min-w-[44px] disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground font-semibold"
                         title="Send message to device"
                         style={{
                           ...buttonStyles,
@@ -464,7 +459,7 @@ const DeviceSend = () => {
                         }}
                       >
                         {loading ? (
-                          <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <div className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-border border-t-white rounded-full animate-spin" />
                         ) : (
                           <Send className="h-3 w-3 sm:h-4 sm:w-4" />
                         )}
@@ -476,7 +471,7 @@ const DeviceSend = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="bg-gray-800 border-gray-700 text-white hover:bg-gray-700 hover:border-gray-600 text-xs px-3 py-2 flex-1 font-medium"
+                        className="bg-card border-border text-foreground hover:bg-secondary hover:border-border text-xs px-3 py-2 flex-1 font-medium"
                         onClick={handleEmojiClick}
                         style={buttonStyles}
                       >
@@ -490,7 +485,7 @@ const DeviceSend = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="bg-gray-700 border-gray-600 text-gray-300 hover:bg-gray-600 hover:border-gray-500 text-xs px-2 py-1"
+                          className="bg-secondary border-border text-muted-foreground hover:bg-secondary hover:border-border text-xs px-2 py-1"
                           onClick={() => {
                             if (deviceSimulator.isCurrentlySimulating()) {
                               deviceSimulator.stopSimulation();

@@ -3,7 +3,6 @@ import { Smartphone, Wifi, Settings, Plus, Loader2, Trash2, Edit, Send } from 'l
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAuth } from '../lib/auth';
-import { AppSidebar } from '../components/AppSidebar';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { AppHeader } from '../components/AppHeader';
 import { PageLayout } from '../components/PageLayout';
@@ -129,8 +128,8 @@ const MyDevices = () => {
     if ('Online' in status) return 'text-green-400 bg-green-400/20';
     if ('Offline' in status) return 'text-red-400 bg-red-400/20';
     if ('Maintenance' in status) return 'text-yellow-400 bg-yellow-400/20';
-    if ('Disabled' in status) return 'text-gray-400 bg-gray-400/20';
-    return 'text-white/60 bg-white/10';
+    if ('Disabled' in status) return 'text-muted-foreground bg-gray-400/20';
+    return 'text-muted-foreground bg-secondary/60';
   };
 
   // Check if device is actually connected in real-time using global status service
@@ -210,12 +209,12 @@ const MyDevices = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="relative">
-          <div className="w-16 h-16 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
-          <div className="absolute inset-0 w-16 h-16 border-4 border-purple-400/20 border-r-purple-400 rounded-full animate-spin animation-delay-150"></div>
+          <div className="w-16 h-16 border-4 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+          <div className="absolute inset-0 w-16 h-16 border-4 border-brand-300/20 border-r-brand-400 rounded-full animate-spin animation-delay-150"></div>
           <div className="mt-4 text-center">
-              <div className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl font-semibold">
+              <div className="text-foreground text-xl font-semibold">
               {t('common.initializingAI')}
             </div>
           </div>
@@ -226,48 +225,11 @@ const MyDevices = () => {
 
   return (
     <PageLayout>
-      <div className="min-h-screen w-full bg-black relative overflow-x-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-20 w-72 h-72 bg-cyan-400/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl animate-pulse animation-delay-300"></div>
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-400/5 rounded-full blur-3xl animate-pulse animation-delay-700"></div>
-        </div>
-
-        {/* Neural network pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-cyan-400 rounded-full"></div>
-          <div className="absolute top-3/4 right-1/4 w-2 h-2 bg-purple-400 rounded-full"></div>
-          <div className="absolute top-1/2 left-3/4 w-2 h-2 bg-blue-400 rounded-full"></div>
-          <svg className="absolute inset-0 w-full h-full">
-            <line x1="25%" y1="25%" x2="75%" y2="50%" stroke="url(#gradient1)" strokeWidth="1" opacity="0.3"/>
-            <line x1="75%" y1="50%" x2="75%" y2="75%" stroke="url(#gradient2)" strokeWidth="1" opacity="0.3"/>
-            <line x1="25%" y1="25%" x2="75%" y2="75%" stroke="url(#gradient3)" strokeWidth="1" opacity="0.3"/>
-            <defs>
-              <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#8b5cf6" />
-              </linearGradient>
-              <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#3b82f6" />
-              </linearGradient>
-              <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#3b82f6" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
+      <div className="min-h-screen w-full bg-background relative overflow-x-hidden">
         {/* Header */}
         <AppHeader />
 
         <div className="flex h-[calc(100vh-65px)] w-full">
-          {/* Sidebar for desktop only */}
-          <div className="hidden lg:block">
-            <AppSidebar />
-          </div>
 
           {/* Main Content */}
           <div className="flex-1 min-w-0 overflow-y-auto">
@@ -275,25 +237,25 @@ const MyDevices = () => {
               {/* Devices Content */}
               <div className="flex-1 min-w-0 flex">
                 <div 
-                  className={`flex-1 m-2 md:m-4 mb-20 lg:mb-4 rounded-2xl bg-black shadow-2xl border border-gray-800 overflow-hidden ${styles.contentContainer}`}
+                  className={`flex-1 m-2 md:m-4 mb-20 lg:mb-4 overflow-hidden ${styles.contentContainer}`}
                 >
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-6 gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Smartphone className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-card rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Smartphone className={`h-4 w-4 sm:h-5 sm:w-5 ${styles.titleIcon}`} />
                         </div>
                         <div className="min-w-0">
                           <h1 
-                            className={`text-base sm:text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-400 whitespace-nowrap overflow-hidden text-ellipsis ${styles.pageTitle}`}
+                            className={`text-base sm:text-lg font-semibold whitespace-nowrap overflow-hidden text-ellipsis ${styles.pageTitle}`}
                           >
                             {t('common.myDevices')}
                           </h1>
                           {isTencentIoTEnabled && (
                             <div 
-                              className={`text-[10px] sm:text-xs text-blue-400 flex items-center gap-1 mt-0.5 ${styles.iotStatusText}`}
+                              className={`text-[10px] sm:text-xs text-brand-600 flex items-center gap-1 mt-0.5 ${styles.iotStatusText}`}
                             >
-                              <div className="w-1.5 h-1.5 bg-blue-400 rounded-full flex-shrink-0"></div>
+                              <div className="w-1.5 h-1.5 bg-brand-100 rounded-full flex-shrink-0"></div>
                               <span className="whitespace-nowrap">{t('deviceStatus.iotCloudConnected')}</span>
                             </div>
                           )}
@@ -304,15 +266,17 @@ const MyDevices = () => {
                           onClick={refreshDeviceStatus}
                           variant="outline"
                           size="sm"
-                          className={`bg-gray-800 border-gray-700 text-white hover:bg-gray-700 hover:border-gray-600 p-2 ${styles.refreshButton}`}
+                          className={`bg-card border-border text-foreground hover:bg-secondary hover:border-border p-2 ${styles.refreshButton}`}
                           title="Refresh device status"
+                          aria-label="Refresh device status"
                         >
                           <Settings className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                         </Button>
                         <Button 
                           onClick={handleAddDevice}
+                          aria-label={t('common.addDevice')}
                           size="sm"
-                          className={`bg-gray-700 hover:bg-gray-600 text-white border-0 shadow-lg transition-all duration-200 hover:shadow-xl text-xs sm:text-sm whitespace-nowrap font-semibold ${styles.addDeviceButton}`}
+                          className={`bg-secondary hover:bg-secondary text-foreground border-0 shadow-lg transition-all duration-200 hover:shadow-xl text-xs sm:text-sm whitespace-nowrap font-semibold ${styles.addDeviceButton}`}
                         >
                           <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4 sm:mr-2" />
                           <span className="hidden sm:inline">{t('common.addDevice')}</span>
@@ -335,8 +299,8 @@ const MyDevices = () => {
                       {isLoading ? (
                         <div className="col-span-full flex items-center justify-center py-12">
                           <div className="flex items-center gap-3">
-                            <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
-                            <span className="text-white/60">{t('common.loading')}</span>
+                            <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
+                            <span className="text-muted-foreground">{t('common.loading')}</span>
                           </div>
                         </div>
                       ) : devices.length === 0 ? (
@@ -345,15 +309,15 @@ const MyDevices = () => {
                             className={`mb-4 ${styles.emptyStateContainer}`}
                           >
                             <Smartphone 
-                              className={`h-16 w-16 mx-auto mb-4 text-cyan-400/60 ${styles.emptyStateIcon}`}
+                              className={styles.emptyStateIcon}
                             />
                             <p 
-                              className={`text-lg font-semibold text-white/80 mb-2 ${styles.emptyStateTitle}`}
+                              className={styles.emptyStateTitle}
                             >
                               {t('common.noDevices')}
                             </p>
                             <p 
-                              className={`text-sm text-white/70 ${styles.emptyStateDescription}`}
+                              className={styles.emptyStateDescription}
                             >
                               {t('common.addYourFirstDevice')}
                             </p>
@@ -363,10 +327,10 @@ const MyDevices = () => {
                         devices.map((device) => (
                           <div 
                             key={device.id} 
-                            className={`group relative overflow-hidden bg-gray-900 rounded-2xl border border-gray-800 hover:border-gray-700 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-800 ${styles.deviceCard}`}
+                            className={`group relative overflow-hidden rounded-2xl border border-border transition-colors ${styles.deviceCard}`}
                           >
                             {/* Animated background glow effect */}
-                            <div className="absolute inset-0 bg-gray-800 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 bg-card opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                             
                             <div className="relative p-6">
                               {/* Header Section */}
@@ -374,15 +338,15 @@ const MyDevices = () => {
                                 <div className="flex items-center gap-4">
                                   {/* Device Icon with Glow Effect */}
                                   <div className="relative">
-                                    <div className="absolute inset-0 bg-gray-700 rounded-xl blur opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
-                                    <div className="relative bg-gray-800 rounded-xl p-3 border border-gray-700">
-                                      <Smartphone className="h-6 w-6 text-gray-300" />
+                                    <div className="absolute inset-0 bg-secondary rounded-xl blur opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
+                                    <div className="relative bg-card rounded-xl p-3 border border-border">
+                                      <Smartphone className="h-6 w-6 text-muted-foreground" />
                                     </div>
                                   </div>
                                   
                                   <div>
-                                    <h3 className="text-white font-semibold text-lg mb-1">{device.name}</h3>
-                                    <p className="text-xs text-white/40 font-mono">ID: {device.id.substring(0, 20)}...</p>
+                                    <h3 className="text-foreground font-semibold text-lg mb-1">{device.name}</h3>
+                                    <p className="text-xs text-muted-foreground/70 font-mono">ID: {device.id.substring(0, 20)}...</p>
                                   </div>
                                 </div>
                                 
@@ -391,7 +355,7 @@ const MyDevices = () => {
                                   const actualStatus = getActualDeviceStatus(device);
                                   const isOnline = 'Online' in actualStatus;
                                   return (
-                                    <div className={`px-3 py-1.5 rounded-full text-xs font-semibold ${getStatusColor(actualStatus)} backdrop-blur-md border border-white/10 shadow-lg`}>
+                                    <div className={`px-3 py-1.5 rounded-full text-xs font-semibold ${getStatusColor(actualStatus)} backdrop-blur-md border border-border shadow-lg`}>
                                       <div className="flex items-center gap-1.5">
                                         <div className={`w-2 h-2 rounded-full ${isOnline ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`} />
                                         {getDeviceStatusName(actualStatus)}
@@ -406,12 +370,12 @@ const MyDevices = () => {
                                 {/* Main Action - Send */}
                                 <Button 
                                   onClick={() => handleSendToDevice(device)}
-                                  className="group/btn flex-1 h-16 bg-gray-700 hover:bg-gray-600 text-white font-bold text-lg shadow-2xl shadow-gray-800 hover:shadow-gray-700 transition-all duration-300 hover:scale-105 border-0"
+                                  className="group/btn flex-1 h-16 bg-secondary hover:bg-secondary text-foreground font-bold text-lg shadow-2xl shadow-brand-900/10 hover:shadow-brand-900/10 transition-all duration-300 hover:scale-105 border-0"
                                   title="Send message to device"
                                 >
                                   <div className="flex items-center gap-3">
                                     <div className="relative">
-                                      <div className="absolute inset-0 bg-white/20 rounded-full blur-md" />
+                                      <div className="absolute inset-0 bg-secondary/80 rounded-full blur-md" />
                                       <Send className="h-6 w-6 relative group-hover/btn:translate-x-1 transition-transform duration-300" />
                                     </div>
                                     <span className="font-bold">Send Message</span>
@@ -421,7 +385,7 @@ const MyDevices = () => {
                                 {/* Delete Button */}
                                 <Button 
                                   onClick={() => handleDeleteDevice(device)}
-                                  className="group/btn h-16 w-16 bg-gray-800 border-2 border-gray-700 hover:border-gray-600 hover:bg-gray-700 transition-all duration-300 hover:scale-105 shadow-lg shadow-gray-800 hover:shadow-gray-700"
+                                  className="group/btn h-16 w-16 bg-card border-2 border-border hover:border-border hover:bg-secondary transition-all duration-300 hover:scale-105 shadow-lg shadow-brand-900/10 hover:shadow-brand-900/10"
                                   title="Delete device"
                                 >
                                   <Trash2 className="h-6 w-6 text-red-400 group-hover/btn:text-red-300 transition-colors duration-300" />
@@ -429,7 +393,7 @@ const MyDevices = () => {
                               </div>
                               
                               {/* Bottom Accent Line */}
-                              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                              <div className="absolute bottom-0 left-0 right-0 h-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </div>
                           </div>
                         ))
@@ -451,17 +415,17 @@ const MyDevices = () => {
 
         {/* WiFi Link Dialog */}
         <Dialog open={showWifiDialog} onOpenChange={setShowWifiDialog}>
-          <DialogContent className="bg-black border-gray-800 max-w-md mx-auto shadow-2xl">
+          <DialogContent className="bg-background border-border max-w-md mx-auto shadow-2xl">
             <DialogHeader className="pb-4">
-              <DialogTitle className="text-white flex items-center gap-3">
-                <Wifi className="h-5 w-5 text-cyan-400" />
+              <DialogTitle className="text-foreground flex items-center gap-3">
+                <Wifi className="h-5 w-5 text-brand-600" />
                 {t('common.linkToWifi')}
               </DialogTitle>
             </DialogHeader>
             
             <div className="space-y-4">
-              <div className="text-white/60 text-sm">
-                {t('common.selectWifiFor')}: <span className="text-white font-medium">{selectedDevice?.name}</span>
+              <div className="text-muted-foreground text-sm">
+                {t('common.selectWifiFor')}: <span className="text-foreground font-medium">{selectedDevice?.name}</span>
               </div>
               
               <div className="space-y-2 max-h-48 overflow-y-auto">
@@ -472,19 +436,19 @@ const MyDevices = () => {
                 ].map((network: any) => (
                   <div 
                     key={network.id} 
-                    className={`flex items-center justify-between p-3 bg-gray-900 rounded border border-gray-800 hover:bg-gray-800 hover:border-gray-700 transition-colors ${styles.wifiNetworkItem}`}
+                    className={`flex items-center justify-between p-3 bg-background rounded border border-border hover:bg-card hover:border-border transition-colors ${styles.wifiNetworkItem}`}
                   >
                     <div className="flex items-center gap-3">
-                      <Wifi className="h-4 w-4 text-cyan-400" />
+                      <Wifi className="h-4 w-4 text-brand-600" />
                       <div>
-                        <div className="text-white font-medium">{network.name}</div>
-                        <div className="text-white/60 text-xs">{network.security} • {t('common.signalStrength')}: {network.strength} dBm</div>
+                        <div className="text-foreground font-medium">{network.name}</div>
+                        <div className="text-muted-foreground text-xs">{network.security} • {t('common.signalStrength')}: {network.strength} dBm</div>
                       </div>
                     </div>
                     <Button
                       size="sm"
                       onClick={() => handleWifiConnect(network)}
-                      className="bg-gray-700 hover:bg-gray-600 text-white border-0 text-xs"
+                      className="bg-secondary hover:bg-secondary text-foreground border-0 text-xs"
                     >
                       {t('common.connect')}
                     </Button>
@@ -495,7 +459,7 @@ const MyDevices = () => {
               <Button
                 onClick={() => setShowWifiDialog(false)}
                 variant="outline"
-                className={`w-full bg-gray-800 border-gray-700 text-white hover:bg-gray-700 hover:border-gray-600 ${styles.cancelButton}`}
+                className={`w-full bg-card border-border text-foreground hover:bg-secondary hover:border-border ${styles.cancelButton}`}
               >
                 {t('common.cancel')}
               </Button>
@@ -505,31 +469,31 @@ const MyDevices = () => {
 
         {/* Delete Device Dialog */}
         <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-          <DialogContent className="bg-black border-gray-800 max-w-md mx-auto shadow-2xl">
+          <DialogContent className="bg-background border-border max-w-md mx-auto shadow-2xl">
             <DialogHeader className="pb-4">
-              <DialogTitle className="text-white flex items-center gap-3">
+              <DialogTitle className="text-foreground flex items-center gap-3">
                 <Trash2 className="h-5 w-5 text-red-400" />
                 Delete Device
               </DialogTitle>
             </DialogHeader>
             
             <div className="space-y-4">
-              <div className="text-white/60 text-sm">
-                Are you sure you want to delete the device <span className="text-white font-medium">{deviceToDelete?.name}</span>?
+              <div className="text-muted-foreground text-sm">
+                Are you sure you want to delete the device <span className="text-foreground font-medium">{deviceToDelete?.name}</span>?
                 This action cannot be undone.
               </div>
               
               <div className="flex gap-3">
                 <Button
                   onClick={confirmDeleteDevice}
-                  className="flex-1 bg-red-500 hover:bg-red-600 text-white border-0"
+                  className="flex-1 bg-red-500 hover:bg-red-600 text-foreground border-0"
                 >
                   Delete
                 </Button>
                 <Button
                   onClick={() => setShowDeleteDialog(false)}
                   variant="outline"
-                  className={`flex-1 bg-gray-800 border-gray-700 text-white hover:bg-gray-700 hover:border-gray-600 ${styles.cancelButton}`}
+                  className={`flex-1 bg-card border-border text-foreground hover:bg-secondary hover:border-border ${styles.cancelButton}`}
                 >
                   Cancel
                 </Button>

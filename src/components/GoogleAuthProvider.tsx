@@ -90,13 +90,13 @@ export const GoogleAuthProvider: React.FC<GoogleAuthProviderProps> = ({
   // Show loading state
   if (!isLoaded && !loadError) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-background via-brand-400 to-background">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin mx-auto"></div>
-          <div className="mt-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-lg font-semibold">
+          <div className="w-16 h-16 border-4 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin mx-auto"></div>
+          <div className="mt-4 text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-600 text-lg font-semibold">
             Loading Google Authentication...
           </div>
-          <div className="mt-2 text-white/60 text-sm">
+          <div className="mt-2 text-muted-foreground text-sm">
             This may take a few seconds
           </div>
         </div>

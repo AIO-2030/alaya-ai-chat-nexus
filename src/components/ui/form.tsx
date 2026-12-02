@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css'
 import * as React from "react"
 import * as LabelPrimitive from "@radix-ui/react-label"
 import { Slot } from "@radix-ui/react-slot"
@@ -93,7 +94,7 @@ const FormLabel = React.forwardRef<
   return (
     <Label
       ref={ref}
-      className={cn(error && "text-destructive", className)}
+      className={cn(error && errorStyles.inline, className)}
       htmlFor={formItemId}
       {...props}
     />
@@ -155,7 +156,7 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn("text-sm font-medium text-destructive", className)}
+      className={cn("text-sm font-medium", errorStyles.inline, className)}
       {...props}
     >
       {body}

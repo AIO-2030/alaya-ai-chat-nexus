@@ -5,6 +5,11 @@
 
 /* Main Content Container */
 .contentContainer {
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-backface-visibility: hidden;
@@ -12,7 +17,10 @@
 }
 
 /* Page Title */
+.titleIcon { color: var(--coral-ink); }
 .pageTitle {
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -46,18 +54,38 @@
 
 /* Empty State Container */
 .emptyStateContainer {
+  max-width: 420px;
+  margin: 1rem auto;
+  padding: 2rem 1.25rem;
+  border-radius: var(--radius-2xl);
+  background: var(--device-card-bg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* Empty State Icon */
 .emptyStateIcon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  padding: 18px;
+  margin: 0 auto 1.25rem;
+  border-radius: 24px;
+  color: var(--mint-ink);
+  background: var(--mint-surface);
+  stroke-width: 1.75;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
 
 /* Empty State Title */
 .emptyStateTitle {
+  margin: 0 0 0.625rem;
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -66,6 +94,10 @@
 
 /* Empty State Description */
 .emptyStateDescription {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -74,6 +106,9 @@
 
 /* Device Card */
 .deviceCard {
+  background: var(--device-card-bg);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;

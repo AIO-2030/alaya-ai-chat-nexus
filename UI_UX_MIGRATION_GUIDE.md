@@ -1,4 +1,6 @@
-# Univoice UI/UX 迁移指南
+# Univoice UI/UX 迁移指南（历史版本）
+
+> 本文记录旧黑白主题迁移，不再作为实现依据。当前唯一基线为 [Univoice Design System V3.0](docs/univoice-design-system-v3.md)。
 ## 黑白风格设计系统
 
 ### 概述

@@ -19,6 +19,23 @@ export default {
 		},
 		extend: {
 			colors: {
+				brand: {
+					100: '#D9F0F6',
+					200: '#B8E3EF',
+					300: '#6CB5D0',
+					400: '#59A3C2',
+					500: '#478DAE',
+					600: '#286786',
+					700: '#245B75',
+					800: '#1C455D',
+					900: '#16394C',
+				},
+				warm: {
+					50: '#FFFAF6',
+					100: '#F8EFE7',
+					200: '#F3E5D8',
+					300: '#EAD4C2',
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

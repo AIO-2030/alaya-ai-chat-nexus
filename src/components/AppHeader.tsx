@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sidebar";
 import LanguageSwitcher from './LanguageSwitcher';
 import styles from '../styles/components/AppHeader.module.css';
+import { ThemeToggle } from './ThemeToggle';
 
 interface AppHeaderProps {
   showSidebarTrigger?: boolean;
@@ -118,6 +119,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ showSidebarTrigger = true 
           
           {/* Right Section */}
           <div className={styles.header__right}>
+            <ThemeToggle />
             {/* Language Switcher */}
             <div className={styles.language__switcher}>
               <LanguageSwitcher />

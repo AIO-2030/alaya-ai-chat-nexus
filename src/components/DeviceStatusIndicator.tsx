@@ -3,6 +3,7 @@ import React from 'react';
 import { Smartphone, Wifi, WifiOff, Battery, Signal } from 'lucide-react';
 import { useDeviceStatus } from '../hooks/useDeviceStatus';
 import { useTranslation } from 'react-i18next';
+import styles from '../styles/components/DeviceStatusIndicator.module.css';
 
 interface DeviceStatusIndicatorProps {
   showDetails?: boolean;
@@ -26,27 +27,27 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
 
   if (isLoading) {
     return (
-      <div className={`flex items-center space-x-2 ${className}`}>
+      <div className={`${styles.status} flex items-center space-x-2 ${className}`}>
         <div className="w-3 h-3 bg-gray-400 rounded-full animate-pulse" />
-        <span className="text-sm text-gray-400">{t('deviceStatus.loadingDevices')}</span>
+        <span className="text-sm text-muted-foreground">{t('deviceStatus.loadingDevices')}</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className={`flex items-center space-x-2 ${className}`}>
-        <WifiOff className="w-4 h-4 text-red-400" />
-        <span className="text-sm text-red-400">{t('deviceStatus.deviceError')}</span>
+      <div className={`${styles.error} flex items-center space-x-2 ${className}`}>
+        <WifiOff className="w-4 h-4" />
+        <span className="text-sm">{t('deviceStatus.deviceError')}</span>
       </div>
     );
   }
 
   if (!hasConnectedDevices) {
     return (
-      <div className={`flex items-center space-x-2 ${className}`}>
-        <WifiOff className="w-4 h-4 text-gray-400" />
-        <span className="text-sm text-gray-400">
+      <div className={`${styles.status} flex items-center space-x-2 ${className}`}>
+        <WifiOff className="w-4 h-4" />
+        <span className="text-sm">
           {t('deviceStatus.noDevices')}
         </span>
       </div>
@@ -58,16 +59,16 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
       {/* Status Header */}
       <div className="flex items-center space-x-2">
         <div className="flex items-center space-x-1">
-          <Smartphone className="w-4 h-4 text-green-400" />
-          <span className="text-sm font-medium text-green-400">
+          <Smartphone className={`w-4 h-4 ${styles.connected}`} />
+          <span className={`text-sm font-medium ${styles.connected}`}>
             {deviceStatus.connectedDevices} {t('deviceStatus.devicesConnected')}
           </span>
         </div>
         
         {isTencentIoTEnabled && (
           <div className="flex items-center space-x-1">
-            <Wifi className="w-3 h-3 text-blue-400" />
-            <span className="text-xs text-blue-400">{t('deviceStatus.iotCloudConnected')}</span>
+            <Wifi className="w-3 h-3 text-brand-600" />
+            <span className="text-xs text-brand-600">{t('deviceStatus.iotCloudConnected')}</span>
           </div>
         )}
       </div>
@@ -78,8 +79,8 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
           {deviceStatus.deviceList.map((device) => (
             <div
               key={device.id}
-              className={`flex items-center justify-between p-2 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10 cursor-pointer hover:bg-white/10 transition-colors ${
-                device.isConnected ? 'border-green-400/30' : 'border-gray-400/30'
+              className={`flex items-center justify-between p-2 rounded-lg bg-secondary/40 backdrop-blur-sm border border-border cursor-pointer hover:bg-secondary/60 transition-colors ${
+                device.isConnected ? 'border-green-400/30' : 'border-border/30'
               }`}
               onClick={() => onDeviceClick?.(device.id)}
             >
@@ -87,7 +88,7 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
                 <div className={`w-2 h-2 rounded-full ${
                   device.isConnected ? 'bg-green-400' : 'bg-gray-400'
                 }`} />
-                <span className="text-sm text-white font-medium">
+                <span className="text-sm text-foreground font-medium">
                   {device.name}
                 </span>
               </div>
@@ -96,8 +97,8 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
                 {/* Signal Strength */}
                 {device.signalStrength !== undefined && (
                   <div className="flex items-center space-x-1">
-                    <Signal className="w-3 h-3 text-gray-400" />
-                    <span className="text-xs text-gray-400">
+                    <Signal className="w-3 h-3 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">
                       {device.signalStrength}dBm
                     </span>
                   </div>
@@ -106,8 +107,8 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
                 {/* Battery Level */}
                 {device.batteryLevel !== undefined && (
                   <div className="flex items-center space-x-1">
-                    <Battery className="w-3 h-3 text-gray-400" />
-                    <span className="text-xs text-gray-400">
+                    <Battery className="w-3 h-3 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">
                       {device.batteryLevel}%
                     </span>
                   </div>
@@ -115,7 +116,7 @@ export const DeviceStatusIndicator: React.FC<DeviceStatusIndicatorProps> = ({
                 
                 {/* Last Seen */}
                 {device.lastSeen && (
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-muted-foreground">
                     {new Date(device.lastSeen).toLocaleTimeString()}
                   </span>
                 )}

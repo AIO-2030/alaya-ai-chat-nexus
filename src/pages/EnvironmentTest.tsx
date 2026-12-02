@@ -22,40 +22,40 @@ const EnvironmentTest: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-6">
+    <div className="min-h-screen bg-background text-foreground p-6">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">🔍 Environment Variables Test</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Environment Information */}
-          <div className="bg-gray-800 p-6 rounded-lg">
+          <div className="bg-card p-6 rounded-lg">
             <h2 className="text-xl font-semibold mb-4">📋 Environment Information</h2>
             {envInfo && (
-              <pre className="bg-gray-900 p-4 rounded text-sm overflow-auto">
+              <pre className="bg-background p-4 rounded text-sm overflow-auto">
                 {JSON.stringify(envInfo, null, 2)}
               </pre>
             )}
           </div>
 
           {/* Environment Configuration */}
-          <div className="bg-gray-800 p-6 rounded-lg">
+          <div className="bg-card p-6 rounded-lg">
             <h2 className="text-xl font-semibold mb-4">⚙️ Environment Configuration</h2>
             <div className="space-y-2">
               <div>
                 <strong>Canister ID (AIO_BASE_BACKEND):</strong>
-                <span className="ml-2 text-cyan-400">
+                <span className="ml-2 text-brand-600">
                   {getEnvironmentConfig('AIO_BASE_BACKEND').canisterId}
                 </span>
               </div>
               <div>
                 <strong>Host:</strong>
-                <span className="ml-2 text-cyan-400">
+                <span className="ml-2 text-brand-600">
                   {getEnvironmentConfig('AIO_BASE_BACKEND').host}
                 </span>
               </div>
               <div>
                 <strong>Network:</strong>
-                <span className="ml-2 text-cyan-400">
+                <span className="ml-2 text-brand-600">
                   {getEnvironmentConfig('AIO_BASE_BACKEND').network}
                 </span>
               </div>
@@ -64,12 +64,12 @@ const EnvironmentTest: React.FC = () => {
         </div>
 
         {/* Debug Results */}
-        <div className="mt-6 bg-gray-800 p-6 rounded-lg">
+        <div className="mt-6 bg-card p-6 rounded-lg">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold">🔍 Debug Results</h2>
             <button
               onClick={runDebug}
-              className="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded text-sm"
+              className="bg-brand-600 hover:bg-brand-600 px-4 py-2 rounded text-sm"
             >
               Run Debug Again
             </button>
@@ -90,14 +90,14 @@ const EnvironmentTest: React.FC = () => {
               
               <div>
                 <strong>Canister IDs:</strong>
-                <pre className="bg-gray-900 p-4 rounded text-sm overflow-auto mt-2">
+                <pre className="bg-background p-4 rounded text-sm overflow-auto mt-2">
                   {JSON.stringify(debugResult.canisterIds, null, 2)}
                 </pre>
               </div>
               
               <div>
                 <strong>Network Configuration:</strong>
-                <pre className="bg-gray-900 p-4 rounded text-sm overflow-auto mt-2">
+                <pre className="bg-background p-4 rounded text-sm overflow-auto mt-2">
                   {JSON.stringify(debugResult.networkConfig, null, 2)}
                 </pre>
               </div>
@@ -106,7 +106,7 @@ const EnvironmentTest: React.FC = () => {
         </div>
 
         {/* Instructions */}
-        <div className="mt-6 bg-blue-900 p-6 rounded-lg">
+        <div className="mt-6 bg-brand-100 p-6 rounded-lg">
           <h2 className="text-xl font-semibold mb-4">📖 Instructions</h2>
           <ol className="list-decimal list-inside space-y-2 text-sm">
             <li>Open your browser's Developer Tools (F12)</li>

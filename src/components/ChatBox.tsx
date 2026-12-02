@@ -4,12 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { 
-  Mic, 
-  Send, 
-  Image, 
-  Video, 
-  Smile, 
+import {
+  Mic,
+  Send,
+  Image,
+  Video,
+  Smile,
   Paperclip,
   MicOff,
   X
@@ -87,7 +87,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
-      
+
       recorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
           setRecordedChunks(prev => [...prev, event.data]);
@@ -130,7 +130,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
     const files = event.target.files;
     if (files && files.length > 0) {
       const file = files[0];
-      
+
       if (file.type.startsWith('image/') && onImageMessage) {
         onImageMessage(file);
       } else if (file.type.startsWith('video/') && onVideoMessage) {
@@ -139,7 +139,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
         onFileMessage(file);
       }
     }
-    
+
     // Reset input
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
@@ -163,9 +163,9 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
         <ScrollArea className="h-full">
           <div className="space-y-4 p-4">
             {messages.length === 0 ? (
-              <div className="text-center text-white/60 py-8">
-                <div className="w-16 h-16 mx-auto mb-4 bg-white/10 rounded-full flex items-center justify-center">
-                  <svg className="w-8 h-8 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="text-center text-muted-foreground py-8">
+                <div className="w-16 h-16 mx-auto mb-4 bg-secondary/60 rounded-full flex items-center justify-center">
+                  <svg className="w-8 h-8 text-muted-foreground/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                 </div>
@@ -190,41 +190,41 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
       </div>
 
       {/* Input Area with Multi-modal Tabs */}
-      <div className="border-t border-white/10 pt-4">
+      <div className="border-t border-border pt-4">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 bg-white/10 backdrop-blur-sm border border-white/30 mb-4">
-            <TabsTrigger 
-              value="text" 
-              className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400/30 data-[state=active]:to-purple-400/30 data-[state=active]:text-white data-[state=active]:font-semibold text-white/80 font-medium transition-all duration-200 hover:text-white hover:bg-white/10"
+          <TabsList className="grid w-full grid-cols-4 bg-secondary/60 backdrop-blur-sm border border-border mb-4">
+            <TabsTrigger
+              value="text"
+              className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-brand-300/30 data-[state=active]:to-brand-600/30 data-[state=active]:text-foreground data-[state=active]:font-semibold text-foreground/80 font-medium transition-all duration-200 hover:text-foreground hover:bg-secondary/60"
             >
               <Send className="h-4 w-4" />
               <span className="hidden sm:inline">Text</span>
             </TabsTrigger>
-            
+
             {showVoiceControls && (
-              <TabsTrigger 
-                value="voice" 
-                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400/30 data-[state=active]:to-purple-400/30 data-[state=active]:text-white data-[state=active]:font-semibold text-white/80 font-medium transition-all duration-200 hover:text-white hover:bg-white/10"
+              <TabsTrigger
+                value="voice"
+                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-brand-300/30 data-[state=active]:to-brand-600/30 data-[state=active]:text-foreground data-[state=active]:font-semibold text-foreground/80 font-medium transition-all duration-200 hover:text-foreground hover:bg-secondary/60"
               >
                 {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 <span className="hidden sm:inline">Voice</span>
               </TabsTrigger>
             )}
-            
+
             {showFileUpload && (
-              <TabsTrigger 
-                value="media" 
-                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400/30 data-[state=active]:to-purple-400/30 data-[state=active]:text-white data-[state=active]:font-semibold text-white/80 font-medium transition-all duration-200 hover:text-white hover:bg-white/10"
+              <TabsTrigger
+                value="media"
+                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-brand-300/30 data-[state=active]:to-brand-600/30 data-[state=active]:text-foreground data-[state=active]:font-semibold text-foreground/80 font-medium transition-all duration-200 hover:text-foreground hover:bg-secondary/60"
               >
                 <Paperclip className="h-4 w-4" />
                 <span className="hidden sm:inline">Media</span>
               </TabsTrigger>
             )}
-            
+
             {showEmoji && (
-              <TabsTrigger 
-                value="emoji" 
-                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400/30 data-[state=active]:to-purple-400/30 data-[state=active]:text-white data-[state=active]:font-semibold text-white/80 font-medium transition-all duration-200 hover:text-white hover:bg-white/10"
+              <TabsTrigger
+                value="emoji"
+                className="flex items-center gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-brand-300/30 data-[state=active]:to-brand-600/30 data-[state=active]:text-foreground data-[state=active]:font-semibold text-foreground/80 font-medium transition-all duration-200 hover:text-foreground hover:bg-secondary/60"
               >
                 <Smile className="h-4 w-4" />
                 <span className="hidden sm:inline">Emoji</span>
@@ -242,16 +242,16 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
                   onKeyPress={handleKeyPress}
                   placeholder={placeholder}
                   disabled={disabled}
-                  className="bg-white/10 border-white/30 text-white placeholder:text-white/60 backdrop-blur-sm focus:border-cyan-400/70 focus:bg-white/15 transition-all duration-200 pr-16 font-medium text-base"
+                  className="bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground backdrop-blur-sm focus:border-brand-500/70 focus:bg-secondary/70 transition-all duration-200 pr-16 font-medium text-base"
                 />
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 text-xs font-medium bg-white/10 px-2 py-1 rounded border border-white/20">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/80 text-xs font-medium bg-secondary/60 px-2 py-1 rounded border border-border">
                   ⏎ Send
                 </div>
               </div>
               <Button
                 onClick={handleSendMessage}
                 disabled={disabled || !inputValue.trim()}
-                className="bg-gradient-to-r from-cyan-400 to-purple-400 hover:from-cyan-500 hover:to-purple-500 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-6"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-6"
               >
                 <Send className="h-4 w-4" />
               </Button>
@@ -262,19 +262,19 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
           {showVoiceControls && (
             <TabsContent value="voice" className="space-y-4">
               <div className="text-center space-y-4">
-                <p className="text-sm text-white/60">
-                  {isRecording 
-                    ? 'Recording in progress... Click stop to send voice message.' 
+                <p className="text-sm text-muted-foreground">
+                  {isRecording
+                    ? 'Recording in progress... Click stop to send voice message.'
                     : 'Click start to begin voice recording.'
                   }
                 </p>
-                
+
                 <div className="flex justify-center gap-4">
                   {!isRecording ? (
                     <Button
                       onClick={startRecording}
                       disabled={disabled}
-                      className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-8 py-3"
+                      className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-foreground shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-8 py-3"
                     >
                       <Mic className="h-5 w-5 mr-2" />
                       Start Recording
@@ -282,7 +282,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
                   ) : (
                     <Button
                       onClick={stopRecording}
-                      className="bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-8 py-3"
+                      className="bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-foreground shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 font-semibold px-8 py-3"
                     >
                       <MicOff className="h-5 w-5 mr-2" />
                       Stop Recording
@@ -304,26 +304,26 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
           {showFileUpload && (
             <TabsContent value="media" className="space-y-4">
               <div className="text-center space-y-4">
-                <p className="text-sm text-white/60">
+                <p className="text-sm text-muted-foreground">
                   Upload images, videos, or other files
                 </p>
-                
+
                 <div className="flex justify-center gap-3">
                   <Button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={disabled}
                     variant="outline"
-                    className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm px-6 py-3"
+                    className="bg-secondary/60 border-border text-foreground hover:bg-secondary/80 backdrop-blur-sm px-6 py-3"
                   >
                     <Image className="h-5 w-5 mr-2" />
                     Image/Video
                   </Button>
-                  
+
                   <Button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={disabled}
                     variant="outline"
-                    className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm px-6 py-3"
+                    className="bg-secondary/60 border-border text-foreground hover:bg-secondary/80 backdrop-blur-sm px-6 py-3"
                   >
                     <Paperclip className="h-5 w-5 mr-2" />
                     File
@@ -345,10 +345,10 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
           {showEmoji && (
             <TabsContent value="emoji" className="space-y-4">
               <div className="text-center space-y-4">
-                <p className="text-sm text-white/60">
+                <p className="text-sm text-muted-foreground">
                   Select an emoji to send
                 </p>
-                
+
                 <div className="grid grid-cols-5 gap-3 max-w-xs mx-auto">
                   {commonEmojis.map((emoji, index) => (
                     <Button
@@ -356,7 +356,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
                       onClick={() => handleEmojiSelect(emoji)}
                       disabled={disabled}
                       variant="outline"
-                      className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm p-3 text-2xl hover:scale-110 transition-transform"
+                      className="bg-secondary/60 border-border text-foreground hover:bg-secondary/80 backdrop-blur-sm p-3 text-2xl hover:scale-110 transition-transform"
                     >
                       {emoji}
                     </Button>

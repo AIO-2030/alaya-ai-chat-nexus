@@ -7,7 +7,7 @@
 .pageBackground {
   min-height: 100vh;
   width: 100%;
-  background: #000000 !important;
+  background: var(--color-bg-primary);
   position: relative;
   overflow-x: hidden;
 }
@@ -16,9 +16,9 @@
 .mainContainer {
   height: 100%;
   border-radius: 1rem;
-  background-color: #1a1a1a;
+  background-color: var(--color-surface-primary);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -28,8 +28,8 @@
 .headerSection {
   flex-shrink: 0;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: #1a1a1a;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface-primary);
 }
 
 @media (min-width: 640px) {
@@ -42,8 +42,8 @@
 .tabsSection {
   flex-shrink: 0;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: #1a1a1a;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface-primary);
 }
 
 @media (min-width: 640px) {
@@ -54,22 +54,22 @@
 
 /* Buttons - Dark Gray */
 .buttonBase {
-  background-color: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
-  transition: all 200ms ease !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
+  transition: all 200ms ease;
 }
 
 .buttonBase:hover {
-  background-color: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .buttonBase:active {
-  background-color: #4a4a4a !important;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
@@ -81,76 +81,76 @@
 
 /* Active Button - Medium Gray with Highlight */
 .buttonActive {
-  background-color: #3a3a3a !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  color: #ffffff !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: all 200ms ease !important;
+  transition: all 200ms ease;
 }
 
 .buttonActive:hover {
-  background-color: #454545 !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .buttonActive:active {
-  background-color: #4a4a4a !important;
+  background-color: var(--color-surface-primary);
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Select/Dropdown - Dark Gray */
 .selectTrigger {
-  background-color: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
-  transition: all 200ms ease !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  transition: all 200ms ease;
 }
 
 .selectTrigger:hover {
-  background-color: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .selectTrigger:focus {
-  background-color: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   outline: 2px solid rgba(255, 255, 255, 0.4);
   outline-offset: 2px;
 }
 
 .selectContent {
-  background-color: #1a1a1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .selectItem {
-  background-color: #1a1a1a !important;
-  color: #ffffff !important;
-  transition: all 150ms ease !important;
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  transition: all 150ms ease;
 }
 
 .selectItem:hover {
-  background-color: #2a2a2a !important;
+  background-color: var(--color-surface-primary);
 }
 
 .selectItem:focus {
-  background-color: #2a2a2a !important;
+  background-color: var(--color-surface-primary);
   outline: none;
 }
 
 /* Gallery Items - Medium Gray */
 .galleryItem {
-  background-color: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  transition: all 200ms ease !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  transition: all 200ms ease;
 }
 
 .galleryItem:hover {
-  background-color: #3a3a3a !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -165,47 +165,47 @@
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   overscroll-behavior: contain;
-  background-color: #000000;
+  background-color: var(--color-bg-primary);
 }
 
 /* Tabs List - Dark Gray */
 .tabsList {
-  background-color: #1a1a1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .tabsTrigger {
-  background-color: #2a2a2a !important;
-  color: rgba(255, 255, 255, 0.9) !important;
-  transition: all 200ms ease !important;
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  transition: all 200ms ease;
 }
 
 .tabsTrigger:hover {
-  background-color: #404040 !important;
-  color: #ffffff !important;
+  background-color: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
 }
 
 .tabsTrigger:active {
-  background-color: #4a4a4a !important;
+  background-color: var(--color-surface-primary);
 }
 
 .tabsTrigger[data-state="active"] {
-  background-color: #3a3a3a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .tabsTrigger[data-state="active"]:hover {
-  background-color: #454545 !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 /* Empty State Card - Dark Gray */
 .emptyStateCard {
-  background-color: #1a1a1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
 }
 
 /* Base font smoothing utilities */
@@ -234,7 +234,7 @@
 /* Image container - Medium Gray */
 .imageContainer {
   aspect-ratio: 1;
-  background-color: #2a2a2a;
+  background-color: var(--color-surface-primary);
   border-radius: 0.5rem;
   display: flex;
   align-items: center;
@@ -244,7 +244,7 @@
 
 .imageContainerWithPadding {
   aspect-ratio: 1;
-  background-color: #2a2a2a;
+  background-color: var(--color-surface-primary);
   border-radius: 0.5rem;
   padding: 0.25rem;
   display: flex;
@@ -269,23 +269,23 @@
 
 /* Delete Button - Special Red Hover Effect */
 .buttonDelete {
-  background-color: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
-  transition: all 200ms ease !important;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
+  transition: all 200ms ease;
 }
 
 .buttonDelete:hover {
-  background-color: rgba(239, 68, 68, 0.2) !important;
-  border-color: rgba(239, 68, 68, 0.4) !important;
-  color: #fca5a5 !important;
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
 }
 
 .buttonDelete:active {
-  background-color: rgba(239, 68, 68, 0.3) !important;
-  border-color: rgba(239, 68, 68, 0.5) !important;
+  background-color: rgba(239, 68, 68, 0.3);
+  border-color: rgba(239, 68, 68, 0.5);
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(239, 68, 68, 0.2);
 }

@@ -14,6 +14,7 @@
     "build": "tsc && vite build",
     "build:dev": "vite build --mode development",
     "test:blufi": "vitest run tests/blufiProtocol.test.ts",
+    "check:contrast": "node scripts/check-v3-contrast.mjs",
     "format": "prettier --write \"src/**/*.{json,js,jsx,ts,tsx,css,scss}\"",
     "dev": "vite"
   },

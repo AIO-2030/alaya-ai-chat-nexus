@@ -31,7 +31,7 @@ const toastVariants = cva(
         destructive:
           "destructive group border-destructive bg-destructive text-destructive-foreground",
         success:
-          "border border-green-500/30 bg-gradient-to-r from-green-500/90 to-emerald-500/90 text-white",
+          "border border-green-500/30 bg-gradient-to-r from-green-500/90 to-emerald-500/90 text-foreground",
       },
     },
     defaultVariants: {

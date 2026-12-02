@@ -172,8 +172,9 @@
 }
 
 .auth__error {
+  composes: inline from "./ErrorMessage.module.css";
   font-size: var(--text-sm);
-  color: var(--status-error);
+
 }
 
 .auth__help {

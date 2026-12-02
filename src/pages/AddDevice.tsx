@@ -6,7 +6,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { useAuth } from '../lib/auth';
 import { useSolanaWallet } from '../lib/solanaWallet';
 import { AppHeader } from '../components/AppHeader';
-import { AppSidebar } from '../components/AppSidebar';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { PageLayout } from '../components/PageLayout';
 import { useDeviceManagement } from '../hooks/useDeviceManagement';
@@ -26,16 +25,16 @@ const AddDevice = () => {
   const [selectedWifi, setSelectedWifi] = useState<any>(null);
   const [isSubmittingPassword, setIsSubmittingPassword] = useState(false);
   const [wifiSsid, setWifiSsid] = useState('');
-  
+
   // Manual WiFi input states
   const [showManualWifiDialog, setShowManualWifiDialog] = useState(false);
   const [manualWifiSSID, setManualWifiSSID] = useState('');
   const [manualWifiSecurity, setManualWifiSecurity] = useState('WPA2');
-  
+
   // Inline edit for SSID within WiFi list
   const [editingNetworkId, setEditingNetworkId] = useState<string | null>(null);
   const [editingSsid, setEditingSsid] = useState('');
-  
+
   // Device management hook - only for device initialization
   const {
     deviceInitState,
@@ -70,7 +69,7 @@ const AddDevice = () => {
 
   const handleWifiPasswordSubmit = async () => {
     if (!wifiPassword.trim() || isSubmittingPassword) return;
-    
+
     setIsSubmittingPassword(true);
     try {
       // Use the selected WiFi network from local state
@@ -78,21 +77,21 @@ const AddDevice = () => {
         console.error('No WiFi network selected');
         return;
       }
-      
+
       // Create WiFi network with password
       const wifiWithPassword = {
         ...selectedWifi,
         name: (wifiSsid || '').trim() || selectedWifi.name,
         password: wifiPassword
       };
-      
+
       await selectWiFi(wifiWithPassword);
-      
+
       // Close dialog and reset state after successful submission
       setShowPasswordDialog(false);
       setWifiPassword('');
       setSelectedWifi(null);
-      
+
       // Continue with device initialization after WiFi configuration
       // The deviceInitManager will handle the rest of the process
     } catch (error) {
@@ -112,7 +111,7 @@ const AddDevice = () => {
 
   const handleManualWifiSubmit = async () => {
     if (!manualWifiSSID.trim()) return;
-    
+
     try {
       // Create a WiFi network object with manual input (without password)
       const manualWifiNetwork = {
@@ -123,7 +122,7 @@ const AddDevice = () => {
         frequency: 2400, // Default to 2.4GHz
         channel: 6 // Default channel
       };
-      
+
       // Store the manual WiFi network and show password dialog
       setSelectedWifi(manualWifiNetwork);
       setShowManualWifiDialog(false);
@@ -179,10 +178,10 @@ const AddDevice = () => {
     return (
       <div className={styles.addDevice__container}>
         <div className="relative">
-          <div className="w-16 h-16 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
-          <div className="absolute inset-0 w-16 h-16 border-4 border-purple-400/20 border-r-purple-400 rounded-full animate-spin animation-delay-150"></div>
+          <div className="w-16 h-16 border-4 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+          <div className="absolute inset-0 w-16 h-16 border-4 border-brand-300/20 border-r-brand-400 rounded-full animate-spin animation-delay-150"></div>
           <div className="mt-4 text-center">
-            <div className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl font-semibold">
+            <div className="text-foreground text-xl font-semibold">
               {t('common.initializingAI')}
             </div>
           </div>
@@ -212,16 +211,16 @@ const AddDevice = () => {
             <line x1="25%" y1="25%" x2="75%" y2="75%" stroke="url(#gradient3)" className={styles.addDevice__neural__line}/>
             <defs>
               <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#8b5cf6" />
+                <stop offset="0%" stopColor="#6CB5D0" />
+                <stop offset="100%" stopColor="#59A3C2" />
               </linearGradient>
               <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#3b82f6" />
+                <stop offset="0%" stopColor="#59A3C2" />
+                <stop offset="100%" stopColor="#286786" />
               </linearGradient>
               <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#3b82f6" />
+                <stop offset="0%" stopColor="#6CB5D0" />
+                <stop offset="100%" stopColor="#286786" />
               </linearGradient>
             </defs>
           </svg>
@@ -229,7 +228,7 @@ const AddDevice = () => {
 
         {/* Header */}
         <AppHeader showSidebarTrigger={false} />
-        
+
         {/* Back Button */}
         <div className={styles.addDevice__header}>
           <Button
@@ -267,7 +266,7 @@ const AddDevice = () => {
                     {/* Step Progress */}
                     <div className={styles.addDevice__progress}>
                       <div className={styles.addDevice__progress__header}>
-                        <span className={styles.addDevice__progress__step}>Step {currentStep === DeviceInitStep.INIT ? 0 : 
+                        <span className={styles.addDevice__progress__step}>Step {currentStep === DeviceInitStep.INIT ? 0 :
                           currentStep === DeviceInitStep.BLUETOOTH_SCAN || currentStep === DeviceInitStep.BLUETOOTH_SELECT ? 1 :
                           currentStep === DeviceInitStep.BLUETOOTH_CONNECT ? 2 :
                           currentStep === DeviceInitStep.WIFI_SCAN || currentStep === DeviceInitStep.WIFI_SELECT || currentStep === DeviceInitStep.WIFI_MANUAL_INPUT ? 3 :
@@ -276,15 +275,15 @@ const AddDevice = () => {
                         <span className={styles.addDevice__progress__description}>{stepDescription}</span>
                       </div>
                       <div className={styles.addDevice__progress__bar}>
-                        <div 
+                        <div
                           className={styles.addDevice__progress__bar__fill}
-                          style={{ 
+                          style={{
                             width: `${currentStep === DeviceInitStep.INIT ? 0 :
                               currentStep === DeviceInitStep.BLUETOOTH_SCAN || currentStep === DeviceInitStep.BLUETOOTH_SELECT ? 20 :
                               currentStep === DeviceInitStep.BLUETOOTH_CONNECT ? 40 :
                               currentStep === DeviceInitStep.WIFI_SCAN || currentStep === DeviceInitStep.WIFI_SELECT || currentStep === DeviceInitStep.WIFI_MANUAL_INPUT ? 60 :
                               currentStep === DeviceInitStep.WIFI_CONFIG ? 80 :
-                              currentStep === DeviceInitStep.SUCCESS ? 100 : 0}%` 
+                              currentStep === DeviceInitStep.SUCCESS ? 100 : 0}%`
                           }}
                         ></div>
                       </div>
@@ -311,7 +310,7 @@ const AddDevice = () => {
                               <div className={styles.addDevice__init__step__item__subtitle}>Find and connect to your device</div>
                             </div>
                           </div>
-                          
+
                           <div className={styles.addDevice__init__step__item}>
                             <div className={`${styles.addDevice__init__step__item__icon} ${styles['addDevice__init__step__item__icon--cyan']}`}>
                               <Wifi className={`${styles.addDevice__init__step__item__icon__svg} ${styles['addDevice__init__step__item__icon__svg--cyan']}`} />
@@ -321,7 +320,7 @@ const AddDevice = () => {
                               <div className={styles.addDevice__init__step__item__subtitle}>Device scans for nearby WiFi networks</div>
                             </div>
                           </div>
-                          
+
                           <div className={styles.addDevice__init__step__item}>
                             <div className={`${styles.addDevice__init__step__item__icon} ${styles['addDevice__init__step__item__icon--green']}`}>
                               <Check className={`${styles.addDevice__init__step__item__icon__svg} ${styles['addDevice__init__step__item__icon__svg--green']}`} />
@@ -332,7 +331,7 @@ const AddDevice = () => {
                             </div>
                           </div>
                         </div>
-                        
+
                         <div className={styles.addDevice__init__step__button}>
                           <Button
                             onClick={handleStartDeviceInit}
@@ -352,7 +351,7 @@ const AddDevice = () => {
                           <h3 className={styles.addDevice__wifi__scan__title}>{t('common.requestingWifiNetworksTitle')}</h3>
                           <p className={styles.addDevice__wifi__scan__description}>{t('common.requestingWifiNetworksDesc')}</p>
                         </div>
-                        
+
                         <div className={styles.addDevice__wifi__scan__manual}>
                           <Button
                             onClick={handleShowManualWifiDialog}
@@ -374,7 +373,7 @@ const AddDevice = () => {
                           <h3 className={styles.addDevice__wifi__manual__title}>{t('common.enterWifiNameTitle')}</h3>
                           <p className={styles.addDevice__wifi__manual__description}>{t('common.enterWifiNameDesc')}</p>
                         </div>
-                        
+
                         <div className={styles.addDevice__wifi__manual__form}>
                           <div className={styles.addDevice__wifi__manual__field}>
                             <label className={styles.addDevice__wifi__manual__label}>{t('common.wifiSsidLabel')}</label>
@@ -387,7 +386,7 @@ const AddDevice = () => {
                               onKeyPress={(e) => e.key === 'Enter' && handleManualWifiSubmit()}
                             />
                           </div>
-                          
+
                           <div className={styles.addDevice__wifi__manual__field}>
                             <label className={styles.addDevice__wifi__manual__label}>{t('common.wifiSecurityType')}</label>
                             <select
@@ -402,7 +401,7 @@ const AddDevice = () => {
                               <option value="WPA3">WPA3</option>
                             </select>
                           </div>
-                          
+
                           <div className={styles.addDevice__wifi__manual__actions}>
                             <Button
                               onClick={() => setShowManualWifiDialog(false)}
@@ -430,7 +429,7 @@ const AddDevice = () => {
                           <Wifi className={styles.addDevice__wifi__select__icon} />
                           <h3 className={styles.addDevice__wifi__select__title}>{t('common.selectWifiNetworkTitle')}</h3>
                           <p className={styles.addDevice__wifi__select__description}>{t('common.selectWifiNetworkDesc')}</p>
-                          
+
                           <div className={styles.addDevice__wifi__select__manual}>
                             <Button
                               onClick={handleShowManualWifiDialog}
@@ -443,13 +442,13 @@ const AddDevice = () => {
                             </Button>
                           </div>
                         </div>
-                        
+
                         <div className={styles.addDevice__wifi__list}>
                           <div className={styles.addDevice__wifi__list__content}>
                               {deviceInitState.wifiNetworks && deviceInitState.wifiNetworks.length > 0 ? (
                                 deviceInitState.wifiNetworks.map((network) => (
-                                  <div 
-                                    key={network.id} 
+                                  <div
+                                    key={network.id}
                                     className={styles.addDevice__wifi__item}
                                     onClick={() => { if (editingNetworkId) return; handleWifiSelected(network); }}
                                   >
@@ -513,8 +512,8 @@ const AddDevice = () => {
                                     <div className={styles.addDevice__wifi__item__signal}>
                                       <div className={styles.addDevice__wifi__item__signal__info}>
                                         <div className={styles.addDevice__wifi__item__signal__quality}>
-                                          {network.strength > -50 ? 'Excellent' : 
-                                           network.strength > -60 ? 'Good' : 
+                                          {network.strength > -50 ? 'Excellent' :
+                                           network.strength > -60 ? 'Good' :
                                            network.strength > -70 ? 'Fair' : 'Poor'}
                                         </div>
                                         <div className={styles.addDevice__wifi__item__signal__channel}>
@@ -558,13 +557,13 @@ const AddDevice = () => {
                           <h3 className={styles.addDevice__bluetooth__select__title}>Select Bluetooth Device</h3>
                           <p className={styles.addDevice__bluetooth__select__description}>Choose the device to configure</p>
                         </div>
-                        
+
                         <div className={styles.addDevice__bluetooth__list}>
                           <div className={styles.addDevice__bluetooth__list__content}>
                           {deviceInitState.bluetoothDevices && deviceInitState.bluetoothDevices.length > 0 ? (
                             deviceInitState.bluetoothDevices.map((device) => (
-                              <div 
-                                key={device.id} 
+                              <div
+                                key={device.id}
                                 className={styles.addDevice__bluetooth__item}
                                 onClick={() => handleBluetoothDeviceSelected(device)}
                               >
@@ -615,10 +614,10 @@ const AddDevice = () => {
                           <h3 className={styles.addDevice__wifi__config__title}>Configuring WiFi on Device...</h3>
                           <p className={styles.addDevice__wifi__config__description}>Sending WiFi credentials and activation code to device via Bluetooth</p>
                         </div>
-                        
+
                         <div className={styles.addDevice__wifi__config__progress}>
                           <div className={styles.addDevice__wifi__config__progress__bar}>
-                            <div 
+                            <div
                               className={styles.addDevice__wifi__config__progress__bar__fill}
                               style={{ width: `${deviceInitState.connectionProgress}%` }}
                             ></div>
@@ -627,7 +626,7 @@ const AddDevice = () => {
                             Progress: {deviceInitState.connectionProgress}%
                           </div>
                         </div>
-                        
+
                         <div className={styles.addDevice__wifi__config__steps}>
                           <div className={styles.addDevice__wifi__config__step}>
                             <Check className={styles.addDevice__wifi__config__step__icon} />
@@ -664,7 +663,7 @@ const AddDevice = () => {
                             <h3 className={styles.addDevice__success__title}>{t('common.deviceConnectedSuccessfully')}</h3>
                             <p className={styles.addDevice__success__description}>{t('common.deviceConnectedDescription')}</p>
                           </div>
-                          
+
                           <div className={styles.addDevice__success__info}>
                             <div className={styles.addDevice__success__info__item}>
                               <span className={styles.addDevice__success__info__label}>Device Name:</span>
@@ -679,7 +678,7 @@ const AddDevice = () => {
                               <span className={`${styles.addDevice__success__info__value} ${styles['addDevice__success__info__value--connected']}`}>Connected</span>
                             </div>
                           </div>
-                          
+
                           <div className={styles.addDevice__success__actions}>
                             <Button
                               onClick={handleSubmitDeviceRecord}
@@ -738,7 +737,7 @@ const AddDevice = () => {
                 {t('common.enterWifiNameDesc')}
               </p>
             </DialogHeader>
-            
+
             <div className={styles.addDevice__dialog__form}>
               <div className={styles.addDevice__dialog__field}>
                 <label className={styles.addDevice__dialog__label}>{t('common.wifiSsidLabel')}</label>
@@ -751,7 +750,7 @@ const AddDevice = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleManualWifiSubmit()}
                 />
               </div>
-              
+
               <div className={styles.addDevice__dialog__field}>
                 <label className={styles.addDevice__dialog__label}>{t('common.wifiSecurityType')}</label>
                 <select
@@ -766,7 +765,7 @@ const AddDevice = () => {
                   <option value="WPA3">WPA3</option>
                 </select>
               </div>
-              
+
               <div className={styles.addDevice__dialog__actions}>
                 <Button
                   onClick={() => setShowManualWifiDialog(false)}
@@ -807,7 +806,7 @@ const AddDevice = () => {
                 {t('common.enterWifiPasswordDesc')}
               </p>
             </DialogHeader>
-            
+
             <div className={styles.addDevice__dialog__form}>
               <div className={styles.addDevice__dialog__field}>
                 <label className={styles.addDevice__dialog__label}>{t('common.network')}</label>
@@ -819,7 +818,7 @@ const AddDevice = () => {
                   className={styles.addDevice__dialog__input}
                 />
               </div>
-              
+
               <div className={styles.addDevice__dialog__field}>
                 <label className={styles.addDevice__dialog__label}>{t('common.password')}</label>
                 <div className={styles.addDevice__dialog__input__wrapper}>
@@ -842,7 +841,7 @@ const AddDevice = () => {
                   </Button>
                 </div>
               </div>
-              
+
               <div className={styles.addDevice__dialog__actions}>
                 <Button
                   onClick={() => setShowPasswordDialog(false)}
@@ -877,4 +876,4 @@ const AddDevice = () => {
   );
 };
 
-export default AddDevice; 
+export default AddDevice;

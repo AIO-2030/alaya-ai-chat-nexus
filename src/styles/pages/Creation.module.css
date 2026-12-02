@@ -6,21 +6,21 @@
 /* Page Background - Pure Black */
 .creation__page {
   min-height: 100vh;
-  background-color: #000000 !important;
+  background-color: var(--color-bg-primary);
   padding-bottom: calc(var(--bottom-nav-height) + var(--spacing-lg));
 }
 
 /* Main Container */
 .creation__container {
-  background-color: #000000;
+  background-color: var(--color-bg-primary);
 }
 
 /* Content Panel - Gray Background */
 .creation__content-panel {
-  background-color: #000000 !important;
-  border: 2px solid rgba(255, 255, 255, 0.15) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  background-color: var(--color-bg-primary);
+  border: 2px solid var(--color-border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Header Section - Darker Gray */
@@ -55,26 +55,26 @@
 
 /* Tool Button - Active State */
 .creation__tool-button--active {
-  background-color: #FFFFFF !important;
-  background: #FFFFFF !important;
-  border-color: #BDBDBD !important;
-  border: 1px solid #BDBDBD !important;
-  color: #000000 !important;
+  background-color: var(--color-surface-primary);
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 .creation__tool-button--active svg {
-  color: #000000 !important;
-  stroke: #000000 !important;
-  fill: #000000 !important;
+  color: var(--color-text-primary);
+  stroke: var(--color-text-primary);
+  fill: var(--color-text-primary);
 }
 
 /* Tool Button - Inactive State */
 .creation__tool-button {
-  background-color: #FFFFFF !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E0E0E0 !important;
-  border-color: #E0E0E0 !important;
-  color: #000000 !important;
+  background-color: var(--color-surface-primary);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 /* Override Button component default styles - Must override Tailwind classes */
@@ -82,38 +82,38 @@ button.creation__tool-button,
 button.creation__tool-button.bg-background,
 button.creation__tool-button[class*="bg-background"],
 .creation__tool-button.bg-background {
-  background-color: #FFFFFF !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E0E0E0 !important;
-  border-color: #E0E0E0 !important;
-  color: #000000 !important;
+  background-color: var(--color-surface-primary);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 .creation__tool-button svg,
 button.creation__tool-button svg,
 .creation__tool-button svg * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-  fill: #000000 !important;
+  color: var(--color-text-primary);
+  stroke: var(--color-text-primary);
+  fill: var(--color-text-primary);
 }
 
 .creation__tool-button:hover,
 button.creation__tool-button:hover,
 .creation__tool-button.bg-accent:hover,
 button.creation__tool-button.bg-accent:hover {
-  background-color: #F5F5F5 !important;
-  background: #F5F5F5 !important;
-  border-color: #BDBDBD !important;
-  border: 1px solid #BDBDBD !important;
-  color: #000000 !important;
+  background-color: #F5F5F5;
+  background: #F5F5F5;
+  border-color: var(--color-border-subtle);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 .creation__tool-button:hover svg,
 button.creation__tool-button:hover svg,
 .creation__tool-button:hover svg * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-  fill: #000000 !important;
+  color: var(--color-text-primary);
+  stroke: var(--color-text-primary);
+  fill: var(--color-text-primary);
 }
 
 /* Canvas Area - Dark Gray */
@@ -129,10 +129,10 @@ button.creation__tool-button:hover svg,
 
 /* AI Creation Card - Lighter Gray with Highlighted Background and Text Box */
 .creation__ai-card {
-  background-color: #616161 !important;
-  background: #616161 !important;
-  border: 2px solid #757575 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  background-color: #616161;
+  background: #616161;
+  border: 2px solid #757575;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   position: relative;
 }
 
@@ -140,33 +140,33 @@ button.creation__tool-button:hover svg,
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px solid #BDBDBD;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
   pointer-events: none;
   z-index: 1;
 }
 
 .creation__ai-card:hover {
-  background-color: #757575 !important;
-  background: #757575 !important;
-  border-color: #9E9E9E !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+  background-color: #757575;
+  background: #757575;
+  border-color: #9E9E9E;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
   transform: translateY(-2px);
 }
 
 .creation__ai-card:hover::before {
-  border-color: #E0E0E0;
+  border-color: var(--color-border-subtle);
 }
 
 /* AI Card Content Wrapper */
 .creation__ai-card-content {
   position: relative;
   z-index: 2;
-  background-color: rgba(0, 0, 0, 0.4) !important;
-  background: rgba(0, 0, 0, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.4);
   border-radius: 12px;
   margin: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid var(--color-border-subtle);
 }
 
 /* Color Palette Container - Dark Gray */
@@ -177,10 +177,10 @@ button.creation__tool-button:hover svg,
 
 /* Scale Display - White Background */
 .creation__scale-display {
-  background-color: #FFFFFF !important;
-  background: #FFFFFF !important;
-  border: 1px solid #E0E0E0 !important;
-  color: #000000 !important;
+  background-color: var(--color-surface-primary);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 /* Login Overlay - Dark Gray */
@@ -317,8 +317,9 @@ button.creation__tool-button:hover svg,
 }
 
 .creation__error {
+  composes: inline from "../components/ErrorMessage.module.css";
   font-size: var(--text-sm);
-  color: var(--status-error);
+
   margin-top: var(--spacing-xs);
 }
 
@@ -451,7 +452,7 @@ button.creation__tool-button:hover svg,
 }
 
 .creation__tag__remove:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background: var(--color-surface-primary);
 }
 
 .creation__tag__input {

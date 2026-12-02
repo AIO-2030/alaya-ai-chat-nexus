@@ -1,4 +1,6 @@
-# 页面迁移指南 - 黑白渐变背景
+# 页面迁移指南（历史版本）
+
+> 黑白渐变方案已废弃。页面修改必须遵循 [Univoice Design System V3.0](docs/univoice-design-system-v3.md) 和 `src/styles/theme.css`。
 
 ## 概述
 

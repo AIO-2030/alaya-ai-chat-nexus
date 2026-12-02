@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useRef } from 'react';
 import { useElevenLabsStable } from '../hooks/elevenlabhook-stable';
 import { Button } from '@/components/ui/button';
@@ -38,8 +39,8 @@ const SpeechToTextExample: React.FC = () => {
   };
 
   return (
-    <div className="p-6 bg-slate-800 rounded-lg">
-      <h3 className="text-lg font-semibold text-white mb-4">
+    <div className="p-6 bg-card rounded-lg">
+      <h3 className="text-lg font-semibold text-foreground mb-4">
         Speech to Text Example
       </h3>
       
@@ -47,7 +48,7 @@ const SpeechToTextExample: React.FC = () => {
         <div>
           <Button
             onClick={handleButtonClick}
-            className="bg-blue-500 hover:bg-blue-600 text-white"
+            className="bg-brand-1000 hover:bg-brand-100 text-foreground"
           >
             <Upload className="w-4 h-4 mr-2" />
             Select Audio File
@@ -62,30 +63,30 @@ const SpeechToTextExample: React.FC = () => {
           />
         </div>
 
-        <div className="text-sm text-gray-400">
+        <div className="text-sm text-muted-foreground">
           <p>Supported formats: All major audio and video formats</p>
           <p>Max file size: 3GB</p>
           <p>Language: English (auto-detected)</p>
         </div>
 
         {state.error && (
-          <div className="p-3 bg-red-500/20 border border-red-500/30 rounded text-red-300">
+          <div className={`p-3 border rounded ${errorStyles.message}`}>
             Error: {state.error}
           </div>
         )}
 
         <div className="space-y-2">
-          <h4 className="font-medium text-white">Recent Messages:</h4>
+          <h4 className="font-medium text-foreground">Recent Messages:</h4>
           <div className="max-h-40 overflow-y-auto space-y-1">
             {state.messages.slice(-5).map((message) => (
               <div
                 key={message.id}
                 className={`p-2 rounded text-sm ${
                   message.type === 'user'
-                    ? 'bg-blue-500/20 text-blue-300'
+                    ? 'bg-brand-1000/20 text-brand-600'
                     : message.type === 'agent'
                     ? 'bg-green-500/20 text-green-300'
-                    : 'bg-gray-500/20 text-gray-300'
+                    : 'bg-secondary0/20 text-muted-foreground'
                 }`}
               >
                 <span className="font-medium">{message.type}:</span> {message.content}

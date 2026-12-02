@@ -5,13 +5,11 @@ import { User, Smartphone, MoreHorizontal, ChevronRight, Edit, Save, X, Lock, Ey
 import { AppHeader } from '../components/AppHeader';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { PageLayout } from '../components/PageLayout';
-import { WalletConnectPanel } from '../components/WalletConnectPanel';
 import { upsertNickname, getUserInfoByPrincipal, changeUserPassword } from '../services/api/userApi';
 import { useToast } from '../hooks/use-toast';
 import { useDeviceStatus } from '../hooks/useDeviceStatus';
 import DeviceStatusIndicator from '../components/DeviceStatusIndicator';
 import { useSolanaWallet } from '../lib/solanaWallet';
-import { useLocation, useNavigate } from 'react-router-dom';
 import pageBaseStyles from '../styles/pages/PageBase.module.css';
 import styles from '../styles/pages/Profile.module.css';
 
@@ -19,8 +17,6 @@ const Profile = () => {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const { toast } = useToast();
-  const navigate = useNavigate();
-  const location = useLocation();
   const [isEditing, setIsEditing] = useState(false);
   const [nickname, setNickname] = useState(user?.nickname || '');
   const [isUpdating, setIsUpdating] = useState(false);
@@ -265,14 +261,6 @@ const Profile = () => {
                   </span>
                 </div>
               )}
-            </div>
-            
-            {/* Wallet connection & Start to Earn (shared WalletConnectPanel) */}
-            <div className={styles.profile__wallet__section}>
-              <WalletConnectPanel
-                variant="full"
-                onNavigateToTaskRewards={() => navigate({ pathname: '/task-rewards', search: location.search })}
-              />
             </div>
             
             {/* Password Change Section */}

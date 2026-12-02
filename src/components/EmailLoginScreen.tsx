@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -63,11 +64,10 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
   };
 
   return (
-    <div className={onClose ? "" : "min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900"}>
-      {!onClose && <div className="absolute inset-0 bg-black/20"></div>}
+    <div className={onClose ? "" : "min-h-screen flex items-center justify-center bg-background"}>
       
       <Card 
-        className="relative w-full max-w-md mx-4 bg-white/10 backdrop-blur-lg border-white/20"
+        className="relative w-full max-w-md mx-4 bg-card border-border shadow-xl"
         style={{
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
@@ -82,7 +82,7 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="absolute right-2 top-2 text-white/70 hover:text-white hover:bg-white/10 z-10"
+            className="absolute right-2 top-2 text-foreground/70 hover:text-foreground hover:bg-secondary/60 z-10"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >
             <X className="h-4 w-4" />
@@ -93,7 +93,7 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
           variant="ghost"
           size="sm"
           onClick={onBackToLogin}
-          className="absolute left-2 top-2 text-white/70 hover:text-white hover:bg-white/10"
+          className="absolute left-2 top-2 text-foreground/70 hover:text-foreground hover:bg-secondary/60"
           style={{ WebkitTapHighlightColor: 'transparent' }}
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
@@ -102,16 +102,16 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
         
         <CardHeader className="text-center pt-12">
           <div 
-            className="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-gradient-to-br from-cyan-400/20 to-purple-400/20 rounded-2xl border border-cyan-400/30"
+            className="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-secondary rounded-2xl border border-border"
             style={{
               WebkitTransform: 'translateZ(0)',
               transform: 'translateZ(0)',
             }}
           >
-            <Mail className="h-8 w-8 text-cyan-400" style={{ WebkitTransform: 'translateZ(0)' }} />
+            <Mail className="h-8 w-8 text-brand-600" style={{ WebkitTransform: 'translateZ(0)' }} />
           </div>
           <CardTitle 
-            className="text-2xl font-bold text-white"
+            className="text-2xl font-bold text-foreground"
             style={{
               WebkitFontSmoothing: 'antialiased',
               MozOsxFontSmoothing: 'grayscale',
@@ -122,7 +122,7 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
             {t('emailLogin.title') || 'Email Login'}
           </CardTitle>
           <CardDescription 
-            className="text-gray-300"
+            className="text-muted-foreground"
             style={{
               WebkitFontSmoothing: 'antialiased',
               MozOsxFontSmoothing: 'grayscale',
@@ -138,11 +138,11 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Field */}
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-white">
+              <Label htmlFor="email" className="text-foreground">
                 {t('emailLogin.email') || 'Email'}
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="email"
                   type="email"
@@ -150,18 +150,18 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={loading}
-                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 focus:ring-cyan-400"
+                  className="pl-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground focus:border-brand-500 focus:ring-brand-600"
                 />
               </div>
             </div>
 
             {/* Password Field */}
             <div className="space-y-2">
-              <Label htmlFor="password" className="text-white">
+              <Label htmlFor="password" className="text-foreground">
                 {t('emailLogin.password') || 'Password'}
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -169,12 +169,12 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={loading}
-                  className="pl-10 pr-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:border-cyan-400 focus:ring-cyan-400"
+                  className="pl-10 pr-10 bg-secondary/60 border-border text-foreground placeholder:text-muted-foreground focus:border-brand-500 focus:ring-brand-600"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -183,8 +183,8 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 rounded-md bg-red-500/20 border border-red-500/50">
-                <p className="text-sm text-red-200">{error}</p>
+              <div role="alert" className={`p-3 rounded-md border ${errorStyles.message}`}>
+                <p className={`text-sm ${errorStyles.text}`}>{error}</p>
               </div>
             )}
 
@@ -192,7 +192,7 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 active:from-cyan-600 active:to-purple-600 text-white font-semibold py-6 shadow-lg hover:shadow-cyan-500/30 border border-cyan-400/30 transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary text-primary-foreground font-semibold py-6 shadow-sm hover:bg-primary/90 hover:shadow-md border-0 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 WebkitTapHighlightColor: 'transparent',
                 WebkitFontSmoothing: 'antialiased',
@@ -210,7 +210,7 @@ export const EmailLoginScreen: React.FC<EmailLoginScreenProps> = ({
           </form>
           
           <p 
-            className="text-xs text-gray-400 text-center mt-6"
+            className="text-xs text-muted-foreground text-center mt-6"
             style={{
               WebkitFontSmoothing: 'antialiased',
               MozOsxFontSmoothing: 'grayscale',

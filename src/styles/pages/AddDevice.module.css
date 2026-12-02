@@ -7,7 +7,7 @@
 .addDevice__container {
   min-height: 100vh;
   width: 100%;
-  background: #000000;
+  background: var(--color-bg-primary);
   position: relative;
   overflow: hidden;
 }
@@ -22,9 +22,9 @@
 .addDevice__container .addDevice__success__button,
 .addDevice__container .addDevice__error__button,
 .addDevice__container .addDevice__dialog__button {
-  background-color: #2a2a2a !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  border-color: transparent;
 }
 
 .addDevice__container button:hover:not(:disabled),
@@ -36,8 +36,8 @@
 .addDevice__container .addDevice__success__button:hover:not(:disabled),
 .addDevice__container .addDevice__error__button:hover,
 .addDevice__container .addDevice__dialog__button:hover:not(:disabled) {
-  background-color: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: var(--color-action-primary-hover);
+  border-color: transparent;
 }
 
 .addDevice__background {
@@ -105,13 +105,13 @@
 }
 
 .addDevice__back__button {
-  color: #ffffff !important;
-  background-color: transparent !important;
+  color: var(--color-text-primary);
+  background-color: transparent;
   padding: 0.5rem;
 }
 
 .addDevice__back__button:hover {
-  background-color: #1a1a1a !important;
+  background-color: var(--color-action-secondary);
 }
 
 .addDevice__back__icon {
@@ -131,8 +131,8 @@
   margin: 0.5rem;
   padding: 1rem;
   border-radius: 1rem;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -159,12 +159,12 @@
 .addDevice__page__header__icon {
   width: 2.5rem;
   height: 2.5rem;
-  background: #2a2a2a;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
 }
 
 @media (min-width: 768px) {
@@ -177,7 +177,7 @@
 .addDevice__page__header__icon__svg {
   width: 1.25rem;
   height: 1.25rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
@@ -190,7 +190,7 @@
 .addDevice__page__header__title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
@@ -200,7 +200,7 @@
 }
 
 .addDevice__page__header__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
 }
 
@@ -222,9 +222,9 @@
   margin: 0.5rem;
   margin-bottom: 1rem;
   border-radius: 1rem;
-  background: #1a1a1a;
+  background: var(--color-surface-primary);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
   overflow: hidden;
 }
 
@@ -261,26 +261,26 @@
 }
 
 .addDevice__progress__step {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
 }
 
 .addDevice__progress__description {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .addDevice__progress__bar {
   width: 100%;
-  background-color: #2a2a2a;
+  background-color: var(--color-surface-primary);
   border-radius: 9999px;
   height: 0.5rem;
 }
 
 .addDevice__progress__bar__fill {
   height: 0.5rem;
-  background: #404040;
+  background: var(--color-surface-primary);
   border-radius: 9999px;
   transition: width 500ms;
 }
@@ -303,8 +303,8 @@
 .addDevice__init__step__icon {
   width: 5rem;
   height: 5rem;
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -324,7 +324,7 @@
 .addDevice__init__step__icon__svg {
   width: 2.5rem;
   height: 2.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
@@ -337,7 +337,7 @@
 .addDevice__init__step__title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 0.75rem;
   text-align: center;
 }
@@ -350,7 +350,7 @@
 }
 
 .addDevice__init__step__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1rem;
   text-align: center;
 }
@@ -380,8 +380,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
 }
 
@@ -410,15 +410,15 @@
 }
 
 .addDevice__init__step__item__icon--purple {
-  background-color: #3a3a3a;
+  background-color: var(--color-surface-primary);
 }
 
 .addDevice__init__step__item__icon--cyan {
-  background-color: #3a3a3a;
+  background-color: var(--color-surface-primary);
 }
 
 .addDevice__init__step__item__icon--green {
-  background-color: #3a3a3a;
+  background-color: var(--color-surface-primary);
 }
 
 .addDevice__init__step__item__icon__svg {
@@ -434,15 +434,15 @@
 }
 
 .addDevice__init__step__item__icon__svg--purple {
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__init__step__item__icon__svg--cyan {
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__init__step__item__icon__svg--green {
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__init__step__item__text {
@@ -450,7 +450,7 @@
 }
 
 .addDevice__init__step__item__title {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 500;
   font-size: 0.875rem;
 }
@@ -462,7 +462,7 @@
 }
 
 .addDevice__init__step__item__subtitle {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
@@ -477,9 +477,9 @@
 }
 
 .addDevice__init__step__button__inner {
-  background: #2a2a2a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   padding: 0.5rem 1.5rem;
   font-size: 1rem;
   border-radius: 0.5rem;
@@ -494,8 +494,8 @@
 }
 
 .addDevice__init__step__button__inner:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 /* WiFi Scanning */
@@ -515,7 +515,7 @@
 .addDevice__wifi__scan__loader {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   animation: spin 1s linear infinite;
   margin: 0 auto;
   margin-bottom: 1.5rem;
@@ -533,12 +533,12 @@
 .addDevice__wifi__scan__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
 .addDevice__wifi__scan__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -548,15 +548,15 @@
 }
 
 .addDevice__wifi__scan__manual__button {
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__scan__manual__button:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__scan__manual__icon {
@@ -582,7 +582,7 @@
 .addDevice__wifi__manual__icon {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 auto;
   margin-bottom: 1rem;
 }
@@ -590,12 +590,12 @@
 .addDevice__wifi__manual__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
 }
 
 .addDevice__wifi__manual__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -614,28 +614,28 @@
 }
 
 .addDevice__wifi__manual__label {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .addDevice__wifi__manual__input {
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
 }
 
 .addDevice__wifi__manual__input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-muted);
 }
 
 .addDevice__wifi__manual__select {
   width: 100%;
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
 }
@@ -651,27 +651,27 @@
 }
 
 .addDevice__wifi__manual__button--cancel {
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__manual__button--cancel:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__manual__button--continue {
-  background: #2a2a2a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__manual__button--continue:hover:not(:disabled) {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__manual__button--continue:disabled {
@@ -694,7 +694,7 @@
 .addDevice__wifi__select__icon {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 auto;
   margin-bottom: 1rem;
 }
@@ -702,12 +702,12 @@
 .addDevice__wifi__select__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
 }
 
 .addDevice__wifi__select__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -716,16 +716,16 @@
 }
 
 .addDevice__wifi__select__manual__button {
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   font-size: 0.875rem;
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__select__manual__button:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__select__manual__icon {
@@ -735,9 +735,9 @@
 }
 
 .addDevice__wifi__list {
-  background: #1a1a1a;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .addDevice__wifi__list__content {
@@ -752,15 +752,15 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #2a2a2a;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
   transition: background-color 200ms;
   cursor: pointer;
 }
 
 .addDevice__wifi__item:hover {
-  background: #3a3a3a;
+  background: var(--color-surface-primary);
 }
 
 .addDevice__wifi__item__content {
@@ -774,19 +774,19 @@
 .addDevice__wifi__item__icon {
   width: 3rem;
   height: 3rem;
-  background: #3a3a3a;
+  background: var(--color-surface-primary);
   border-radius: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .addDevice__wifi__item__icon__svg {
   width: 1.5rem;
   height: 1.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__wifi__item__info {
@@ -801,40 +801,40 @@
 }
 
 .addDevice__wifi__item__edit__input {
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
 }
 
 .addDevice__wifi__item__edit__input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-muted);
 }
 
 .addDevice__wifi__item__edit__button {
   font-size: 0.875rem;
-  color: #ffffff !important;
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: var(--color-action-primary-text);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__item__edit__button:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__item__edit__button--connect {
-  background: #2a2a2a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   transition: all 200ms ease;
 }
 
 .addDevice__wifi__item__edit__button--connect:hover:not(:disabled) {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__wifi__item__edit__button--connect:disabled {
@@ -849,7 +849,7 @@
 }
 
 .addDevice__wifi__item__name__text {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 500;
   font-size: 1.125rem;
   overflow: hidden;
@@ -861,14 +861,14 @@
   background: transparent;
   border: none;
   padding: 0.25rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-muted);
   width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
 }
 
 .addDevice__wifi__item__name__edit:hover {
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__wifi__item__name__edit__icon {
@@ -877,7 +877,7 @@
 }
 
 .addDevice__wifi__item__details {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -915,19 +915,19 @@
 }
 
 .addDevice__wifi__item__signal__quality {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
 .addDevice__wifi__item__signal__channel {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 0.75rem;
 }
 
 .addDevice__wifi__item__signal__icon {
   width: 1.5rem;
   height: 1.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__wifi__empty {
@@ -946,13 +946,13 @@
 .addDevice__wifi__empty__title {
   font-size: 1.125rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   margin-bottom: 0.5rem;
 }
 
 .addDevice__wifi__empty__description {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-text-muted);
 }
 
 /* Bluetooth Scanning */
@@ -972,7 +972,7 @@
 .addDevice__bluetooth__scan__loader {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   animation: spin 1s linear infinite;
   margin: 0 auto;
   margin-bottom: 1.5rem;
@@ -981,12 +981,12 @@
 .addDevice__bluetooth__scan__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
 .addDevice__bluetooth__scan__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -1005,7 +1005,7 @@
 .addDevice__bluetooth__select__icon {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin: 0 auto;
   margin-bottom: 1rem;
 }
@@ -1013,19 +1013,19 @@
 .addDevice__bluetooth__select__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
 }
 
 .addDevice__bluetooth__select__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
 .addDevice__bluetooth__list {
-  background: #1a1a1a;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
   padding: 0.5rem;
 }
 
@@ -1040,15 +1040,15 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  background: #2a2a2a;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
   transition: background-color 200ms;
   cursor: pointer;
 }
 
 .addDevice__bluetooth__item:hover {
-  background: #3a3a3a;
+  background: var(--color-surface-primary);
 }
 
 .addDevice__bluetooth__item__content {
@@ -1060,18 +1060,18 @@
 .addDevice__bluetooth__item__icon {
   width: 3rem;
   height: 3rem;
-  background: #3a3a3a;
+  background: var(--color-surface-primary);
   border-radius: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .addDevice__bluetooth__item__icon__svg {
   width: 1.5rem;
   height: 1.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__bluetooth__item__info {
@@ -1080,19 +1080,19 @@
 }
 
 .addDevice__bluetooth__item__name {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 500;
   font-size: 1.125rem;
 }
 
 .addDevice__bluetooth__item__details {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
 }
 
 .addDevice__bluetooth__item__signal {
   width: 1.5rem;
   height: 1.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__bluetooth__empty {
@@ -1111,13 +1111,13 @@
 .addDevice__bluetooth__empty__title {
   font-size: 1.125rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   margin-bottom: 0.5rem;
 }
 
 .addDevice__bluetooth__empty__description {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-text-muted);
 }
 
 /* Bluetooth Connection */
@@ -1137,7 +1137,7 @@
 .addDevice__bluetooth__connect__loader {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-action-primary-text);
   animation: spin 1s linear infinite;
   margin: 0 auto;
   margin-bottom: 1.5rem;
@@ -1146,12 +1146,12 @@
 .addDevice__bluetooth__connect__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-action-primary-text);
   margin-bottom: 1rem;
 }
 
 .addDevice__bluetooth__connect__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -1171,7 +1171,7 @@
 .addDevice__wifi__config__loader {
   width: 4rem;
   height: 4rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   animation: spin 1s linear infinite;
   margin: 0 auto;
   margin-bottom: 1.5rem;
@@ -1180,12 +1180,12 @@
 .addDevice__wifi__config__title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
 .addDevice__wifi__config__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1.125rem;
 }
 
@@ -1199,21 +1199,21 @@
 
 .addDevice__wifi__config__progress__bar {
   width: 100%;
-  background-color: #2a2a2a;
+  background-color: var(--color-surface-primary);
   border-radius: 9999px;
   height: 0.75rem;
 }
 
 .addDevice__wifi__config__progress__bar__fill {
   height: 0.75rem;
-  background: #404040;
+  background: var(--color-surface-primary);
   border-radius: 9999px;
   transition: width 500ms;
 }
 
 .addDevice__wifi__config__progress__text {
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
 }
 
 .addDevice__wifi__config__steps {
@@ -1228,13 +1228,13 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-primary);
 }
 
 .addDevice__wifi__config__step__icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 /* Success */
@@ -1268,8 +1268,8 @@
 .addDevice__success__icon {
   width: 5rem;
   height: 5rem;
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -1289,7 +1289,7 @@
 .addDevice__success__icon__svg {
   width: 2.5rem;
   height: 2.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
@@ -1302,7 +1302,7 @@
 .addDevice__success__title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
   padding: 0 1rem;
 }
@@ -1315,7 +1315,7 @@
 }
 
 .addDevice__success__description {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 1rem;
   padding: 0 1rem;
 }
@@ -1331,8 +1331,8 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1rem;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
   max-width: 28rem;
   margin: 0 auto;
@@ -1362,19 +1362,19 @@
 }
 
 .addDevice__success__info__label {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
 }
 
 .addDevice__success__info__value {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-weight: 500;
   font-size: 0.875rem;
   word-break: break-all;
 }
 
 .addDevice__success__info__value--connected {
-  color: #ffffff;
+  color: var(--color-action-primary-text);
 }
 
 .addDevice__success__actions {
@@ -1384,9 +1384,9 @@
 }
 
 .addDevice__success__button {
-  background: #2a2a2a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   padding: 0.5rem 1.5rem;
   font-size: 1rem;
   border-radius: 0.5rem;
@@ -1408,8 +1408,8 @@
 }
 
 .addDevice__success__button:hover:not(:disabled) {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__success__button:disabled {
@@ -1433,16 +1433,17 @@
 
 /* Error Display */
 .addDevice__error {
+  composes: message from "../components/ErrorMessage.module.css";
   padding: 1rem;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+
+
   border-radius: 0.5rem;
   max-width: 28rem;
   margin: 0 auto;
 }
 
 .addDevice__error__message {
-  color: #f87171;
+  composes: text from "../components/ErrorMessage.module.css";
   text-align: center;
 }
 
@@ -1452,16 +1453,16 @@
 }
 
 .addDevice__error__button {
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   font-size: 0.875rem;
   transition: all 200ms ease;
 }
 
 .addDevice__error__button:hover {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 /* Bottom Navigation */
@@ -1477,47 +1478,47 @@
 
 /* Dialog Styles */
 .addDevice__dialog {
-  background-color: #000000 !important;
-  border: 2px solid rgba(255, 255, 255, 0.15) !important;
+  background-color: var(--color-bg-primary);
+  border: 2px solid var(--color-border-subtle);
   width: 90vw;
   max-width: 28rem;
   margin: 0 auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
 }
 
 /* Override DialogContent default styles - ensure all text is white */
 .addDevice__dialog,
 .addDevice__dialog * {
-  color: #ffffff !important;
+  color: var(--color-text-primary);
 }
 
 /* Override any background colors in dialog */
 .addDevice__dialog [class*="bg-background"],
 .addDevice__dialog [class*="bg-white"],
 .addDevice__dialog [class*="bg-gray"] {
-  background-color: #000000 !important;
+  background-color: var(--color-bg-primary);
 }
 
 /* Close button styling */
 .addDevice__dialog button[class*="absolute"][class*="right-4"][class*="top-4"],
 .addDevice__dialog button[class*="rounded-sm"][class*="opacity-70"] {
-  color: #ffffff !important;
-  background-color: transparent !important;
-  opacity: 0.7 !important;
-  border: none !important;
+  color: var(--color-action-primary-text);
+  background-color: transparent;
+  opacity: 0.7;
+  border: none;
 }
 
 .addDevice__dialog button[class*="absolute"][class*="right-4"][class*="top-4"]:hover,
 .addDevice__dialog button[class*="rounded-sm"][class*="opacity-70"]:hover {
-  opacity: 1 !important;
-  background-color: #1a1a1a !important;
+  opacity: 1;
+  background-color: var(--color-surface-primary);
 }
 
 .addDevice__dialog button[class*="absolute"][class*="right-4"][class*="top-4"] svg,
 .addDevice__dialog button[class*="rounded-sm"][class*="opacity-70"] svg {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
+  color: var(--color-action-primary-text);
+  stroke: var(--color-action-primary-text);
 }
 
 @media (min-width: 640px) {
@@ -1549,7 +1550,7 @@
 }
 
 .addDevice__dialog__title {
-  color: #ffffff !important;
+  color: var(--color-text-primary);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -1558,11 +1559,11 @@
 .addDevice__dialog__title__icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .addDevice__dialog__description {
-  color: rgba(255, 255, 255, 0.6) !important;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   margin-top: 0.5rem;
 }
@@ -1580,36 +1581,36 @@
 }
 
 .addDevice__dialog__label {
-  color: #ffffff !important;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .addDevice__dialog__input {
-  background: #1a1a1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
 }
 
 .addDevice__dialog__input::placeholder {
-  color: rgba(255, 255, 255, 0.5) !important;
+  color: var(--color-text-muted);
 }
 
 .addDevice__dialog__input:focus {
-  outline: none !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  background: #2a2a2a !important;
-  color: #ffffff !important;
+  outline: none;
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
 }
 
 .addDevice__dialog__input:-webkit-autofill,
 .addDevice__dialog__input:-webkit-autofill:hover,
 .addDevice__dialog__input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #ffffff !important;
-  -webkit-box-shadow: 0 0 0px 1000px #1a1a1a inset !important;
-  box-shadow: 0 0 0px 1000px #1a1a1a inset !important;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px #1a1a1a inset;
+  box-shadow: 0 0 0px 1000px #1a1a1a inset;
 }
 
 /* Override Input component default styles in dialog */
@@ -1618,9 +1619,9 @@
 .addDevice__dialog input[class*="input"],
 .addDevice__dialog input[class*="bg-background"],
 .addDevice__dialog input[class*="border-input"] {
-  background-color: #1a1a1a !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-primary);
 }
 
 .addDevice__dialog input[type="text"]:focus,
@@ -1628,16 +1629,16 @@
 .addDevice__dialog input[class*="input"]:focus,
 .addDevice__dialog input[class*="bg-background"]:focus,
 .addDevice__dialog input[class*="border-input"]:focus {
-  background-color: #2a2a2a !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #ffffff !important;
-  outline: none !important;
-  box-shadow: none !important;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-primary);
+  outline: none;
+  box-shadow: none;
 }
 
 .addDevice__dialog input[type="text"]::placeholder,
 .addDevice__dialog input[type="password"]::placeholder {
-  color: rgba(255, 255, 255, 0.5) !important;
+  color: var(--color-text-muted);
 }
 
 .addDevice__dialog__input--password {
@@ -1653,20 +1654,20 @@
   right: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
-  background: transparent !important;
-  border: none !important;
-  color: rgba(255, 255, 255, 0.6) !important;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
   padding: 0.25rem;
   transition: color 200ms;
 }
 
 .addDevice__dialog__password__toggle:hover {
-  color: #ffffff !important;
-  background: transparent !important;
+  color: var(--color-text-primary);
+  background: transparent;
 }
 
 .addDevice__dialog__password__toggle svg {
-  color: inherit !important;
+  color: inherit;
 }
 
 .addDevice__dialog__password__toggle__icon {
@@ -1676,22 +1677,22 @@
 
 .addDevice__dialog__select {
   width: 100%;
-  background: #1a1a1a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
   border-radius: 0.375rem;
   padding: 0.5rem 0.75rem;
 }
 
 .addDevice__dialog__select:focus {
-  outline: none !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  background: #2a2a2a !important;
+  outline: none;
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-primary);
 }
 
 .addDevice__dialog__select option {
-  background: #1a1a1a !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
 }
 
 .addDevice__dialog__actions {
@@ -1705,15 +1706,15 @@
 }
 
 .addDevice__dialog__button--cancel {
-  background: #2a2a2a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-action-primary-text);
   transition: all 200ms ease;
 }
 
 .addDevice__dialog__button--cancel:hover:not(:disabled) {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__dialog__button--cancel:disabled {
@@ -1722,15 +1723,15 @@
 }
 
 .addDevice__dialog__button--connect {
-  background: #2a2a2a !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--color-surface-primary);
+  color: var(--color-action-primary-text);
+  border: 1px solid var(--color-border-subtle);
   transition: all 200ms ease;
 }
 
 .addDevice__dialog__button--connect:hover:not(:disabled) {
-  background: #404040 !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .addDevice__dialog__button--connect:disabled {

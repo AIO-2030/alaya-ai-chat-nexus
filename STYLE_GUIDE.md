@@ -1,4 +1,6 @@
-# Univoice Style Guide
+# Univoice Style Guide (Superseded)
+
+> The black-and-white rules below are historical and must not be used for new work. The canonical baseline is [Univoice Design System V3.0](docs/univoice-design-system-v3.md), backed by `src/styles/theme.css`.
 ## Black & White Design System
 
 ### 设计理念

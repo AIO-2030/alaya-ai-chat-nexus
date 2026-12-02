@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Dialog,
@@ -226,14 +227,14 @@ export const VoiceRecordingDialog: React.FC<VoiceRecordingDialogProps> = ({
           {!audioBlob && (
             <div className="space-y-2">
               <div className="flex items-center justify-center">
-                <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center">
+                <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-brand-300 to-brand-600 flex items-center justify-center">
                   {isRecording && !isPaused && (
                     <div className="absolute inset-0 rounded-full bg-red-500 animate-ping opacity-75"></div>
                   )}
                   {isRecording || isPaused ? (
-                    <MicOff className="w-12 h-12 text-white" />
+                    <MicOff className="w-12 h-12 text-foreground" />
                   ) : (
-                    <Mic className="w-12 h-12 text-white" />
+                    <Mic className="w-12 h-12 text-foreground" />
                   )}
                 </div>
               </div>
@@ -250,9 +251,9 @@ export const VoiceRecordingDialog: React.FC<VoiceRecordingDialogProps> = ({
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="w-full bg-secondary rounded-full h-2">
                 <div
-                  className="bg-gradient-to-r from-cyan-500 to-purple-500 h-2 rounded-full transition-all duration-100"
+                  className="bg-gradient-to-r from-brand-300 to-brand-600 h-2 rounded-full transition-all duration-100"
                   style={{ width: `${progress}%` }}
                 ></div>
               </div>
@@ -299,7 +300,7 @@ export const VoiceRecordingDialog: React.FC<VoiceRecordingDialogProps> = ({
 
           {/* Error Message */}
           {error && (
-            <div className="text-sm text-red-500 text-center">{error}</div>
+            <div className={`text-sm text-center ${errorStyles.inline}`}>{error}</div>
           )}
         </div>
 

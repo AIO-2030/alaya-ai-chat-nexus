@@ -13,6 +13,7 @@ import {
   getMemoryContextWeak,
   type MessageItem,
   type MemoryContextSummary,
+  type RuntimeUserInfo,
 } from '../services/api/univoiceChatApi';
 import type { DeviceType } from '../../declarations/aio-base-backend/aio-base-backend.did.d.ts';
 import { ArrowLeft, Bot, Link2, Send, Smile, Smartphone, Trash2, X } from 'lucide-react';
@@ -20,7 +21,6 @@ import { ArrowLeft, Bot, Link2, Send, Smile, Smartphone, Trash2, X } from 'lucid
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth } from '../lib/auth';
-import { AppSidebar } from '../components/AppSidebar';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { useToast } from '../hooks/use-toast';
 import { AppHeader } from '../components/AppHeader';
@@ -28,10 +28,10 @@ import { PageLayout } from '../components/PageLayout';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ContactInfo } from '../services/api/userApi';
-import { 
-  ChatMessageInfo, 
-  sendChatMessage, 
-  getRecentChatMessages, 
+import {
+  ChatMessageInfo,
+  sendChatMessage,
+  getRecentChatMessages,
   getChatHistory,
   getChatMessagesPaginated,
   getChatMessageCount,
@@ -105,7 +105,7 @@ const Chat = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  
+
   // Get contact information from URL parameters
   const contactId = searchParams.get('contactId');
   const contactName = searchParams.get('contactName') || 'Unknown';
@@ -149,22 +149,22 @@ const Chat = () => {
         hasData: !!savedContactInfo,
         rawData: savedContactInfo
       });
-      
+
       if (savedContactInfo) {
         const contactInfo = JSON.parse(savedContactInfo);
         const timeDiff = Date.now() - contactInfo.timestamp;
         const isRecent = timeDiff < 5 * 60 * 1000; // Valid within 5 minutes
-        
+
         console.log('[Chat] SessionStorage contact info analysis:', {
           contactInfo,
           timeDiffSeconds: Math.round(timeDiff / 1000),
           isRecent,
           hasContactPrincipalId: !!contactInfo.contactPrincipalId
         });
-        
+
         if (isRecent && contactInfo.contactPrincipalId) {
           console.log('[Chat] Restoring contact info from sessionStorage:', contactInfo);
-          
+
           // Build restored URL parameters
           const restoreParams = new URLSearchParams();
           if (contactInfo.contactId !== null && contactInfo.contactId !== undefined) {
@@ -178,13 +178,13 @@ const Chat = () => {
           if (contactInfo.contactIsOnline !== undefined) restoreParams.set('contactIsOnline', contactInfo.contactIsOnline.toString());
           if (contactInfo.contactNickname) restoreParams.set('contactNickname', contactInfo.contactNickname);
           if (contactInfo.contactPrincipalId) restoreParams.set('contactPrincipalId', contactInfo.contactPrincipalId);
-          
+
           // Preserve current gifData parameter (if any)
           const currentGifData = searchParams.get('gifData');
           if (currentGifData) {
             restoreParams.set('gifData', currentGifData);
           }
-          
+
           // Navigate first, then clear sessionStorage after navigation completes
           navigate(`/chat?${restoreParams.toString()}`, { replace: true });
           // Clear sessionStorage after navigation to prevent re-restoration
@@ -198,12 +198,12 @@ const Chat = () => {
             timeDiffMinutes: Math.round(timeDiff / 60000),
             contactInfo
           });
-          
+
           // For now, extend the time limit to 30 minutes for Gallery returns
           const isWithinExtendedTime = timeDiff < 30 * 60 * 1000; // 30 minutes
           if (isWithinExtendedTime) {
             console.log('[Chat] Using extended time limit, restoring contact info');
-            
+
             // Build restored URL parameters
             const restoreParams = new URLSearchParams();
             if (contactInfo.contactId) restoreParams.set('contactId', contactInfo.contactId);
@@ -215,13 +215,13 @@ const Chat = () => {
             if (contactInfo.contactIsOnline !== undefined) restoreParams.set('contactIsOnline', contactInfo.contactIsOnline.toString());
             if (contactInfo.contactNickname) restoreParams.set('contactNickname', contactInfo.contactNickname);
             if (contactInfo.contactPrincipalId) restoreParams.set('contactPrincipalId', contactInfo.contactPrincipalId);
-            
+
             // Preserve current gifData parameter (if any)
             const currentGifData = searchParams.get('gifData');
             if (currentGifData) {
               restoreParams.set('gifData', currentGifData);
             }
-            
+
             // Navigate first, then clear sessionStorage after navigation completes
             navigate(`/chat?${restoreParams.toString()}`, { replace: true });
             // Clear sessionStorage after navigation to prevent re-restoration
@@ -274,7 +274,7 @@ const Chat = () => {
   const [aiSuggestionLoading, setAiSuggestionLoading] = useState(false);
   const [memoryContext, setMemoryContext] = useState<MemoryContextSummary | null>(null);
   const [memoryContextLoading, setMemoryContextLoading] = useState(false);
-  
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState(0);
   const [hasMoreMessages, setHasMoreMessages] = useState(true);
@@ -329,7 +329,7 @@ const Chat = () => {
     }
     return lines.slice(0, 5);
   }, [memoryContext, t]);
-  
+
 
   // Handle immediate restoration in useEffect to avoid React error #310
   useEffect(() => {
@@ -350,7 +350,7 @@ const Chat = () => {
           const contactInfo = JSON.parse(savedContactInfo);
           if (contactInfo.contactPrincipalId) {
             console.log('[Chat] Found contact info in sessionStorage, attempting immediate restoration');
-            
+
             // Build URL with all available contact information
             const restoreParams = new URLSearchParams(searchParams);
             if (contactInfo.contactId !== null && contactInfo.contactId !== undefined) {
@@ -364,7 +364,7 @@ const Chat = () => {
             if (contactInfo.contactIsOnline !== undefined) restoreParams.set('contactIsOnline', contactInfo.contactIsOnline.toString());
             if (contactInfo.contactNickname) restoreParams.set('contactNickname', contactInfo.contactNickname);
             restoreParams.set('contactPrincipalId', contactInfo.contactPrincipalId);
-            
+
             console.log('[Chat] Restoring contact info immediately with params:', Object.fromEntries(restoreParams.entries()));
             console.log('[Chat] Contact info details:', {
               contactId: contactInfo.contactId,
@@ -372,7 +372,7 @@ const Chat = () => {
               contactPrincipalId: contactInfo.contactPrincipalId,
               contactAvatar: contactInfo.contactAvatar
             });
-            
+
             // Navigate first, then clear sessionStorage after navigation completes
             navigate(`/chat?${restoreParams.toString()}`, { replace: true });
             // Clear sessionStorage after navigation to prevent re-restoration
@@ -400,7 +400,7 @@ const Chat = () => {
           const contactInfo = JSON.parse(savedContactInfo);
           if (contactInfo.contactPrincipalId) {
             console.log('[Chat] Found contact info for GIF restoration');
-            
+
             // Build URL with contact info and preserve GIF data
             const restoreParams = new URLSearchParams(searchParams);
             if (contactInfo.contactId !== null && contactInfo.contactId !== undefined) {
@@ -414,7 +414,7 @@ const Chat = () => {
             if (contactInfo.contactIsOnline !== undefined) restoreParams.set('contactIsOnline', contactInfo.contactIsOnline.toString());
             if (contactInfo.contactNickname) restoreParams.set('contactNickname', contactInfo.contactNickname);
             restoreParams.set('contactPrincipalId', contactInfo.contactPrincipalId);
-            
+
             console.log('[Chat] Restoring contact info with GIF data:', Object.fromEntries(restoreParams.entries()));
             console.log('[Chat] Contact info details:', {
               contactId: contactInfo.contactId,
@@ -422,7 +422,7 @@ const Chat = () => {
               contactPrincipalId: contactInfo.contactPrincipalId,
               contactAvatar: contactInfo.contactAvatar
             });
-            
+
             // Navigate first, then clear sessionStorage after navigation completes
             navigate(`/chat?${restoreParams.toString()}`, { replace: true });
             // Clear sessionStorage after navigation to prevent re-restoration
@@ -449,6 +449,23 @@ const Chat = () => {
     sendGifToDevice,
     refreshDeviceStatus
   } = useDeviceStatus();
+
+  const aiRuntimeUserInfo = useMemo<RuntimeUserInfo | undefined>(() => {
+    if (!user?.principalId) return undefined;
+    return {
+      userId: user.principalId,
+      displayName: user.nickname || user.name || '',
+      devices: deviceStatus.deviceList
+        .filter((device) => !!device.productId && !!device.deviceName)
+        .map((device) => ({
+          deviceId: device.id,
+          productId: device.productId!,
+          deviceName: device.deviceName!,
+          online: device.isOnline === true || device.isConnected === true,
+          deviceType: 'ucup',
+        })),
+    };
+  }, [user?.principalId, user?.nickname, user?.name, deviceStatus.deviceList]);
 
   // Use global device status for contact devices
   const {
@@ -479,10 +496,10 @@ const Chat = () => {
     const fromGalleryParam = searchParams.get('from') === 'gallery';
     const hasContactInfo = sessionStorage.getItem('chat_contact_info');
     const hasGifData = searchParams.get('gifData');
-    const cameFromGallery = document.referrer.includes('/gallery') || 
+    const cameFromGallery = document.referrer.includes('/gallery') ||
                            returningFlag === 'true' ||
                            fromGalleryParam;
-    
+
     // Only attempt to restore when auth is complete and contact info is missing
     // Skip restoration if we already have GIF data (handled by immediate restoration)
     if (!authLoading && !contactPrincipalId && !hasGifData) {
@@ -495,7 +512,7 @@ const Chat = () => {
         hasGifData: !!hasGifData,
         forceRestore: true // Always try to restore if contact info is missing
       });
-      
+
       // Always try to restore if contact principal ID is missing and we have session data
       const isRestoring = restoreContactInfoFromStorage();
       if (isRestoring) {
@@ -503,7 +520,7 @@ const Chat = () => {
         return; // Currently restoring, wait for re-render
       } else {
         console.log('[Chat] No contact info to restore from sessionStorage');
-        
+
         // If we have session data but restoration failed, show helpful message
         if (hasContactInfo) {
           console.warn('[Chat] Session data exists but contact info restoration failed');
@@ -519,12 +536,12 @@ const Chat = () => {
     } else {
       console.log('[Chat] Contact principal ID already available:', contactPrincipalId);
     }
-    
+
     // Clear the returning flag after processing
     if (sessionStorage.getItem('returning_from_gallery')) {
       sessionStorage.removeItem('returning_from_gallery');
     }
-    
+
     // Clear the from parameter from URL after processing
     if (searchParams.get('from') === 'gallery') {
       const newSearchParams = new URLSearchParams(searchParams);
@@ -541,7 +558,7 @@ const Chat = () => {
     if (!contactPrincipalId || contactDeviceList.length === 0) {
       return false;
     }
-    
+
     // Check if any contact device is online using global status service
     // Only use real-time MCP status, don't fallback to backend status
     return contactDeviceList.some(device => {
@@ -553,34 +570,34 @@ const Chat = () => {
       return false;
     });
   }, [contactPrincipalId, contactDeviceList, getContactDeviceStatus, deviceStatusUpdateTime]);
-  
+
   // Check if contact device is online using global status service
   // Only trust real-time status from MCP, not backend cached status
   const isContactDeviceOnline = (device: DeviceRecord): boolean => {
     if (!contactPrincipalId) {
       return false; // Unknown status if no contact ID
     }
-    
+
     // Only use global device status service (real-time MCP status)
     // Don't fallback to backend status as it may be stale
     const globalStatus = getContactDeviceStatus(contactPrincipalId, device.id);
     if (globalStatus) {
       return globalStatus.isOnline;
     }
-    
+
     // If no real-time status available, assume offline (safer than assuming online)
     return false;
   };
-  
+
   // Get contact device status text
   const getContactDeviceStatusText = (): string => {
     if (contactDeviceList.length === 0) {
       return '';
     }
-    
+
     const onlineCount = contactDeviceList.filter(device => isContactDeviceOnline(device)).length;
     const totalCount = contactDeviceList.length;
-    
+
     if (onlineCount === totalCount && totalCount > 0) {
       return t('chat.deviceStatus.online');
     } else if (onlineCount === 0) {
@@ -589,22 +606,22 @@ const Chat = () => {
       return `${t('chat.deviceStatus.online')} (${onlineCount}/${totalCount})`;
     }
   };
-  
+
   // Get contact device status color
   const getContactDeviceStatusColor = (): string => {
     if (contactDeviceList.length === 0) {
-      return 'text-white/60';
+      return 'text-muted-foreground';
     }
-    
+
     const onlineCount = contactDeviceList.filter(device => isContactDeviceOnline(device)).length;
-    
+
     if (onlineCount > 0) {
       return 'text-green-400';
     } else {
       return 'text-red-400';
     }
   };
-  
+
   // Build current contact object
   const currentContact: ContactInfo = {
     id: contactId ? parseInt(contactId) : 0,
@@ -652,7 +669,7 @@ const Chat = () => {
         authLoading: authLoading,
         userObject: user
       });
-      
+
       if (!user?.principalId || !contactPrincipalId) {
         console.warn('[Chat] Missing user principal ID or contact principal ID:', {
           userPrincipalMissing: !user?.principalId,
@@ -660,7 +677,7 @@ const Chat = () => {
           userPrincipalId: user?.principalId,
           contactPrincipalId: contactPrincipalId
         });
-        
+
         setIsLoadingChat(false);
         return;
       }
@@ -861,12 +878,12 @@ const Chat = () => {
   // Handle GIF data from URL params
   useEffect(() => {
     const gifDataParam = searchParams.get('gifData');
-    
+
     if (gifDataParam) {
       try {
         const gifData = JSON.parse(gifDataParam) as GifInfo;
         setPendingGif(gifData);
-        
+
         // Clear the URL parameter after a short delay to ensure the component has rendered
         setTimeout(() => {
           const newSearchParams = new URLSearchParams(searchParams);
@@ -890,7 +907,7 @@ const Chat = () => {
 
   // Load more messages when scrolling to top
   const loadMoreMessages = useRef<(() => Promise<void>) | null>(null);
-  
+
   // Create the load function with useCallback to avoid stale closures
   useEffect(() => {
     loadMoreMessages.current = async () => {
@@ -952,52 +969,52 @@ const Chat = () => {
       try {
         setIsLoadingMore(true);
         console.log('[Chat] Loading more messages, current offset:', currentPage);
-        
+
         // Calculate next offset to load (going backwards, so subtract)
         // currentPage represents the current offset (the oldest message we've loaded)
         const loadPageSize = pageSize * pagesPerLoad;
         const nextOffset = Math.max(0, currentPage - loadPageSize);
         const actualLoadSize = currentPage - nextOffset;
-        
+
         console.log('[Chat] Pagination calculation:', {
           currentPage,
           loadPageSize,
           nextOffset,
           actualLoadSize
         });
-        
+
         if (actualLoadSize <= 0) {
           setHasMoreMessages(false);
           console.log('[Chat] No more messages to load');
           return;
         }
-        
+
         const olderMessages = await getChatMessagesPaginated(
-          user.principalId, 
-          contactPrincipalId, 
-          nextOffset, 
+          user.principalId,
+          contactPrincipalId,
+          nextOffset,
           actualLoadSize
         );
-        
+
         console.log('[Chat] Retrieved older messages:', {
           count: olderMessages.length,
           nextOffset,
           actualLoadSize
         });
-        
+
         if (olderMessages.length > 0) {
           // Get current scroll position before adding messages
           const container = messagesContainerRef.current;
           const scrollHeightBefore = container?.scrollHeight || 0;
           const scrollTopBefore = container?.scrollTop || 0;
-          
+
           // Prepend older messages to the beginning
           setMessages(prev => [...olderMessages, ...prev]);
-          
+
           // Update pagination state
           setCurrentPage(nextOffset);
           setHasMoreMessages(nextOffset > 0);
-          
+
           // Restore scroll position after messages are added
           setTimeout(() => {
             if (container) {
@@ -1011,7 +1028,7 @@ const Chat = () => {
               });
             }
           }, 0);
-          
+
           console.log('[Chat] Loaded more messages:', {
             messageCount: olderMessages.length,
             nextOffset,
@@ -1063,7 +1080,7 @@ const Chat = () => {
         const clientHeight = container.clientHeight;
         const distanceFromTop = scrollTop;
         const shouldLoad = distanceFromTop < 300 && hasMoreMessages && !isLoadingMore;
-        
+
         console.log('[Chat] Scroll event (debounced):', {
           scrollTop,
           scrollHeight,
@@ -1074,7 +1091,7 @@ const Chat = () => {
           shouldLoad,
           canScroll: scrollHeight > clientHeight
         });
-        
+
         if (shouldLoad && loadMoreMessages.current) {
           console.log('[Chat] ✅ Triggering load more messages');
           loadMoreMessages.current();
@@ -1083,13 +1100,13 @@ const Chat = () => {
     };
 
     container.addEventListener('scroll', handleScroll, { passive: true });
-    
+
     console.log('[Chat] Scroll listener attached, state:', {
       hasMore: hasMoreMessages,
       isLoading: isLoadingMore,
       isLoadingChat
     });
-    
+
     return () => {
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
@@ -1110,9 +1127,9 @@ const Chat = () => {
       messages.forEach((message) => {
         if (message.mode === 'Gif' && message.gifInfo && message.gifInfo.gifUrl?.startsWith('blob:')) {
           // Check if we have restoration data
-          const hasRestorationData = message.gifInfo.palette && message.gifInfo.pixels && 
+          const hasRestorationData = message.gifInfo.palette && message.gifInfo.pixels &&
                                      message.gifInfo.palette.length > 0 && message.gifInfo.pixels.length > 0;
-          
+
           if (!hasRestorationData) {
             const key = `${message.sendBy}-${message.timestamp}`;
             console.warn('[Chat] Detected unrecoverable blob URL (page was refreshed):', {
@@ -1134,7 +1151,7 @@ const Chat = () => {
 
   // Track if restoration is in progress to avoid duplicate attempts
   const restorationInProgress = useRef<Set<string>>(new Set());
-  
+
   // Restore broken blob URLs from pixel data in messages
   useEffect(() => {
     const restoreBrokenBlobUrls = async () => {
@@ -1147,21 +1164,21 @@ const Chat = () => {
 
       for (let i = 0; i < updatedMessages.length; i++) {
         const message = updatedMessages[i];
-        
+
         if (message.mode === 'Gif' && message.gifInfo) {
           const gifInfo = message.gifInfo;
           const messageKey = `${message.sendBy}-${message.timestamp}`;
-          
+
           // Skip if already recovered, not in failedImages, or currently being processed
           if (recoveredImages.has(messageKey) || !failedImages.has(messageKey) || restorationInProgress.current.has(messageKey)) {
             continue;
           }
-          
+
           // Check if we need to restore (blob URL is present but failed)
           if (gifInfo.gifUrl && gifInfo.gifUrl.startsWith('blob:')) {
             // Mark as in progress
             restorationInProgress.current.add(messageKey);
-            
+
             console.log('[Chat] Attempting to restore blob URL. Checking pixel data:', {
               hasPalette: !!gifInfo.palette,
               hasPixels: !!gifInfo.pixels,
@@ -1169,7 +1186,7 @@ const Chat = () => {
               width: gifInfo.width,
               height: gifInfo.height
             });
-            
+
             // Try to restore from pixel data
             if (gifInfo.palette && gifInfo.pixels && gifInfo.palette.length > 0 && gifInfo.pixels.length > 0) {
               try {
@@ -1185,7 +1202,7 @@ const Chat = () => {
                   title: gifInfo.title,
                   duration: gifInfo.duration
                 });
-                
+
                 // Update the message with new blob URL
                 updatedMessages[i] = {
                   ...message,
@@ -1195,7 +1212,7 @@ const Chat = () => {
                     thumbnailUrl: recreatedGif.thumbnailUrl
                   }
                 };
-                
+
                 // Mark as recovered and remove from in-progress
                 newRecovered.add(messageKey);
                 restorationInProgress.current.delete(messageKey);
@@ -1212,7 +1229,7 @@ const Chat = () => {
                 hasPixels: !!gifInfo.pixels,
                 gifUrl: gifInfo.gifUrl
               });
-              
+
               // Mark as unrecoverable if it's a blob URL without restoration data
               if (gifInfo.gifUrl.startsWith('blob:')) {
                 newUnrecoverable.add(messageKey);
@@ -1233,7 +1250,7 @@ const Chat = () => {
           return newSet;
         });
       }
-      
+
       if (newUnrecoverable.size > 0) {
         setUnrecoverableGifs(prev => new Set([...prev, ...newUnrecoverable]));
         // Remove from failed images
@@ -1265,7 +1282,7 @@ const Chat = () => {
       contactPrincipalIdValue: contactPrincipalId,
       expectedContactPrincipalId: 'c5l6l-mb4vs-oo6hx-mbawz-tm6tf-7tzpi-jt2va-b726k-4h3yw-krk42-66a'
     });
-    
+
     const fetchContactDevices = async () => {
       console.log('[Chat] fetchContactDevices called:', {
         contactPrincipalId,
@@ -1276,7 +1293,7 @@ const Chat = () => {
         expectedContactPrincipalId: 'c5l6l-mb4vs-oo6hx-mbawz-tm6tf-7tzpi-jt2va-b726k-4h3yw-krk42-66a',
         isCorrectPrincipalId: contactPrincipalId === 'c5l6l-mb4vs-oo6hx-mbawz-tm6tf-7tzpi-jt2va-b726k-4h3yw-krk42-66a'
       });
-      
+
       if (!contactPrincipalId) {
         console.log('[Chat] No contact principal ID, skipping device fetch');
         console.log('[Chat] URL searchParams:', Object.fromEntries(searchParams.entries()));
@@ -1292,7 +1309,7 @@ const Chat = () => {
         console.log('[Chat] Actual contact principal ID:', contactPrincipalId);
         console.log('[Chat] Calling getDevicesByOwner with contactPrincipalId:', contactPrincipalId);
         const response = await deviceApiService.getDevicesByOwner(contactPrincipalId, 0, 100);
-        
+
         console.log('[Chat] Device fetch response:', {
           success: response.success,
           hasData: !!response.data,
@@ -1300,11 +1317,11 @@ const Chat = () => {
           devices: response.data?.devices,
           error: response.error
         });
-        
+
         if (response.success && response.data && response.data.devices.length > 0) {
           // Get all devices (don't filter by status, as status may not reflect real-time connection)
           const allDevices = response.data.devices;
-          
+
           console.log('[Chat] Contact devices fetched:', {
             total: allDevices.length,
             devices: allDevices.map(device => ({
@@ -1314,12 +1331,12 @@ const Chat = () => {
               isOnline: 'Online' in device.status
             }))
           });
-          
+
           // Set all devices, not just online ones
           // The status check will be done in the UI using global device status service
           setContactDeviceList(allDevices);
           setHasContactDevices(allDevices.length > 0);
-          
+
           // Device status refresh is now handled by the page active effect below
           // This ensures we only refresh when page is active and devices don't have status yet
         } else {
@@ -1436,7 +1453,7 @@ const Chat = () => {
           const status = getContactDeviceStatus(contactPrincipalId, device.id);
           return status !== undefined;
         });
-        
+
         if (!stillHasStatus) {
           console.log('[Chat] Page became visible, refreshing contact device status (friend devices only)...');
           refreshContactDevices(contactPrincipalId).catch(error => {
@@ -1469,7 +1486,7 @@ const Chat = () => {
       try {
         const newNotifications = await checkForNewMessages(user.principalId);
         setNotifications(newNotifications);
-        
+
         // If there are new notifications for this chat, reload messages
         if (newNotifications.some(notif => notif.socialPairKey === socialPairKey)) {
           console.log('[Chat] socialPairKey:', socialPairKey);
@@ -1490,7 +1507,7 @@ const Chat = () => {
     const hasGif = !!pendingGif;
     const hasUserPrincipal = !!user?.principalId;
     const hasContactPrincipal = !!contactPrincipalId;
-    
+
     console.log('[Chat] Send message validation:', {
       hasMessage,
       hasGif,
@@ -1570,6 +1587,19 @@ const Chat = () => {
           messages: [...historyForApi, { role: 'user', content: textToSend }],
           user: user.principalId,
           user_nickname: user.nickname || user.name || '',
+          user_info: aiRuntimeUserInfo
+            ? {
+                user_id: aiRuntimeUserInfo.userId,
+                display_name: aiRuntimeUserInfo.displayName,
+                devices: aiRuntimeUserInfo.devices.map((device) => ({
+                  device_id: device.deviceId,
+                  product_id: device.productId,
+                  device_name: device.deviceName,
+                  online: device.online,
+                  device_type: device.deviceType,
+                })),
+              }
+            : undefined,
           session_id: `ai-present:${user.principalId}`,
           stream: false
         });
@@ -1615,7 +1645,7 @@ const Chat = () => {
             return;
           }
           const clientMsgId = crypto.randomUUID();
-          await sendTextMessage(user.principalId, dmSessionId, clientMsgId, textToSend);
+          await sendTextMessage(user.principalId, dmSessionId, clientMsgId, textToSend, aiRuntimeUserInfo);
           setNewMessage('');
           setMessages((prev) => [
             ...prev,
@@ -1751,6 +1781,19 @@ const Chat = () => {
         messages: webChatMessages,
         user: user.principalId,
         user_nickname: user.nickname || user.name || '',
+        user_info: aiRuntimeUserInfo
+          ? {
+              user_id: aiRuntimeUserInfo.userId,
+              display_name: aiRuntimeUserInfo.displayName,
+              devices: aiRuntimeUserInfo.devices.map((device) => ({
+                device_id: device.deviceId,
+                product_id: device.productId,
+                device_name: device.deviceName,
+                online: device.online,
+                device_type: device.deviceType,
+              })),
+            }
+          : undefined,
         session_id: `ai-suggestion:${user.principalId}:${dmSessionId || socialPairKey || contactPrincipalId || 'unknown'}`,
         stream: false,
       });
@@ -1783,7 +1826,7 @@ const Chat = () => {
       contactPrincipalId,
       timestamp: Date.now() // Add timestamp to avoid expired data
     };
-    
+
     sessionStorage.setItem('chat_contact_info', JSON.stringify(contactInfo));
     console.log('[Chat] Saved contact info to sessionStorage before navigating to gallery:', contactInfo);
     console.log('[Chat] SessionStorage after saving:', sessionStorage.getItem('chat_contact_info'));
@@ -1898,11 +1941,6 @@ const Chat = () => {
         <AppHeader />
 
         <div className={styles.chat__container}>
-          {/* Sidebar for desktop only */}
-          <div className={styles.chat__sidebar}>
-            <AppSidebar />
-          </div>
-
           {/* Main Content */}
           <div className={styles.chat__main}>
             <div className={styles.chat__main__inner}>
@@ -1919,20 +1957,20 @@ const Chat = () => {
                         >
                           <ArrowLeft className={styles.chat__back__button__icon} />
                         </Button>
-                        
+
                         {/* Contact Info */}
                         <div className={styles.chat__contact__info}>
                           <div className={styles.chat__contact__avatar}>
                             <Avatar className="w-12 h-12 sm:w-14 sm:h-14">
                               {/* Show image if available (Univoice or URL-based avatar) */}
                               {getAvatarImageUrl(currentContact) ? (
-                                <AvatarImage 
-                                  src={getAvatarImageUrl(currentContact)!} 
+                                <AvatarImage
+                                  src={getAvatarImageUrl(currentContact)!}
                                   alt={currentContact.name}
                                 />
                               ) : null}
                               {/* Fallback: Show text with gradient background for contacts without image */}
-                              <AvatarFallback className="bg-gradient-to-r from-cyan-400 to-purple-400 text-white font-semibold text-sm sm:text-base">
+                              <AvatarFallback className="bg-primary text-primary-foreground font-semibold text-sm sm:text-base">
                                 {currentContact.avatar}
                               </AvatarFallback>
                             </Avatar>
@@ -2063,7 +2101,7 @@ const Chat = () => {
                 )}
 
                 {/* Messages Area */}
-                <div 
+                <div
                   ref={messagesContainerRef}
                   className={styles.chat__messages__container}
                 >
@@ -2104,7 +2142,7 @@ const Chat = () => {
                         return true;
                       })
                       .map((message, index) => (
-                      <div 
+                      <div
                         key={`${message.sendBy}-${message.timestamp}-${index}`}
                         className={cn(
                           styles.chat__message__wrapper,
@@ -2134,11 +2172,11 @@ const Chat = () => {
                                 </div>
                               ) : (
                                 <div className={styles.chat__message__gif__container}>
-                                  <img 
-                                    src={message.gifInfo.gifUrl} 
+                                  <img
+                                    src={message.gifInfo.gifUrl}
                                     alt={message.gifInfo.title}
                                     className={styles.chat__message__gif__image}
-                                    style={{ 
+                                    style={{
                                       width: `${message.gifInfo.width * 4}px`,
                                       height: `${message.gifInfo.height * 4}px`,
                                       minWidth: '160px',
@@ -2150,26 +2188,26 @@ const Chat = () => {
                                     }}
                                     onError={(e) => {
                                     if (!message.gifInfo) return;
-                                    
+
                                     const key = `${message.sendBy}-${message.timestamp}`;
                                     // Prevent multiple error triggers
                                     if (!imageErrorHandlers.current.get(key)) {
                                       imageErrorHandlers.current.set(key, true);
                                       console.error('[Chat] GIF image failed to load:', message.gifInfo.gifUrl);
-                                      
+
                                       // Check if it's a blob URL (likely page reload issue)
                                       if (message.gifInfo.gifUrl?.startsWith('blob:')) {
                                         console.warn('[Chat] Blob URL failed - this likely means page was refreshed');
                                         // Check if we have restoration data
-                                        const hasRestorationData = message.gifInfo.palette && message.gifInfo.pixels && 
-                                                                   message.gifInfo.palette.length > 0 && 
+                                        const hasRestorationData = message.gifInfo.palette && message.gifInfo.pixels &&
+                                                                   message.gifInfo.palette.length > 0 &&
                                                                    message.gifInfo.pixels.length > 0;
                                         if (!hasRestorationData) {
                                           console.error('[Chat] Blob URL failed and no restoration data available');
                                           setUnrecoverableGifs(prev => new Set([...prev, key]));
                                         }
                                       }
-                                      
+
                                       setFailedImages(prev => new Set([...prev, key]));
                                     }
                                     e.preventDefault(); // Prevent further error events
@@ -2214,8 +2252,8 @@ const Chat = () => {
                             </Button>
                           </div>
                           <div className={styles.chat__pending__gif__content}>
-                            <img 
-                              src={pendingGif.thumbnailUrl} 
+                            <img
+                              src={pendingGif.thumbnailUrl}
                               alt="GIF Preview"
                               className={styles.chat__pending__gif__thumbnail}
                               onError={(e) => {
@@ -2271,17 +2309,17 @@ const Chat = () => {
                                 try {
                                   setIsSendingToDevice(true);
                                   setSendProgress(0);
-                                  
+
                                   // Check if device service is initialized, if not, try to initialize it (with timeout)
                                   if (!deviceServiceInitialized) {
                                     console.log('[Chat] Device service not initialized, attempting to initialize...');
                                     setSendProgressText(t('chat.initializingDeviceService') || 'Initializing device service...');
-                                    
+
                                     // Initialize with timeout to prevent blocking
                                     try {
                                       await Promise.race([
                                         refreshDeviceStatus(),
-                                        new Promise((_, reject) => 
+                                        new Promise((_, reject) =>
                                           setTimeout(() => reject(new Error('Initialization timeout')), 3000)
                                         )
                                       ]);
@@ -2290,23 +2328,23 @@ const Chat = () => {
                                       // Continue even if initialization fails or times out
                                     }
                                   }
-                                  
+
                                   setSendProgressText(t('chat.sending') || 'Sending...');
-                                  
+
                                   const sentTo: string[] = [];
                                   const errors: string[] = [];
                                   const totalDevices = contactDeviceList.length;
-                                  
+
                                   for (let i = 0; i < contactDeviceList.length; i++) {
                                     const device = contactDeviceList[i];
                                     // Use deviceName (MCP device name) if available, otherwise fall back to name
                                     const deviceName = device.deviceName || device.name;
-                                    
+
                                     // Update progress before sending
                                     const currentProgress = Math.round((i / totalDevices) * 100);
                                     setSendProgress(currentProgress);
                                     setSendProgressText(t('chat.sendingToDevice', { current: i + 1, total: totalDevices }) || `Sending to device ${i + 1}/${totalDevices}...`);
-                                    
+
                                     console.log('[Chat] Sending to device:', {
                                       deviceId: device.id,
                                       deviceName: deviceName,
@@ -2314,7 +2352,7 @@ const Chat = () => {
                                       deviceNameField: device.deviceName,
                                       productId: device.productId
                                     });
-                                    
+
                                     try {
                                       if (pendingGif) {
                                         console.log('[Chat] Sending GIF to contact device:', { deviceName, pendingGif });
@@ -2333,7 +2371,7 @@ const Chat = () => {
                                           errors.push(`${deviceName}: ${result.errors?.join('; ') || 'Failed'}`);
                                         }
                                       }
-                                      
+
                                       // Update progress after sending
                                       const progressAfterSend = Math.round(((i + 1) / totalDevices) * 100);
                                       setSendProgress(progressAfterSend);
@@ -2344,24 +2382,24 @@ const Chat = () => {
                                       setSendProgress(progressAfterError);
                                     }
                                   }
-                                  
+
                                   // Complete progress
                                   setSendProgress(100);
                                   setSendProgressText(t('chat.sendComplete') || 'Send complete');
-                                  
+
                                   // Clear pending content first
                                   const hadPendingGif = !!pendingGif;
                                   const hadPendingMessage = !!newMessage.trim();
                                   setPendingGif(null);
                                   setNewMessage('');
-                                  
+
                                   if (sentTo.length > 0) {
                                     toast({
                                       title: hadPendingGif ? t('chat.success.gifSent') : t('chat.success.textSent'),
                                       description: `Sent to ${sentTo.length} of ${contactDeviceList.length} device(s)`,
                                       variant: "success"
                                     });
-                                    
+
                                     // Send automatic chat message to friend (don't wait for it)
                                     const sendAutoMessage = async () => {
                                       try {
@@ -2370,7 +2408,13 @@ const Chat = () => {
                                         if (user?.principalId && contactId !== 'unknown') {
                                           if (useUnivoiceDm && dmSessionId) {
                                             const cid = crypto.randomUUID();
-                                            await sendTextMessage(user.principalId, dmSessionId, cid, deviceMessage);
+                                            await sendTextMessage(
+                                              user.principalId,
+                                              dmSessionId,
+                                              cid,
+                                              deviceMessage,
+                                              aiRuntimeUserInfo,
+                                            );
                                             const dmPageLimit = pageSize * pagesPerLoad;
                                             const { items, nextCursor } = await listMessages(
                                               user.principalId,
@@ -2396,16 +2440,16 @@ const Chat = () => {
                                         // Don't show error to user, as device send was successful
                                       }
                                     };
-                                    
+
                                     // Send auto message in background, don't wait
                                     sendAutoMessage();
-                                    
+
                                     // Wait a moment to show completion, then close
                                     await new Promise(resolve => setTimeout(resolve, 800));
                                   } else {
                                     throw new Error(errors.join('; '));
                                   }
-                                  
+
                                   // Close sending UI
                                   setIsSendingToDevice(false);
                                   setSendProgress(0);
@@ -2437,7 +2481,7 @@ const Chat = () => {
                                 <span>{sendProgress}%</span>
                               </div>
                               <div className={styles.chat__device__section__progress__bar}>
-                                <div 
+                                <div
                                   className={styles.chat__device__section__progress__fill}
                                   style={{ width: `${sendProgress}%` }}
                                 />
@@ -2455,7 +2499,7 @@ const Chat = () => {
                             value={newMessage}
                             onChange={(e) => setNewMessage(e.target.value)}
                             placeholder={t('common.typeYourMessage') as string}
-                            className={cn(styles.chat__input__textarea, 'w-full bg-white/5 border-white/20 text-white placeholder:text-white/50 backdrop-blur-sm text-xs sm:text-sm')}
+                            className={cn(styles.chat__input__textarea, 'w-full bg-secondary/40 border-border text-foreground placeholder:text-muted-foreground/80 backdrop-blur-sm text-xs sm:text-sm')}
                             rows={1}
                             onKeyDown={(e) => {
                               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
@@ -2466,7 +2510,7 @@ const Chat = () => {
                             aria-label={t('common.typeYourMessage') as string}
                           />
                         </div>
-                        
+
                         {/* Send to Chat Button */}
                         <Button
                           onClick={handleSendMessage}
@@ -2481,7 +2525,7 @@ const Chat = () => {
                           )}
                         </Button>
                       </div>
-                      
+
                       {/* Function Buttons Row */}
                       <div className={styles.chat__function__buttons}>
                         <Button
@@ -2507,9 +2551,9 @@ const Chat = () => {
                           </Button>
                         )}
                         {/* Device Status Indicator - Hidden in chat page as we show contact's devices instead */}
-                        {/* <DeviceStatusIndicator 
+                        {/* <DeviceStatusIndicator
                           showDetails={false}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border bg-white/5 border-white/10"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border bg-secondary/40 border-border"
                         /> */}
 
                         {/* Device Simulator Controls (Development Only) */}

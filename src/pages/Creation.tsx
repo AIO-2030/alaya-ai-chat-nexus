@@ -1,3 +1,4 @@
+import errorStyles from '@/styles/components/ErrorMessage.module.css';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ArrowLeft, Save, Download, Upload, Palette, RotateCcw, RotateCw, Grid3X3, Pen, Eraser, PaintBucket, Pipette, Plus, Minus, Trash2, X, Mic, MicOff, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -43,57 +44,57 @@ const Creation = () => {
   const navigate = useNavigate();
   const { isAuthenticated, loading: authLoading, loginWithEmailPassword, registerWithEmail } = useAuth();
   const { toast } = useToast();
-  
+
   // Login modal state
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showEmailLoginModal, setShowEmailLoginModal] = useState(false);
   const hasShownLoginPrompt = useRef(false);
-  
+
   // Basic creation info
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  
+
   // Save state management
   const [isSaving, setIsSaving] = useState(false);
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [tempTitle, setTempTitle] = useState('');
   const [tempDescription, setTempDescription] = useState('');
-  
+
   // Image import state management
   const [isImporting, setIsImporting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   // Color picker state management
   const [showColorPicker, setShowColorPicker] = useState(false);
   const colorPickerRef = useRef<HTMLInputElement>(null);
-  
+
   // AI Creation drawer state
   const [showAiCreationDrawer, setShowAiCreationDrawer] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessingVoice, setIsProcessingVoice] = useState(false);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
-  
+
   // AI creation original image (for display, separate from pixel canvas)
   const [aiOriginalImage, setAiOriginalImage] = useState<string | null>(null);
   const [isAiCreationMode, setIsAiCreationMode] = useState(false);
-  
+
   // Voice recording state
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  
+
   // ElevenLabs hook for speech to text
   const agentId = "agent_01jz8rr062f41tsyt56q8fzbrz";
   const [elevenLabsState, elevenLabsActions] = useElevenLabsStable(agentId);
-  
+
   // Canvas settings (fixed, no UI controls needed)
   const cols = 32;
   const rows = 32;
   const [scale, setScale] = useState(12);
   const [showGrid, setShowGrid] = useState(true);
-  
+
   // Tools and colors
   const [tool, setTool] = useState<Tool>("pen");
   const [palette, setPalette] = useState<string[]>([
@@ -101,14 +102,14 @@ const Creation = () => {
     "#7f7f7f", "#ff7f00", "#7fff00", "#007fff", "#ff007f", "#7f00ff", "#00ff7f", "#3b3b3b",
   ]);
   const [colorIdx, setColorIdx] = useState(2);
-  
+
   // Pixel data
   const [pixels, setPixels] = useState<Uint8Array>(() => new Uint8Array(32 * 32).fill(1));
-  
+
   // History (undo/redo)
   const [history, setHistory] = useState<Uint8Array[]>([]);
   const [histIndex, setHistIndex] = useState(-1);
-  
+
   // Canvas refs
   const bufferRef = useRef<HTMLCanvasElement | null>(null);
   const displayRef = useRef<HTMLCanvasElement | null>(null);
@@ -136,16 +137,16 @@ const Creation = () => {
   const startVoiceRecording = useCallback(async () => {
     try {
       console.log('🎤 Starting voice recording...');
-      
+
       // Request microphone permission
-      const stream = await navigator.mediaDevices.getUserMedia({ 
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
           noiseSuppression: true,
           sampleRate: 44100
-        } 
+        }
       });
-      
+
       // Create MediaRecorder with fallback for different browsers
       let mimeType = 'audio/webm;codecs=opus';
       if (!MediaRecorder.isTypeSupported(mimeType)) {
@@ -157,37 +158,37 @@ const Creation = () => {
           }
         }
       }
-      
+
       const mediaRecorder = new MediaRecorder(stream, {
         mimeType: mimeType
       });
-      
+
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
-      
+
       mediaRecorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
           audioChunksRef.current.push(event.data);
         }
       };
-      
+
       mediaRecorder.onstop = async () => {
         console.log('🛑 Voice recording stopped, processing...');
         setIsProcessingVoice(true);
-        
+
         try {
           // Create audio blob with the correct MIME type
           const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
           console.log('📁 Audio blob created:', audioBlob.size, 'bytes', 'type:', mimeType);
-          
+
           // Convert to File for speech to text with appropriate extension
-          const extension = mimeType.includes('webm') ? 'webm' : 
+          const extension = mimeType.includes('webm') ? 'webm' :
                           mimeType.includes('mp4') ? 'mp4' : 'wav';
           const audioFile = new File([audioBlob], `recording.${extension}`, { type: mimeType });
-          
+
           // Call speech to text
           const result = await elevenLabsActions.speechToText(audioFile);
-          
+
           if (result && result.text) {
             console.log('✅ Speech to text successful:', result.text);
             setAiPrompt(prev => prev + (prev ? ' ' : '') + result.text);
@@ -217,11 +218,11 @@ const Creation = () => {
           stream.getTracks().forEach(track => track.stop());
         }
       };
-      
+
       // Start recording
       mediaRecorder.start();
       setIsRecording(true);
-      
+
       // Auto-stop after 30 seconds to prevent long recordings
       recordingTimeoutRef.current = setTimeout(() => {
         if (mediaRecorder.state === 'recording') {
@@ -229,9 +230,9 @@ const Creation = () => {
           mediaRecorder.stop();
         }
       }, 30000); // 30 seconds
-      
+
       console.log('✅ Voice recording started');
-      
+
     } catch (error) {
       console.error('❌ Failed to start voice recording:', error);
       toast({
@@ -247,7 +248,7 @@ const Creation = () => {
       console.log('🛑 Stopping voice recording...');
       mediaRecorderRef.current.stop();
       setIsRecording(false);
-      
+
       // Clear timeout when manually stopping
       if (recordingTimeoutRef.current) {
         clearTimeout(recordingTimeoutRef.current);
@@ -262,7 +263,7 @@ const Creation = () => {
       // Don't allow new recording while processing
       return;
     }
-    
+
     if (isRecording) {
       // Currently recording, stop it
       stopVoiceRecording();
@@ -289,9 +290,9 @@ const Creation = () => {
     }
 
     console.log('🤖 AI Creation prompt:', aiPrompt);
-    
+
     setIsGeneratingImage(true);
-    
+
     try {
       // Prepare parameters for pixel image generation
       const params: PixelImageGenerateParams = {
@@ -303,25 +304,25 @@ const Creation = () => {
 
       // Call the pixel image generation service
       const result = await alayaMcpService.pixelImageGenerate(params);
-      
+
       if (result.success && result.data?.image_base64) {
         console.log('✅ AI image generation successful');
-        
+
         // Store the original AI-generated image for display
         setAiOriginalImage(result.data.image_base64);
         setIsAiCreationMode(true);
-        
+
         // Clear pixel canvas to show AI image clearly
         const clearPixels = new Uint8Array(rows * cols).fill(1); // Fill with white
         setPixels(clearPixels);
         pushHistory(clearPixels);
-        
+
         toast({
           title: t('gallery.aiCreationDrawer.errors.aiCreationStarted'),
           description: t('gallery.aiCreationDrawer.errors.aiCreationStartedDesc', { prompt: aiPrompt }),
           variant: "success",
         });
-        
+
         // Close drawer after successful generation
         handleAiCreationClose();
       } else {
@@ -416,25 +417,25 @@ const Creation = () => {
   const convertBase64ToPixelData = useCallback(async (base64Image: string) => {
     try {
       console.log('🎨 [Creation] Starting image conversion from MCP result using convertImageToPixelArt algorithm...');
-      
+
       // Convert base64 to File object to reuse convertImageToPixelArt
       // Extract base64 data (remove data:image/...;base64, prefix if present)
       let base64Data = base64Image;
       if (base64Image.includes(',')) {
         base64Data = base64Image.split(',')[1];
       }
-      
+
       // Decode base64 to binary
       const binaryString = atob(base64Data);
       const bytes = new Uint8Array(binaryString.length);
       for (let i = 0; i < binaryString.length; i++) {
         bytes[i] = binaryString.charCodeAt(i);
       }
-      
+
       // Create blob and file from binary data
       const blob = new Blob([bytes], { type: 'image/png' });
       const file = new File([blob], 'ai-generated-image.png', { type: 'image/png' });
-      
+
       // Use the same conversion function as image import
       const options: ImageImportOptions = {
         targetWidth: cols,
@@ -446,13 +447,13 @@ const Creation = () => {
       };
 
       const result = await convertImageToPixelArt(file, options);
-      
+
       if (result.success && result.pixelArt) {
         const importedPixelArt = result.pixelArt;
-        
+
         // Convert 2D array to flat array for pixels
         const flatPixels = new Uint8Array(cols * rows);
-        
+
         // Copy imported pixels
         for (let y = 0; y < rows; y++) {
           for (let x = 0; x < cols; x++) {
@@ -464,14 +465,14 @@ const Creation = () => {
             }
           }
         }
-        
+
         // Update the canvas with imported data
         setPixels(flatPixels);
         setPalette(importedPixelArt.palette);
-        
+
         // Add to history
         pushHistory(flatPixels);
-        
+
         console.log('✅ [Creation] MCP image conversion completed successfully using convertImageToPixelArt');
         return true;
       } else {
@@ -523,9 +524,9 @@ const Creation = () => {
 
   const handleSaveConfirm = async () => {
     if (isSaving) return;
-    
+
     setIsSaving(true);
-    
+
     try {
       // Check authentication before saving
       if (!isAuthenticated()) {
@@ -583,14 +584,14 @@ const Creation = () => {
 
       if (result.success) {
         console.log('Successfully saved pixel art project:', result.projectId);
-        
+
         // Show success message
         toast({
           title: "Success!",
           description: t('gallery.saveSuccess'),
           variant: "default",
         });
-        
+
         // Close dialog and navigate back to gallery
         setShowSaveDialog(false);
         navigate('/gallery');
@@ -623,9 +624,9 @@ const Creation = () => {
   // Handle image import
   const handleImageImport = async (file: File) => {
     if (isImporting) return;
-    
+
     setIsImporting(true);
-    
+
     try {
       const options: ImageImportOptions = {
         targetWidth: 32,
@@ -637,14 +638,14 @@ const Creation = () => {
       };
 
       const result = await convertImageToPixelArt(file, options);
-      
+
       if (result.success && result.pixelArt) {
         const importedPixelArt = result.pixelArt;
-        
+
         // Convert 2D array to flat array for pixels
         // The conversion API now guarantees 32x32 output, so we can directly use it
         const flatPixels = new Uint8Array(32 * 32);
-        
+
         // Copy imported pixels directly (should be exactly 32x32)
         for (let y = 0; y < 32; y++) {
           for (let x = 0; x < 32; x++) {
@@ -656,11 +657,11 @@ const Creation = () => {
             }
           }
         }
-        
+
         // Update the canvas with imported data
         setPixels(flatPixels);
         setPalette(importedPixelArt.palette);
-        
+
         // Update metadata if provided
         if (importedPixelArt.title) {
           setTitle(importedPixelArt.title);
@@ -668,10 +669,10 @@ const Creation = () => {
         if (importedPixelArt.description) {
           setDescription(importedPixelArt.description);
         }
-        
+
         // Add to history
         pushHistory(flatPixels);
-        
+
         toast({
           title: "Import Successful!",
           description: `Image imported and converted to 32x32 pixel art format`,
@@ -727,31 +728,31 @@ const Creation = () => {
   // Get eraser color index (white or closest to white)
   const getEraserColorIndex = useCallback(() => {
     // Look for white color in palette
-    const whiteIndex = palette.findIndex(color => 
+    const whiteIndex = palette.findIndex(color =>
       color.toLowerCase() === '#ffffff' || color.toLowerCase() === '#fff'
     );
-    
+
     if (whiteIndex !== -1) {
       return whiteIndex;
     }
-    
+
     // If no white, find the lightest color
     let lightestIndex = 0;
     let maxBrightness = 0;
-    
+
     palette.forEach((color, index) => {
       const hex = color.replace('#', '');
       const r = parseInt(hex.substr(0, 2), 16);
       const g = parseInt(hex.substr(2, 2), 16);
       const b = parseInt(hex.substr(4, 2), 16);
       const brightness = (r + g + b) / 3;
-      
+
       if (brightness > maxBrightness) {
         maxBrightness = brightness;
         lightestIndex = index;
       }
     });
-    
+
     return lightestIndex;
   }, [palette]);
 
@@ -764,14 +765,14 @@ const Creation = () => {
 
   const handleColorPickerChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedColor = event.target.value;
-    
+
     // Check if this color already exists in the palette
     if (!palette.includes(selectedColor)) {
       // Add the new color to the palette and select it
       const newPalette = [...palette, selectedColor];
       setPalette(newPalette);
       setColorIdx(newPalette.length - 1); // Select the newly added color
-      
+
       // Add to history for undo/redo
       pushHistory();
     } else {
@@ -796,14 +797,14 @@ const Creation = () => {
     // Create new palette without the selected color
     const newPalette = palette.filter((_, i) => i !== colorIndex);
     setPalette(newPalette);
-    
+
     // Adjust color index if necessary
     if (colorIdx >= newPalette.length) {
       setColorIdx(newPalette.length - 1);
     } else if (colorIdx === colorIndex && colorIdx > 0) {
       setColorIdx(colorIdx - 1);
     }
-    
+
     // Add to history for undo/redo
     pushHistory();
   };
@@ -814,10 +815,10 @@ const Creation = () => {
     const rect = canvas.getBoundingClientRect();
     const dx = e.clientX - rect.left;
     const dy = e.clientY - rect.top;
-    
+
     // Calculate current scale based on canvas actual size
     const currentScale = canvas.width / cols;
-    
+
     const x = clamp(Math.floor(dx / currentScale), 0, cols - 1);
     const y = clamp(Math.floor(dy / currentScale), 0, rows - 1);
     return { x, y };
@@ -877,32 +878,32 @@ const Creation = () => {
     // Scale to display - Use user-defined scale, but ensure it fits in container
     const container = display.parentElement;
     let currentScale = scale;
-    
+
     if (container) {
       // Get container dimensions with minimal padding
       const containerRect = container.getBoundingClientRect();
       const maxWidth = containerRect.width - 8; // Minimal padding for mobile
       const maxHeight = containerRect.height - 8; // Minimal padding for mobile
-      
+
       // Calculate maximum possible scale to fit in container
       const maxScaleX = Math.floor(maxWidth / cols);
       const maxScaleY = Math.floor(maxHeight / rows);
       const maxScale = Math.min(maxScaleX, maxScaleY);
-      
+
       // Use user-defined scale, but clamp it to fit within container bounds
       // Ensure minimum scale for visibility on mobile
       currentScale = Math.max(scale, 6);
-      
+
       // Cap maximum scale to prevent canvas from being too large
       // Use the smaller of user scale or max container scale
       currentScale = Math.min(currentScale, maxScale);
     }
-    
+
     display.width = cols * currentScale;
     display.height = rows * currentScale;
     display.style.width = `${cols * currentScale}px`;
     display.style.height = `${rows * currentScale}px`;
-    
+
     const dctx = display.getContext("2d", { willReadFrequently: true })!;
     dctx.clearRect(0, 0, display.width, display.height);
 
@@ -911,18 +912,18 @@ const Creation = () => {
       // Display original AI-generated image
       dctx.imageSmoothingEnabled = true;
       dctx.imageSmoothingQuality = 'high';
-      
+
       const img = new Image();
       img.onload = () => {
         // Calculate aspect ratio and fit image within canvas
         const imgAspect = img.width / img.height;
         const canvasAspect = display.width / display.height;
-        
+
         let drawWidth = display.width;
         let drawHeight = display.height;
         let offsetX = 0;
         let offsetY = 0;
-        
+
         if (imgAspect > canvasAspect) {
           // Image is wider, fit to width
           drawHeight = display.width / imgAspect;
@@ -932,7 +933,7 @@ const Creation = () => {
           drawWidth = display.height * imgAspect;
           offsetX = (display.width - drawWidth) / 2;
         }
-        
+
         dctx.clearRect(0, 0, display.width, display.height);
         dctx.fillStyle = '#ffffff';
         dctx.fillRect(0, 0, display.width, display.height);
@@ -963,7 +964,7 @@ const Creation = () => {
         image.data[off + 3] = 255;
       }
       bctx.putImageData(image, 0, 0);
-      
+
       dctx.imageSmoothingEnabled = false;
       dctx.drawImage(buffer, 0, 0, display.width, display.height);
 
@@ -973,16 +974,16 @@ const Creation = () => {
         dctx.lineWidth = 1;
         for (let x = 0; x <= cols; x++) {
           const sx = x * currentScale + 0.5;
-          dctx.beginPath(); 
-          dctx.moveTo(sx, 0); 
-          dctx.lineTo(sx, rows * currentScale); 
+          dctx.beginPath();
+          dctx.moveTo(sx, 0);
+          dctx.lineTo(sx, rows * currentScale);
           dctx.stroke();
         }
         for (let y = 0; y <= rows; y++) {
           const sy = y * currentScale + 0.5;
-          dctx.beginPath(); 
-          dctx.moveTo(0, sy); 
-          dctx.lineTo(cols * currentScale, sy); 
+          dctx.beginPath();
+          dctx.moveTo(0, sy);
+          dctx.lineTo(cols * currentScale, sy);
           dctx.stroke();
         }
       }
@@ -1030,9 +1031,9 @@ const Creation = () => {
       if (e.key === "e") setTool("eraser");
       if (e.key === "g") setTool("fill");
       if (e.key === "i") setTool("picker");
-      if (e.key === "z" && (e.ctrlKey || e.metaKey)) { 
+      if (e.key === "z" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        e.shiftKey ? redo() : undo(); 
+        e.shiftKey ? redo() : undo();
       }
       if (e.key === "+") setScale((s) => clamp(s + 1, 1, 40));
       if (e.key === "-") setScale((s) => clamp(s - 1, 1, 40));
@@ -1058,10 +1059,10 @@ const Creation = () => {
     return (
       <div className={`${styles.creation__page} h-screen w-full flex items-center justify-center`}>
         <div className="relative">
-          <div className="w-16 h-16 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
-          <div className="absolute inset-0 w-16 h-16 border-4 border-purple-400/20 border-r-purple-400 rounded-full animate-spin animation-delay-150"></div>
+          <div className="w-16 h-16 border-4 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
+          <div className="absolute inset-0 w-16 h-16 border-4 border-brand-300/20 border-r-brand-400 rounded-full animate-spin animation-delay-150"></div>
           <div className="mt-4 text-center">
-            <div className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 text-xl font-semibold">
+            <div className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-600 text-xl font-semibold">
               {t('common.loading') || 'Loading...'}
             </div>
           </div>
@@ -1147,7 +1148,7 @@ const Creation = () => {
           <div className="flex-1 min-w-0 flex flex-col min-h-0 overflow-hidden">
             <div className="flex-1 p-1 md:p-2 min-h-0">
               <div className={`${styles['creation__content-panel']} h-full rounded-2xl flex flex-col overflow-hidden`}>
-                
+
                 {/* Creation Header - Compact for mobile */}
                 <div className={`${styles.creation__header} flex-shrink-0 p-2 sm:p-3 md:p-4`}>
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -1160,10 +1161,10 @@ const Creation = () => {
                     >
                       <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </Button>
-                    
+
                     {/* Title */}
                     <div className="flex-1">
-                      <h1 className="text-base sm:text-lg font-bold text-white">{t('gallery.create')}</h1>
+                      <h1 className="text-base sm:text-lg font-bold text-foreground">{t('gallery.create')}</h1>
                     </div>
 
                     {/* Save Button */}
@@ -1171,7 +1172,7 @@ const Creation = () => {
                       onClick={handleSaveClick}
                       disabled={isSaving}
                       size="sm"
-                      className={`${styles['creation__button-base']} text-white disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm px-2 sm:px-3`}
+                      className={`${styles['creation__button-base']} text-foreground disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm px-2 sm:px-3`}
                     >
                       <Save className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                       <span className="hidden xs:inline">{isSaving ? t('gallery.saving') : t('userManagement.save')}</span>
@@ -1182,14 +1183,14 @@ const Creation = () => {
 
                 {/* Pixel Editor Content */}
                 <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-                  
+
                   {/* AI Creation Entry Banner - Gray Design */}
                   <div className={`${styles['creation__ai-banner']} flex-shrink-0 h-16 sm:h-20 md:h-24 z-10 overflow-hidden relative`}>
                     {/* Main content */}
                     <div className="relative h-full flex items-center justify-center p-3 sm:p-4">
                       <div className="w-full max-w-3xl">
                         {/* Background card */}
-                        <div 
+                        <div
                           className={`${styles['creation__ai-card']} relative rounded-2xl cursor-pointer hover:scale-[1.02] transition-all duration-300 group`}
                           onClick={handleAiCreationClick}
                         >
@@ -1198,31 +1199,31 @@ const Creation = () => {
                             {/* AI Icon */}
                             <div className="flex justify-center mb-2 sm:mb-3">
                               <div className="relative">
-                                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gray-600 rounded-xl flex items-center justify-center transition-all duration-300">
-                                  <span className="text-white font-bold text-sm sm:text-base">🤖</span>
+                                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-secondary rounded-xl flex items-center justify-center transition-all duration-300">
+                                  <span className="text-foreground font-bold text-sm sm:text-base">🤖</span>
                                 </div>
                               </div>
                             </div>
-                            
+
                             {/* Main text */}
                             <div className="text-center">
-                              <h2 className="text-white text-sm sm:text-base md:text-lg font-bold mb-1 sm:mb-2 leading-tight">
+                              <h2 className="text-foreground text-sm sm:text-base md:text-lg font-bold mb-1 sm:mb-2 leading-tight">
                                 {t('gallery.aiCreation')}
                               </h2>
-                              
+
                               {/* Subtitle - Sky Blue */}
                               <p className="text-[#00BFFF] text-xs sm:text-sm font-medium mb-2 sm:mb-3">
                                 {t('gallery.aiCreationSubtitle')}
                               </p>
-                              
+
                               {/* Description - Yellow */}
                               <p className="text-[#FFD700] text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
                                 {t('gallery.aiCreationDescription')}
                               </p>
-                              
+
                               {/* Action button */}
                               <div className="flex justify-center">
-                                <button className={`${styles['creation__button-base']} text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105`}>
+                                <button className={`${styles['creation__button-base']} text-foreground text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105`}>
                                   {t('gallery.startAiCreation')}
                                 </button>
                               </div>
@@ -1232,14 +1233,14 @@ const Creation = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   {/* Canvas Area - Main Drawing Space - Optimized for mobile */}
                   <div className={`${styles['creation__canvas-area']} flex-1 min-h-0 overflow-hidden relative`}>
                     {/* AI Creation Mode Banner */}
                     {isAiCreationMode && aiOriginalImage && (
                       <div className={`${styles['creation__ai-banner']} absolute top-2 left-1/2 transform -translate-x-1/2 z-10 rounded-lg px-4 py-2`}>
                         <div className="flex items-center gap-3">
-                          <span className="text-white text-sm font-medium">{t('gallery.aiCreationMode')}</span>
+                          <span className="text-foreground text-sm font-medium">{t('gallery.aiCreationMode')}</span>
                           <Button
                             size="sm"
                             variant="outline"
@@ -1279,15 +1280,15 @@ const Creation = () => {
                         </div>
                       </div>
                     )}
-                    
+
                     <div className="h-full w-full flex items-center justify-center p-2 sm:p-3 md:p-4 min-h-[150px] sm:min-h-[200px]">
                       <canvas
                         ref={displayRef}
                         onPointerDown={isAiCreationMode ? undefined : handlePointerDown}
                         onPointerMove={isAiCreationMode ? undefined : handlePointerMove}
                         onPointerUp={isAiCreationMode ? undefined : handlePointerUp}
-                        className={`bg-white/5 max-w-full max-h-full ${
-                          isAiCreationMode 
+                        className={`bg-secondary/40 max-w-full max-h-full ${
+                          isAiCreationMode
                             ? styles['canvas--ai-mode']
                             : `${styles.canvas} ${
                                 tool === "pen" ? styles['canvas--pen'] :
@@ -1304,7 +1305,7 @@ const Creation = () => {
 
                   {/* Bottom Control Panel - Compact for mobile */}
                   <div className={`${styles['creation__control-panel']} flex-shrink-0 max-h-32 sm:max-h-40 overflow-y-auto`}>
-                    
+
                     {/* Drawing Tools Row - Compact Layout */}
                     <div className="flex flex-wrap items-center justify-center gap-1 p-1.5 sm:p-2">
                         {/* Undo/Redo/Clear/Import - Compact */}
@@ -1358,10 +1359,10 @@ const Creation = () => {
                             size="sm"
                             onClick={() => setTool("pen")}
                             className={`p-1 min-w-0 h-7 ${tool === "pen" ? styles['creation__tool-button--active'] : styles['creation__tool-button']}`}
-                            style={{ 
-                              backgroundColor: tool === "pen" ? '#FFFFFF' : '#FFFFFF', 
-                              color: '#000000', 
-                              borderColor: tool === "pen" ? '#BDBDBD' : '#E0E0E0' 
+                            style={{
+                              backgroundColor: tool === "pen" ? '#FFFFFF' : '#FFFFFF',
+                              color: '#000000',
+                              borderColor: tool === "pen" ? '#BDBDBD' : '#E0E0E0'
                             }}
                           >
                             <Pen className="h-3 w-3" style={{ color: '#000000', stroke: '#000000' }} />
@@ -1372,17 +1373,17 @@ const Creation = () => {
                             onClick={() => setTool("eraser")}
                             className={`p-1 min-w-0 h-7 relative ${tool === "eraser" ? styles['creation__tool-button--active'] : styles['creation__tool-button']}`}
                             title={`Eraser (erases to ${palette[getEraserColorIndex()]})`}
-                            style={{ 
-                              backgroundColor: tool === "eraser" ? '#FFFFFF' : '#FFFFFF', 
-                              color: '#000000', 
-                              borderColor: tool === "eraser" ? '#BDBDBD' : '#E0E0E0' 
+                            style={{
+                              backgroundColor: tool === "eraser" ? '#FFFFFF' : '#FFFFFF',
+                              color: '#000000',
+                              borderColor: tool === "eraser" ? '#BDBDBD' : '#E0E0E0'
                             }}
                           >
                             <Eraser className="h-3 w-3" style={{ color: '#000000', stroke: '#000000' }} />
                             {/* Small indicator showing eraser color */}
                             {tool === "eraser" && (
-                              <div 
-                                className={`${styles['eraser-indicator']} absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full border border-white/50`}
+                              <div
+                                className={`${styles['eraser-indicator']} absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full border border-border`}
                                 style={{ backgroundColor: palette[getEraserColorIndex()] }}
                               />
                             )}
@@ -1392,10 +1393,10 @@ const Creation = () => {
                             size="sm"
                             onClick={() => setTool("fill")}
                             className={`p-1 min-w-0 h-7 ${tool === "fill" ? styles['creation__tool-button--active'] : styles['creation__tool-button']}`}
-                            style={{ 
-                              backgroundColor: tool === "fill" ? '#FFFFFF' : '#FFFFFF', 
-                              color: '#000000', 
-                              borderColor: tool === "fill" ? '#BDBDBD' : '#E0E0E0' 
+                            style={{
+                              backgroundColor: tool === "fill" ? '#FFFFFF' : '#FFFFFF',
+                              color: '#000000',
+                              borderColor: tool === "fill" ? '#BDBDBD' : '#E0E0E0'
                             }}
                           >
                             <PaintBucket className="h-3 w-3" style={{ color: '#000000', stroke: '#000000' }} />
@@ -1405,10 +1406,10 @@ const Creation = () => {
                             size="sm"
                             onClick={() => setTool("picker")}
                             className={`p-1 min-w-0 h-7 ${tool === "picker" ? styles['creation__tool-button--active'] : styles['creation__tool-button']}`}
-                            style={{ 
-                              backgroundColor: tool === "picker" ? '#FFFFFF' : '#FFFFFF', 
-                              color: '#000000', 
-                              borderColor: tool === "picker" ? '#BDBDBD' : '#E0E0E0' 
+                            style={{
+                              backgroundColor: tool === "picker" ? '#FFFFFF' : '#FFFFFF',
+                              color: '#000000',
+                              borderColor: tool === "picker" ? '#BDBDBD' : '#E0E0E0'
                             }}
                           >
                             <Pipette className="h-3 w-3" style={{ color: '#000000', stroke: '#000000' }} />
@@ -1442,11 +1443,11 @@ const Creation = () => {
 
                         {/* Grid Toggle - Compact */}
                         <div className={`${styles['creation__tool-group']} flex items-center gap-0.5 p-0.5`}>
-                          <Grid3X3 className="h-3 w-3 text-white/60" />
+                          <Grid3X3 className="h-3 w-3 text-muted-foreground" />
                           <Switch
                             checked={showGrid}
                             onCheckedChange={setShowGrid}
-                            className="data-[state=checked]:bg-gray-600 scale-50"
+                            className="data-[state=checked]:bg-secondary scale-50"
                           />
                         </div>
                       </div>
@@ -1460,14 +1461,14 @@ const Creation = () => {
                             onClick={() => setColorIdx(i)}
                             onDoubleClick={() => handleColorDoubleClick(i)}
                             className={`${styles['color-swatch']} w-4 h-4 sm:w-5 sm:h-5 rounded border-2 transition-all duration-200 hover:scale-110 flex-shrink-0 ${
-                              i === colorIdx ? 'border-cyan-400 shadow-md shadow-cyan-400/30' : 'border-white/30 hover:border-white/60'
+                              i === colorIdx ? 'border-brand-500 shadow-md shadow-brand-600/20' : 'border-border hover:border-border'
                             }`}
                             style={{ backgroundColor: hex }}
                             title={`Color ${i}: ${hex} (Double-click to remove)`}
                           />
                         ))}
                       </div>
-                      
+
                       <Button
                         variant="outline"
                         size="sm"
@@ -1480,13 +1481,13 @@ const Creation = () => {
                       </Button>
                     </div>
                   </div>
-                    
+
                 </div>
               </div>
             </div>
           </div>
         </div>
-        
+
         {/* Hidden file input for image import */}
         <input
           ref={fileInputRef}
@@ -1495,7 +1496,7 @@ const Creation = () => {
           onChange={handleFileInputChange}
           className={styles['hidden-input']}
         />
-        
+
         {/* Hidden color picker input for palette management */}
         <input
           ref={colorPickerRef}
@@ -1506,74 +1507,74 @@ const Creation = () => {
 
         {/* Save Dialog */}
         <Dialog open={showSaveDialog} onOpenChange={setShowSaveDialog}>
-          <DialogContent className={`sm:max-w-md ${styles['creation__content-panel']} text-white`}>
+          <DialogContent className={`sm:max-w-md ${styles['creation__content-panel']} text-foreground`}>
             <DialogHeader>
-              <DialogTitle className="text-white text-lg font-semibold">
+              <DialogTitle className="text-foreground text-lg font-semibold">
                 {t('gallery.saveCreation')}
               </DialogTitle>
-              <DialogDescription className="text-white/70 text-sm">
+              <DialogDescription className="text-foreground/70 text-sm">
                 {t('gallery.saveDialogDescription')}
               </DialogDescription>
             </DialogHeader>
-            
+
             <div className="space-y-4 py-4">
               {/* Title Input */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">
+                <label className="text-sm font-medium text-foreground/80">
                   {t('gallery.artTitle')} <span className="text-red-400">*</span>
                 </label>
                 <Input
                   value={tempTitle}
                   onChange={(e) => setTempTitle(e.target.value)}
                   placeholder={t('gallery.titlePlaceholder')}
-                  className={`${styles['creation__tool-button']} text-white placeholder-white/50`}
+                  className={`${styles['creation__tool-button']} text-foreground placeholder-white/50`}
                   maxLength={100}
                   autoFocus
                 />
                 {!tempTitle.trim() && (
-                  <div className="text-xs text-red-400">
+                  <div className={`text-xs ${errorStyles.inline}`}>
                     {t('gallery.titleRequired')}
                   </div>
                 )}
               </div>
-              
+
               {/* Description Input */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80">
+                <label className="text-sm font-medium text-foreground/80">
                   {t('gallery.artDescription')}
                 </label>
                 <Textarea
                   value={tempDescription}
                   onChange={(e) => setTempDescription(e.target.value)}
                   placeholder={t('gallery.descriptionPlaceholder')}
-                  className={`${styles['creation__tool-button']} text-white placeholder-white/50 resize-none`}
+                  className={`${styles['creation__tool-button']} text-foreground placeholder-white/50 resize-none`}
                   maxLength={200}
                   rows={3}
                 />
-                <div className="text-xs text-white/50 text-right">
+                <div className="text-xs text-muted-foreground/80 text-right">
                   {tempDescription.length}/200 {t('gallery.characterCount')}
                 </div>
               </div>
             </div>
-            
+
             {/* Dialog Actions */}
-            <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+            <div className="flex justify-end gap-3 pt-4 border-t border-border">
               <Button
                 variant="outline"
                 onClick={handleSaveCancel}
                 disabled={isSaving}
-                className="bg-[#1a1a1a] hover:bg-[#252525] border-2 border-[rgba(255,255,255,0.15)] text-white rounded-2xl px-6 py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#1a1a1a] hover:bg-[#252525] border-2 border-[rgba(255,255,255,0.15)] text-foreground rounded-2xl px-6 py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {t('common.cancel')}
               </Button>
               <Button
                 onClick={handleSaveConfirm}
                 disabled={isSaving || !tempTitle.trim()}
-                className="bg-[#1E3A5F] hover:bg-[#2A4A7F] text-white rounded-2xl px-6 py-3 font-bold uppercase tracking-wider transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-[rgba(255,255,255,0.2)] shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:translateY(-2px) hover:shadow-[0_6px_20px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] min-h-[48px] flex items-center justify-center"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl px-6 py-3 font-bold uppercase tracking-wider transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-[rgba(255,255,255,0.2)] shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:translateY(-2px) hover:shadow-[0_6px_20px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] min-h-[48px] flex items-center justify-center"
               >
                 {isSaving ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                    <div className="w-4 h-4 border-2 border-border border-t-white rounded-full animate-spin mr-2" />
                     {t('gallery.saving')}
                   </>
                 ) : (
@@ -1589,7 +1590,7 @@ const Creation = () => {
 
         {/* AI Creation Drawer */}
         <Sheet open={showAiCreationDrawer} onOpenChange={setShowAiCreationDrawer}>
-          <SheetContent side="bottom" className={`h-[85vh] max-h-[600px] ${styles['creation__content-panel']} text-white flex flex-col`}>
+          <SheetContent side="bottom" className={`h-[85vh] max-h-[600px] ${styles['creation__content-panel']} text-foreground flex flex-col`}>
             <SheetHeader className="text-center pb-6 flex-shrink-0">
               <SheetTitle className="text-3xl font-bold text-[#D4AF37] mb-2">
                 {t('gallery.aiCreationDrawer.title')}
@@ -1598,7 +1599,7 @@ const Creation = () => {
                 {t('gallery.aiCreationDrawer.subtitle')}
               </SheetDescription>
             </SheetHeader>
-            
+
             <div className="flex-1 flex flex-col space-y-4 px-4 min-h-0">
               {/* Text Input Area */}
               <div className="flex-1 flex flex-col space-y-2 min-h-0">
@@ -1607,7 +1608,7 @@ const Creation = () => {
                   onChange={(e) => setAiPrompt(e.target.value)}
                   onKeyDown={handleTextareaKeyDown}
                   placeholder={t('gallery.aiCreationDrawer.placeholder')}
-                  className="flex-1 min-h-[200px] max-h-[350px] resize-none bg-[#1a1a1a] border-2 border-[rgba(255,255,255,0.15)] rounded-2xl text-white placeholder:text-[#9ca3af] text-base p-4 focus:border-[#D4AF37] focus:outline-none transition-colors duration-200"
+                  className="flex-1 min-h-[200px] max-h-[350px] resize-none bg-[#1a1a1a] border-2 border-[rgba(255,255,255,0.15)] rounded-2xl text-foreground placeholder:text-[#9ca3af] text-base p-4 focus:border-[#D4AF37] focus:outline-none transition-colors duration-200"
                   maxLength={500}
                 />
                 <div className="text-xs text-[#9ca3af] text-right flex-shrink-0">
@@ -1622,19 +1623,19 @@ const Creation = () => {
                   onClick={handleMicClick}
                   disabled={isProcessingVoice}
                   className={`w-16 h-16 rounded-full transition-all duration-200 cursor-pointer ${
-                    isRecording 
-                      ? 'bg-red-500 hover:bg-red-600 animate-pulse' 
+                    isRecording
+                      ? 'bg-red-500 hover:bg-red-600 animate-pulse'
                       : isProcessingVoice
                       ? 'bg-yellow-500 hover:bg-yellow-600'
-                      : 'bg-[#1E3A5F] hover:bg-[#2A4A7F] border-2 border-[rgba(255,255,255,0.2)]'
+                      : 'bg-primary hover:bg-primary/90 border border-primary'
                   } shadow-lg hover:shadow-xl hover:translateY(-2px)`}
                 >
                   {isProcessingVoice ? (
-                    <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-6 h-6 border-2 border-border border-t-white rounded-full animate-spin" />
                   ) : isRecording ? (
-                    <MicOff className="w-6 h-6 text-white" />
+                    <MicOff className="w-6 h-6 text-foreground" />
                   ) : (
-                    <Mic className="w-6 h-6 text-white" />
+                    <Mic className="w-6 h-6 text-foreground" />
                   )}
                 </Button>
 
@@ -1642,11 +1643,11 @@ const Creation = () => {
                 <Button
                   onClick={handleAiPromptSubmit}
                   disabled={!aiPrompt.trim() || isProcessingVoice || isGeneratingImage}
-                  className="bg-[#1E3A5F] hover:bg-[#2A4A7F] text-white px-8 py-3 rounded-2xl font-bold uppercase tracking-wider transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-[rgba(255,255,255,0.2)] shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:translateY(-2px) hover:shadow-[0_6px_20px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] min-h-[64px] flex items-center justify-center"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 rounded-2xl font-bold uppercase tracking-wider transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-[rgba(255,255,255,0.2)] shadow-[0_4px_16px_rgba(30,58,95,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] hover:translateY(-2px) hover:shadow-[0_6px_20px_rgba(30,58,95,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] min-h-[64px] flex items-center justify-center"
                 >
                   {isGeneratingImage ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                      <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mr-2" />
                       {t('gallery.aiCreationDrawer.generating')}
                     </>
                   ) : (
@@ -1661,19 +1662,19 @@ const Creation = () => {
               {/* Status Messages */}
               <div className="flex-shrink-0">
                 {isRecording && (
-                  <div className="text-center text-[#D4A5FF] text-sm font-medium animate-pulse">
+                  <div className="text-center text-brand-600 text-sm font-medium animate-pulse">
                     <Mic className="w-4 h-4 inline-block mr-1" />
                     {t('gallery.aiCreationDrawer.recording')}
                   </div>
                 )}
-                
+
                 {isProcessingVoice && (
                   <div className="text-center text-[#D4AF37] text-sm font-medium">
                     <div className="w-4 h-4 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin inline-block mr-1" />
                     {t('gallery.aiCreationDrawer.processing')}
                   </div>
                 )}
-                
+
                 {isGeneratingImage && (
                   <div className="text-center text-[#D4AF37] text-sm font-medium animate-pulse">
                     <div className="w-4 h-4 border-2 border-[#D4AF37]/30 border-t-[#D4AF37] rounded-full animate-spin inline-block mr-1" />
@@ -1684,8 +1685,8 @@ const Creation = () => {
 
               {/* Instructions */}
               <div className="text-center text-[#9ca3af] text-xs space-y-2 flex-shrink-0 pb-2">
-                <p><strong className="text-white">Tip:</strong> {t('gallery.aiCreationDrawer.tips.voice')}</p>
-                <p><strong className="text-white">Keyboard:</strong> {t('gallery.aiCreationDrawer.tips.keyboard')}</p>
+                <p><strong className="text-foreground">Tip:</strong> {t('gallery.aiCreationDrawer.tips.voice')}</p>
+                <p><strong className="text-foreground">Keyboard:</strong> {t('gallery.aiCreationDrawer.tips.keyboard')}</p>
                 <p>{t('gallery.aiCreationDrawer.tips.specific')}</p>
               </div>
             </div>
@@ -1694,8 +1695,8 @@ const Creation = () => {
 
         {/* Login Modals */}
         {showLoginModal && !isLoggedIn && (
-          <Dialog 
-            open={showLoginModal} 
+          <Dialog
+            open={showLoginModal}
             onOpenChange={(open) => {
               setShowLoginModal(open);
               if (!open) {
@@ -1721,8 +1722,8 @@ const Creation = () => {
         )}
 
         {showRegisterModal && (
-          <Dialog 
-            open={showRegisterModal} 
+          <Dialog
+            open={showRegisterModal}
             onOpenChange={(open) => {
               setShowRegisterModal(open);
               if (!open) {
@@ -1747,8 +1748,8 @@ const Creation = () => {
         )}
 
         {showEmailLoginModal && (
-          <Dialog 
-            open={showEmailLoginModal} 
+          <Dialog
+            open={showEmailLoginModal}
             onOpenChange={(open) => {
               setShowEmailLoginModal(open);
               if (!open) {

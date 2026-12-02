@@ -20,7 +20,7 @@
 .profile__avatar__container {
   width: 4rem;
   height: 4rem;
-  background: linear-gradient(to right, #22d3ee, #a855f7);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
   border-radius: 9999px;
   display: flex;
   align-items: center;
@@ -38,7 +38,7 @@
 .profile__avatar__icon {
   width: 2rem;
   height: 2rem;
-  color: white;
+  color: var(--color-text-primary);
 }
 
 .profile__info {
@@ -54,36 +54,36 @@
 .profile__name {
   font-size: 1.25rem;
   font-weight: 700;
-  color: white;
+  color: var(--color-text-primary);
 }
 
 .profile__edit__button {
   padding: 0.25rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
   transition: all 0.2s;
   cursor: pointer;
 }
 
 .profile__edit__button:hover {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__edit__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .profile__email {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
 }
 
 .profile__wallet__address {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
@@ -95,24 +95,24 @@
 }
 
 .profile__nickname__input {
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
   padding: 0.25rem 0.75rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 1rem;
   outline: none;
 }
 
 .profile__nickname__input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-muted);
 }
 
 .profile__nickname__input:focus {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--color-brand-signature);
   outline-offset: 0;
-  border-color: #22d3ee;
-  background-color: #262626;
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-primary);
 }
 
 .profile__nickname__button {
@@ -136,27 +136,27 @@
 .profile__nickname__button__icon {
   width: 1rem;
   height: 1rem;
-  color: #22d3ee;
+  color: var(--color-icon-accent);
 }
 
 .profile__nickname__cancel__button {
   padding: 0.25rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
   transition: all 0.2s;
   cursor: pointer;
 }
 
 .profile__nickname__cancel__button:hover {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__nickname__cancel__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 /* Account Info Section */
@@ -165,16 +165,16 @@
 }
 
 .profile__account__card {
-  background: #1a1a1a;
+  background: var(--color-surface-primary);
   border-radius: 1rem;
   padding: 1.5rem;
-  border: 1px solid #333333;
+  border: 1px solid var(--color-border-subtle);
 }
 
 .profile__account__title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: white;
+  color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
@@ -191,11 +191,11 @@
 }
 
 .profile__account__info__label {
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .profile__account__info__value {
-  color: #b3b3b3;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -204,7 +204,7 @@
 .profile__wallet__section {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #333333;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .profile__wallet__title__section {
@@ -214,7 +214,7 @@
 .profile__wallet__title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: white;
+  color: var(--color-text-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -237,7 +237,7 @@
 }
 
 .profile__wallet__subtitle {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.875rem;
   margin-top: 0.125rem;
 }
@@ -246,8 +246,8 @@
 .profile__wallet__connect__button {
   width: 100%;
   padding: 1rem;
-  background: #1a1a1a;
-  border: 1px solid #404040;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.75rem;
   transition: all 0.2s;
   display: flex;
@@ -261,7 +261,7 @@
 }
 
 .profile__wallet__connect__button:hover:not(:disabled) {
-  background: #262626;
+  background: var(--color-surface-primary);
   border-color: #fbbf24;
   box-shadow: 0 6px 12px rgba(251, 191, 36, 0.2);
 }
@@ -279,13 +279,13 @@
 
 .profile__wallet__connect__button__icon__container {
   padding: 0.5rem;
-  background: #262626;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
   transition: background 0.2s;
 }
 
 .profile__wallet__connect__button:hover .profile__wallet__connect__button__icon__container {
-  background: #333333;
+  background: var(--color-surface-primary);
 }
 
 .profile__wallet__connect__button__icon {
@@ -295,14 +295,14 @@
 }
 
 .profile__wallet__connect__button__text {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
 .profile__wallet__connect__button__chevron {
   width: 1.25rem;
   height: 1.25rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   transition: color 0.2s;
 }
 
@@ -327,13 +327,13 @@
 /* QR Code Section */
 .profile__wallet__qr__section {
   padding: 1rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.75rem;
 }
 
 .profile__wallet__qr__title {
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 0.75rem;
@@ -344,7 +344,7 @@
   display: flex;
   justify-content: center;
   padding: 1rem;
-  background-color: white;
+  background-color: var(--color-text-primary);
   border-radius: 0.5rem;
   margin-bottom: 0.75rem;
 }
@@ -360,10 +360,10 @@
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0.625rem 1rem;
-  background: linear-gradient(to right, #06b6d4, #a855f7);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
   border: none;
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
   transition: all 0.2s;
   cursor: pointer;
@@ -371,17 +371,17 @@
 }
 
 .profile__wallet__open__button:hover {
-  background: linear-gradient(to right, #22d3ee, #c084fc);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
 }
 
 .profile__wallet__copy__button {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0.625rem 1rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
   transition: all 0.2s;
   cursor: pointer;
@@ -389,12 +389,12 @@
 }
 
 .profile__wallet__copy__button:hover {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__wallet__mobile__hint {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   margin-top: 0.5rem;
   text-align: center;
@@ -404,10 +404,10 @@
 .profile__wallet__save__qr__button {
   width: 100%;
   padding: 0.5rem 1rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: var(--color-action-primary-text);
   font-size: 0.875rem;
   transition: all 0.2s;
   cursor: pointer;
@@ -418,8 +418,8 @@
 }
 
 .profile__wallet__save__qr__button:hover {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__wallet__save__qr__icon {
@@ -428,7 +428,7 @@
 }
 
 .profile__wallet__qr__hint {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   margin-top: 0.75rem;
   text-align: center;
@@ -436,15 +436,17 @@
 
 /* Error Message */
 .profile__wallet__error {
+  composes: message from "../components/ErrorMessage.module.css";
   padding: 0.75rem;
   border-radius: 0.5rem;
-  background-color: rgba(239, 68, 68, 0.2);
-  border: 1px solid rgba(239, 68, 68, 0.5);
+
+
 }
 
 .profile__wallet__error__text {
+  composes: text from "../components/ErrorMessage.module.css";
   font-size: 0.875rem;
-  color: #fecaca;
+
 }
 
 .profile__wallet__error__manual_btn {
@@ -453,7 +455,7 @@
   background: rgba(34, 211, 238, 0.2);
   border: 1px solid rgba(34, 211, 238, 0.4);
   border-radius: 0.5rem;
-  color: #67e8f9;
+  color: var(--color-icon-accent);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -477,7 +479,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem;
-  background-color: #1a1a1a;
+  background-color: var(--color-surface-primary);
   border: 1px solid #22c55e;
   border-radius: 0.5rem;
 }
@@ -490,7 +492,7 @@
 
 .profile__wallet__connected__icon__container {
   padding: 0.5rem;
-  background-color: #262626;
+  background-color: var(--color-surface-primary);
   border-radius: 0.5rem;
 }
 
@@ -506,13 +508,13 @@
 }
 
 .profile__wallet__connected__text {
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .profile__wallet__connected__address {
-  color: #b3b3b3;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -527,21 +529,21 @@
 }
 
 .profile__wallet__disconnect__button:hover {
-  background-color: #262626;
+  background-color: var(--color-surface-primary);
 }
 
 .profile__wallet__disconnect__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-action-primary-text);
 }
 
 /* Start to Earn Button */
 .profile__wallet__earn__button {
   width: 100%;
   padding: 1rem;
-  background: #1a1a1a;
-  border: 1px solid #404040;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.75rem;
   transition: all 0.2s;
   display: flex;
@@ -555,7 +557,7 @@
 }
 
 .profile__wallet__earn__button:hover {
-  background: #262626;
+  background: var(--color-surface-primary);
   border-color: #fbbf24;
   box-shadow: 0 6px 12px rgba(251, 191, 36, 0.2);
 }
@@ -568,13 +570,13 @@
 
 .profile__wallet__earn__button__icon__container {
   padding: 0.5rem;
-  background: #262626;
+  background: var(--color-surface-primary);
   border-radius: 0.5rem;
   transition: background 0.2s;
 }
 
 .profile__wallet__earn__button:hover .profile__wallet__earn__button__icon__container {
-  background: #333333;
+  background: var(--color-surface-primary);
 }
 
 .profile__wallet__earn__button__icon {
@@ -588,20 +590,20 @@
 }
 
 .profile__wallet__earn__button__text {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 600;
   display: block;
 }
 
 .profile__wallet__earn__button__subtext {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 
 .profile__wallet__earn__button__chevron {
   width: 1.25rem;
   height: 1.25rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
   transition: color 0.2s;
 }
 
@@ -612,8 +614,8 @@
 /* Token Balance Display */
 .profile__wallet__token__balance {
   padding: 0.75rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
   margin-top: 0.75rem;
 }
@@ -625,24 +627,24 @@
 }
 
 .profile__wallet__token__balance__label {
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
 }
 
 .profile__wallet__token__balance__value {
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .profile__wallet__token__balance__name {
-  color: #b3b3b3;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   margin-top: 0.25rem;
 }
 
 .profile__wallet__token__balance__contract {
-  color: #808080;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
   margin-top: 0.25rem;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -652,14 +654,14 @@
 .profile__password__section {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #333333;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .profile__password__toggle__button {
   width: 100%;
   padding: 1rem;
-  background: #1a1a1a;
-  border: 1px solid #333333;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.75rem;
   transition: all 0.2s;
   display: flex;
@@ -672,8 +674,8 @@
 }
 
 .profile__password__toggle__button:hover {
-  background: #262626;
-  border-color: #22d3ee;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-strong);
 }
 
 .profile__password__toggle__button__content {
@@ -684,35 +686,35 @@
 
 .profile__password__toggle__button__icon__container {
   padding: 0.5rem;
-  background-color: #262626;
+  background-color: var(--color-surface-primary);
   border-radius: 0.5rem;
   transition: background-color 0.2s;
 }
 
 .profile__password__toggle__button:hover .profile__password__toggle__button__icon__container {
-  background-color: #333333;
+  background-color: var(--color-surface-primary);
 }
 
 .profile__password__toggle__button__icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #22d3ee;
+  color: var(--color-icon-accent);
 }
 
 .profile__password__toggle__button__text {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .profile__password__toggle__button__chevron {
   width: 1.25rem;
   height: 1.25rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-text-muted);
   transition: color 0.2s;
 }
 
 .profile__password__toggle__button:hover .profile__password__toggle__button__chevron {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
 }
 
 /* Password Form */
@@ -753,11 +755,11 @@
 .profile__password__form__header__icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #22d3ee;
+  color: var(--color-icon-accent);
 }
 
 .profile__password__form__header__text {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
@@ -771,13 +773,13 @@
 }
 
 .profile__password__form__close__button:hover {
-  background-color: #262626;
+  background-color: var(--color-surface-primary);
 }
 
 .profile__password__form__close__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .profile__password__form__fields {
@@ -794,7 +796,7 @@
 
 .profile__password__field__label {
   font-size: 0.875rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 .profile__password__field__input__wrapper {
@@ -807,10 +809,10 @@
   padding-right: 2.5rem;
   padding-top: 0.625rem;
   padding-bottom: 0.625rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
   font-size: 1rem;
   outline: none;
   -webkit-font-smoothing: antialiased;
@@ -819,14 +821,14 @@
 }
 
 .profile__password__field__input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-muted);
 }
 
 .profile__password__field__input:focus {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--color-brand-signature);
   outline-offset: 0;
-  border-color: #22d3ee;
-  background-color: #262626;
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-primary);
 }
 
 .profile__password__field__input:disabled {
@@ -841,7 +843,7 @@
   transform: translateY(-50%);
   width: 1rem;
   height: 1rem;
-  color: #808080;
+  color: var(--color-text-muted);
 }
 
 .profile__password__field__toggle__button {
@@ -851,13 +853,13 @@
   transform: translateY(-50%);
   background-color: transparent;
   border: none;
-  color: #808080;
+  color: var(--color-text-muted);
   transition: color 0.2s;
   cursor: pointer;
 }
 
 .profile__password__field__toggle__button:hover {
-  color: #ffffff;
+  color: var(--color-action-primary-text);
 }
 
 .profile__password__field__toggle__icon {
@@ -866,15 +868,17 @@
 }
 
 .profile__password__error {
+  composes: message from "../components/ErrorMessage.module.css";
   padding: 0.75rem;
   border-radius: 0.5rem;
-  background-color: rgba(239, 68, 68, 0.2);
-  border: 1px solid rgba(239, 68, 68, 0.5);
+
+
 }
 
 .profile__password__error__text {
+  composes: text from "../components/ErrorMessage.module.css";
   font-size: 0.875rem;
-  color: #fecaca;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -889,10 +893,10 @@
 .profile__password__save__button {
   flex: 1;
   padding: 0.625rem 1rem;
-  background: linear-gradient(to right, #06b6d4, #a855f7);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
   border: none;
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
   transition: all 0.2s;
   cursor: pointer;
@@ -903,7 +907,7 @@
 }
 
 .profile__password__save__button:hover:not(:disabled) {
-  background: linear-gradient(to right, #22d3ee, #c084fc);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
 }
 
 .profile__password__save__button:disabled {
@@ -913,10 +917,10 @@
 
 .profile__password__cancel__button {
   padding: 0.625rem 1rem;
-  background-color: #1a1a1a;
-  border: 1px solid #333333;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   transition: all 0.2s;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -926,8 +930,8 @@
 }
 
 .profile__password__cancel__button:hover:not(:disabled) {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__password__cancel__button:disabled {
@@ -943,10 +947,10 @@
 /* Devices Section */
 .profile__devices__section {
   margin-bottom: 1.5rem;
-  background-color: #1a1a1a;
+  background-color: var(--color-surface-primary);
   border-radius: 0.75rem;
   padding: 1rem;
-  border: 1px solid #333333;
+  border: 1px solid var(--color-border-subtle);
 }
 
 .profile__devices__header {
@@ -965,7 +969,7 @@
 .profile__devices__icon {
   width: 1.25rem;
   height: 1.25rem;
-  color: #22d3ee;
+  color: var(--color-icon-accent);
 }
 
 .profile__devices__info {
@@ -974,13 +978,13 @@
 }
 
 .profile__devices__title {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .profile__devices__iot__status {
   font-size: 0.75rem;
-  color: #60a5fa;
+  color: var(--color-icon-accent);
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -1003,13 +1007,13 @@
 }
 
 .profile__devices__refresh__button:hover {
-  background-color: #262626;
+  background-color: var(--color-surface-primary);
 }
 
 .profile__devices__refresh__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-text-primary);
 }
 
 /* More Button */
@@ -1018,17 +1022,17 @@
 }
 
 .profile__more__button__inner {
-  background-color: #1a1a1a;
+  background-color: var(--color-surface-primary);
   border-radius: 0.75rem;
   padding: 0.75rem 1.5rem;
-  border: 1px solid #333333;
+  border: 1px solid var(--color-border-subtle);
   transition: all 0.2s;
   cursor: pointer;
 }
 
 .profile__more__button__inner:hover {
-  background-color: #262626;
-  border-color: #404040;
+  background-color: var(--color-surface-primary);
+  border-color: var(--color-border-subtle);
 }
 
 .profile__more__button__content {
@@ -1041,17 +1045,17 @@
 .profile__more__button__icon {
   width: 1rem;
   height: 1rem;
-  color: #ffffff;
+  color: var(--color-action-primary-text);
 }
 
 .profile__more__button__text {
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 /* Loading State */
 .profile__loading {
-  color: #808080;
+  color: var(--color-text-muted);
 }
 
 /* Utility Classes */
@@ -1088,15 +1092,15 @@
 }
 
 .profile__text__white {
-  color: white;
+  color: var(--color-text-primary);
 }
 
 .profile__text__white__60 {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
 }
 
 .profile__text__white__80 {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-primary);
 }
 
 .profile__text__sm {
@@ -1135,8 +1139,8 @@
 .profile__manual_address_modal {
   width: 100%;
   max-width: 24rem;
-  background: #1a1a1a;
-  border: 1px solid #333333;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 1rem;
   padding: 1.25rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -1152,7 +1156,7 @@
 .profile__manual_address_modal__title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: white;
+  color: var(--color-text-primary);
 }
 
 .profile__manual_address_modal__close {
@@ -1161,13 +1165,13 @@
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-muted);
   transition: background-color 0.2s, color 0.2s;
 }
 
 .profile__manual_address_modal__close:hover {
-  background: #262626;
-  color: white;
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
 }
 
 .profile__manual_address_modal__close_icon {
@@ -1177,7 +1181,7 @@
 
 .profile__manual_address_modal__hint {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-muted);
   margin-bottom: 1rem;
   line-height: 1.5;
 }
@@ -1191,21 +1195,21 @@
 .profile__manual_address_modal__input {
   flex: 1;
   padding: 0.625rem 0.75rem;
-  background: #262626;
-  border: 1px solid #404040;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.9375rem;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   outline: none;
 }
 
 .profile__manual_address_modal__input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--color-text-muted);
 }
 
 .profile__manual_address_modal__input:focus {
-  border-color: #22d3ee;
+  border-color: var(--color-border-strong);
   outline: 2px solid rgba(34, 211, 238, 0.3);
   outline-offset: 0;
 }
@@ -1215,10 +1219,10 @@
   align-items: center;
   gap: 0.375rem;
   padding: 0.625rem 0.75rem;
-  background: #262626;
-  border: 1px solid #404040;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -1227,9 +1231,9 @@
 }
 
 .profile__manual_address_modal__paste_btn:hover {
-  background: #333333;
-  border-color: #22d3ee;
-  color: #22d3ee;
+  background: var(--color-surface-primary);
+  border-color: var(--color-border-strong);
+  color: var(--color-icon-accent);
 }
 
 .profile__manual_address_modal__paste_icon {
@@ -1238,8 +1242,9 @@
 }
 
 .profile__manual_address_modal__error {
+  composes: inline from "../components/ErrorMessage.module.css";
   font-size: 0.8125rem;
-  color: #fca5a5;
+
   margin-bottom: 0.75rem;
 }
 
@@ -1252,10 +1257,10 @@
 .profile__manual_address_modal__submit {
   flex: 1;
   padding: 0.625rem 1rem;
-  background: linear-gradient(to right, #06b6d4, #a855f7);
+  background: linear-gradient(135deg, var(--color-surface-secondary), var(--color-surface-warm-subtle));
   border: none;
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -1273,16 +1278,16 @@
 
 .profile__manual_address_modal__cancel {
   padding: 0.625rem 1rem;
-  background: #262626;
-  border: 1px solid #404040;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 0.5rem;
-  color: white;
+  color: var(--color-text-primary);
   font-size: 0.9375rem;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
 
 .profile__manual_address_modal__cancel:hover {
-  background: #333333;
+  background: var(--color-surface-primary);
   border-color: #525252;
 }

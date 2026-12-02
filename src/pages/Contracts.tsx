@@ -5,19 +5,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth } from '../lib/auth';
-import { AppSidebar } from '../components/AppSidebar';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { AppHeader } from '../components/AppHeader';
 import { PageLayout } from '../components/PageLayout';
 import QRCode from 'react-qr-code';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { 
-  getContactsByOwner, 
-  upsertContact, 
+import {
+  getContactsByOwner,
+  upsertContact,
   updateContactOnlineStatus,
   createContactFromPrincipalId,
-  ContactInfo 
+  ContactInfo
 } from '../services/api/userApi';
 import {
   listDmSessions,
@@ -62,10 +61,10 @@ const Contracts = () => {
   const getUserPrincipalId = (): string => {
     if (user) {
       // Try different possible user ID fields
-      return (user as any)?.principalId || 
-             (user as any)?.walletAddress || 
-             (user as any)?.userId || 
-             (user as any)?.id || 
+      return (user as any)?.principalId ||
+             (user as any)?.walletAddress ||
+             (user as any)?.userId ||
+             (user as any)?.id ||
              'anonymous';
     }
     return 'anonymous';
@@ -98,7 +97,7 @@ const Contracts = () => {
         setLoading(true);
       }
       setError(null);
-      
+
       const userPrincipalId = getUserPrincipalId();
 
       if (hasUnivoiceChatAuth()) {
@@ -207,7 +206,7 @@ const Contracts = () => {
 
       const savedContact = await upsertContact(newContact, userPrincipalId);
       if (savedContact) {
-        setContracts(prev => [...prev.filter(c => c.id !== 999), savedContact, 
+        setContracts(prev => [...prev.filter(c => c.id !== 999), savedContact,
           prev.find(c => c.id === 999)! // Keep Univoice at the end
         ]);
       }
@@ -222,16 +221,16 @@ const Contracts = () => {
     try {
       const userPrincipalId = getUserPrincipalId();
       const contact = contracts.find(c => c.id === contactId);
-      
+
       if (contact && contact.id !== 999) { // Don't update Univoice
         const updatedContact = await updateContactOnlineStatus(
-          userPrincipalId, 
-          `contact_${contactId}`, 
+          userPrincipalId,
+          `contact_${contactId}`,
           isOnline
         );
-        
+
         if (updatedContact) {
-          setContracts(prev => prev.map(c => 
+          setContracts(prev => prev.map(c =>
             c.id === contactId ? updatedContact : c
           ));
         }
@@ -348,11 +347,6 @@ const Contracts = () => {
         <AppHeader />
 
         <div className={styles.contracts__layout}>
-          {/* Sidebar for desktop only */}
-          <div className={styles.contracts__sidebar}>
-            <AppSidebar />
-          </div>
-
           {/* Main Content */}
           <div className={styles.contracts__main}>
             <div className={styles.contracts__content}>
@@ -373,7 +367,7 @@ const Contracts = () => {
                         </div>
                       </div>
                       <div className={styles.contracts__header__actions}>
-                        <Button 
+                        <Button
                           className={styles.contracts__button}
                           onClick={() => {
                             setSelectedFriendForSharing(null);
@@ -385,7 +379,7 @@ const Contracts = () => {
                           <QrCode className={styles.contracts__button__icon} />
                           {t('common.shareSelf')}
                         </Button>
-                        <Button 
+                        <Button
                           className={styles.contracts__button}
                           onClick={() => setShowAddContactDialog(true)}
                           disabled={loading || !user}
@@ -416,7 +410,7 @@ const Contracts = () => {
                         <p className={styles.contracts__empty__text}>
                           {t('common.loginToViewContacts')}
                         </p>
-                        
+
                         {/* Login Tips */}
                         <div className={styles.contracts__tips}>
                           <div className={styles.contracts__tips__card}>
@@ -443,7 +437,7 @@ const Contracts = () => {
                               </div>
                             </div>
                           </div>
-                          
+
                           <div className={styles.contracts__tips__benefits}>
                             <div className={styles.contracts__tips__benefits__header}>
                               <div className={styles.contracts__tips__benefits__dot}></div>
@@ -457,7 +451,7 @@ const Contracts = () => {
                             </div>
                           </div>
                         </div>
-                        
+
                         <p className={styles.contracts__tips__footer}>
                           {t('contracts.noAccountTip')}
                         </p>
@@ -476,7 +470,7 @@ const Contracts = () => {
                         <p className={styles.contracts__empty__text}>
                           {t('common.addFirstContact')}
                         </p>
-                        <Button 
+                        <Button
                           className={styles.contracts__button__action}
                           onClick={() => setShowAddContactDialog(true)}
                         >
@@ -490,9 +484,9 @@ const Contracts = () => {
                     {error && (
                       <div className={styles.contracts__error}>
                         <p className={styles.contracts__error__text}>{error}</p>
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
+                        <Button
+                          variant="outline"
+                          size="sm"
                           className={cn(styles['contracts__button--outline'], styles['contracts__button--error'], "mt-2 text-xs px-2 py-1")}
                           onClick={() => setError(null)}
                         >
@@ -504,8 +498,8 @@ const Contracts = () => {
                     {/* Contacts list */}
                     <div className={styles.contracts__list}>
                       {contracts.map((contract) => (
-                        <div 
-                          key={contract.id} 
+                        <div
+                          key={contract.id}
                           className={styles.contracts__item}
                           onClick={() => handleContractClick(contract)}
                         >
@@ -515,13 +509,13 @@ const Contracts = () => {
                                 <Avatar className="w-12 h-12 sm:w-14 sm:h-14">
                                   {/* Show image if available (Univoice or URL-based avatar) */}
                                   {getAvatarImageUrl(contract) ? (
-                                    <AvatarImage 
-                                      src={getAvatarImageUrl(contract)!} 
+                                    <AvatarImage
+                                      src={getAvatarImageUrl(contract)!}
                                       alt={contract.name}
                                     />
                                   ) : null}
                                   {/* Fallback: Show text with gradient background for contacts without image */}
-                                  <AvatarFallback className="bg-gradient-to-r from-cyan-400 to-purple-400 text-white font-semibold text-sm sm:text-base">
+                                  <AvatarFallback className="bg-primary text-primary-foreground font-semibold text-sm sm:text-base">
                                     {contract.avatar}
                                   </AvatarFallback>
                                 </Avatar>
@@ -534,7 +528,7 @@ const Contracts = () => {
                                   <h3 className={styles.contracts__item__name}>
                                     {contract.name}
                                     {contract.unreadCount != null && contract.unreadCount > 0 && (
-                                      <span className="ml-2 inline-flex min-w-[1.25rem] justify-center rounded-full bg-cyan-500/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">
+                                      <span className="ml-2 inline-flex min-w-[1.25rem] justify-center rounded-full bg-brand-600/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground">
                                         {contract.unreadCount > 99 ? '99+' : contract.unreadCount}
                                       </span>
                                     )}
@@ -555,9 +549,9 @@ const Contracts = () => {
                                 {getStatusLabel(contract.status)}
                               </span>
                               <div className={styles.contracts__item__actions}>
-                                <Button 
-                                  variant="outline" 
-                                  size="sm" 
+                                <Button
+                                  variant="outline"
+                                  size="sm"
                                   className={cn(styles['contracts__button--outline'], styles['contracts__button--outline--small'])}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -566,9 +560,9 @@ const Contracts = () => {
                                 >
                                   <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4" />
                                 </Button>
-                                <Button 
-                                  variant="outline" 
-                                  size="sm" 
+                                <Button
+                                  variant="outline"
+                                  size="sm"
                                   className={cn(styles['contracts__button--outline'], styles['contracts__button--outline--small'])}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -605,7 +599,7 @@ const Contracts = () => {
             <DialogHeader className={styles.contracts__dialog__header}>
               <DialogTitle className={styles.contracts__dialog__title}>
                 <QrCode className={styles.contracts__dialog__title__icon} />
-                {qrDialogType === 'share-self' 
+                {qrDialogType === 'share-self'
                   ? 'Share Your QR Code'
                   : `Share ${selectedFriendForSharing?.name || 'Contact'} QR Code`
                 }
@@ -616,7 +610,7 @@ const Contracts = () => {
                 let qrValue = '';
                 let displayPrincipalId = '';
                 let displayName = '';
-                
+
                 if (qrDialogType === 'share-self') {
                   const userPrincipalId = getUserPrincipalId();
                   qrValue = String(userPrincipalId); // raw principal id
@@ -628,16 +622,16 @@ const Contracts = () => {
                   displayPrincipalId = String(friendPrincipalId);
                   displayName = selectedFriendForSharing.name;
                 }
-                
+
                 if (!qrValue) return null;
-                
+
                 return (
                   <div className={styles.contracts__dialog__qr}>
                     <QRCode value={qrValue} size={200} level="M" />
                   </div>
                 );
               })()}
-              
+
               {/* Principal ID Display and Copy */}
               <div className={styles.contracts__dialog__principal}>
                 <div>
@@ -678,9 +672,9 @@ const Contracts = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className={styles.contracts__dialog__footer}>
-                {qrDialogType === 'share-self' 
+                {qrDialogType === 'share-self'
                   ? 'Share your QR code to let others add you as a friend'
                   : `Share ${selectedFriendForSharing?.name || 'contact'} QR code to add them as a friend`
                 }
@@ -695,7 +689,7 @@ const Contracts = () => {
             <DialogHeader className={styles.contracts__dialog__add__header}>
               <DialogTitle className={styles.contracts__dialog__add__title}>
                 <Avatar className="w-6 h-6 sm:w-8 sm:h-8">
-                  <AvatarFallback className="bg-gradient-to-r from-cyan-400 to-purple-400 text-white text-xs sm:text-sm">
+                  <AvatarFallback className="bg-primary text-primary-foreground text-xs sm:text-sm">
                     U
                   </AvatarFallback>
                 </Avatar>
@@ -712,7 +706,7 @@ const Contracts = () => {
                         value={newContactPrincipalId}
                         onChange={(e) => setNewContactPrincipalId(e.target.value)}
                         placeholder="Enter Principal ID"
-                        className="bg-white/5 border-white/20 text-white placeholder:text-white/50 backdrop-blur-sm text-xs sm:text-sm flex-1"
+                        className="bg-secondary/40 border-border text-foreground placeholder:text-muted-foreground/80 backdrop-blur-sm text-xs sm:text-sm flex-1"
                         disabled={addingContact}
                       />
                       <Button
@@ -734,20 +728,20 @@ const Contracts = () => {
                       value={newContactNickname}
                       onChange={(e) => setNewContactNickname(e.target.value)}
                       placeholder="Enter Nickname"
-                      className="bg-white/5 border-white/20 text-white placeholder:text-white/50 backdrop-blur-sm text-xs sm:text-sm"
+                      className="bg-secondary/40 border-border text-foreground placeholder:text-muted-foreground/80 backdrop-blur-sm text-xs sm:text-sm"
                       disabled={addingContact}
                     />
                   </div>
                 </div>
               </div>
-              
+
               {/* Error display */}
               {error && (
                 <div className={styles.contracts__error}>
                   <p className={styles.contracts__error__text}>{error}</p>
                 </div>
               )}
-              
+
               <div className={styles.contracts__dialog__add__form__actions}>
                 <Button
                   variant="outline"
@@ -770,10 +764,10 @@ const Contracts = () => {
                       setError('Principal ID is required');
                       return;
                     }
-                    
+
                     setAddingContact(true);
                     setError(null);
-                    
+
                     try {
                       const userPrincipalId = getUserPrincipalId();
                       if (hasUnivoiceChatAuth()) {
@@ -789,13 +783,13 @@ const Contracts = () => {
                         return;
                       }
                       const savedContact = await createContactFromPrincipalId(
-                        userPrincipalId, 
-                        newContactPrincipalId, 
+                        userPrincipalId,
+                        newContactPrincipalId,
                         newContactNickname || undefined
                       );
-                      
+
                       if (savedContact) {
-                        setContracts(prev => [...prev.filter(c => c.id !== 999), savedContact, 
+                        setContracts(prev => [...prev.filter(c => c.id !== 999), savedContact,
                           prev.find(c => c.id === 999)! // Keep Univoice at the end
                         ]);
                         setShowAddContactDialog(false);
@@ -832,11 +826,11 @@ const Contracts = () => {
           onClose={() => setShowQRScanner(false)}
           onScan={(result) => {
             console.log('[Contracts] QR Code scanned:', result);
-            
+
             // Extract principal ID from scanned result
             // Handle both direct principal ID and URL format (univoice://add-friend?uid=xxx)
             let principalId = result.trim();
-            
+
             // If it's a URL format, extract the principal ID
             if (principalId.startsWith('univoice://')) {
               try {
@@ -846,7 +840,7 @@ const Contracts = () => {
                 console.warn('[Contracts] Failed to parse URL format, using raw result');
               }
             }
-            
+
             // Set the principal ID in the input field
             if (principalId) {
               setNewContactPrincipalId(principalId);

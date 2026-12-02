@@ -25,16 +25,16 @@ export const LanguageSwitcher: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          className="bg-white/5 border-white/20 text-white hover:bg-white/10 backdrop-blur-sm px-3"
+          className="bg-secondary/40 border-border text-foreground hover:bg-secondary/60 backdrop-blur-sm px-3"
         >
           {current === 'zh' ? t('common.langShortZH') : t('common.langShortEN')}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40 bg-slate-900/95 backdrop-blur-xl border-white/10">
-        <DropdownMenuItem onClick={() => onChangeLang('en')} className="text-white hover:bg-white/10 py-2">
+      <DropdownMenuContent align="end" className="w-40 bg-card/95 backdrop-blur-xl border-border">
+        <DropdownMenuItem onClick={() => onChangeLang('en')} className="text-foreground hover:bg-secondary/60 py-2">
           {t('common.languageEnglish')}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => onChangeLang('zh')} className="text-white hover:bg-white/10 py-2">
+        <DropdownMenuItem onClick={() => onChangeLang('zh')} className="text-foreground hover:bg-secondary/60 py-2">
           {t('common.languageChinese')}
         </DropdownMenuItem>
       </DropdownMenuContent>

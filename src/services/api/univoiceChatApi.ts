@@ -370,9 +370,10 @@ async function postDmMessage(
   sessionId: string,
   clientMsgId: string,
   messageType: string,
-  content: Record<string, unknown>
+  content: Record<string, unknown>,
+  userInfo?: RuntimeUserInfo
 ): Promise<ChatMessageInfo> {
-  const body = { sessionId, clientMsgId, messageType, content };
+  const body = { sessionId, clientMsgId, messageType, content, ...(userInfo ? { userInfo } : {}) };
   const res = await chatApiFetch(
     `${API_BASE}/messages`,
     {
@@ -390,9 +391,24 @@ export async function sendTextMessage(
   principalId: string,
   sessionId: string,
   clientMsgId: string,
-  text: string
+  text: string,
+  userInfo?: RuntimeUserInfo
 ): Promise<void> {
-  await postDmMessage(principalId, sessionId, clientMsgId, 'text', { text });
+  await postDmMessage(principalId, sessionId, clientMsgId, 'text', { text }, userInfo);
+}
+
+export interface RuntimeDeviceInfo {
+  deviceId: string;
+  productId: string;
+  deviceName: string;
+  online: boolean;
+  deviceType?: string;
+}
+
+export interface RuntimeUserInfo {
+  userId: string;
+  displayName?: string;
+  devices: RuntimeDeviceInfo[];
 }
 
 export interface MemoryContextSummary {

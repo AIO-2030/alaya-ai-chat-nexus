@@ -22,10 +22,12 @@ import Creation from "./pages/Creation";
 import TaskRewards from "./pages/TaskRewards";
 import WalletCallback from "./pages/WalletCallback";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "next-themes";
 
 const queryClient = new QueryClient();
 
 const App = () => (
+  <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <SidebarProvider>
@@ -66,6 +68,7 @@ const App = () => (
       </SidebarProvider>
     </TooltipProvider>
   </QueryClientProvider>
+  </ThemeProvider>
 );
 
 export default App;

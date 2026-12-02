@@ -13,6 +13,20 @@ export interface WebChatMessage {
   content: string;
 }
 
+export interface WebChatDeviceInfo {
+  device_id: string;
+  product_id: string;
+  device_name: string;
+  online: boolean;
+  device_type?: string;
+}
+
+export interface WebChatUserInfo {
+  user_id: string;
+  display_name?: string;
+  devices: WebChatDeviceInfo[];
+}
+
 export interface WebChatCompletionRequest {
   model: string;
   messages: WebChatMessage[];
@@ -20,6 +34,8 @@ export interface WebChatCompletionRequest {
   user?: string;
   /** 用户昵称，用于 AI 个性化交互 */
   user_nickname?: string;
+  /** 当前用户及其 UCUP 设备在线信息，供 AI Runtime 的 Device Care Graph 使用 */
+  user_info?: WebChatUserInfo;
   /** 稳定的会话标识，用于隔离 AI 对话、建议等不同上下文 */
   session_id?: string;
   stream?: boolean;
@@ -59,6 +75,8 @@ export interface ExecWebChatOptions {
   user?: string;
   /** 用户昵称，用于 AI 个性化交互 */
   user_nickname?: string;
+  /** 当前用户及其 UCUP 设备在线信息 */
+  user_info?: WebChatUserInfo;
   /** 稳定的会话标识；未提供时按用户回退到个人 AI 会话 */
   session_id?: string;
   stream?: boolean;
@@ -279,6 +297,7 @@ export async function execWebChat(options: ExecWebChatOptions): Promise<ExecWebC
     messages,
     user,
     user_nickname,
+    user_info,
     session_id,
     stream = false,
     timeout = AI_RUNTIME_TIMEOUT_SECONDS,
@@ -296,6 +315,7 @@ export async function execWebChat(options: ExecWebChatOptions): Promise<ExecWebC
     messages,
     user: stableUser,
     ...(user_nickname != null && user_nickname !== '' ? { user_nickname } : {}),
+    ...(user_info ? { user_info } : {}),
     session_id: session_id?.trim() || `ai-present:${stableUser}`,
     stream
   };

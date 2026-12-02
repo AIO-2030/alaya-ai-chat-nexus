@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { X, Download, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,22 @@ interface BeforeInstallPromptEvent extends Event {
 interface PWAInstallPromptProps {
   className?: string;
 }
+
+// Render outside page stacking contexts so navigation cannot cover the controls.
+const InstallPromptOverlay: React.FC<React.PropsWithChildren<PWAInstallPromptProps>> = ({ children, className = '' }) =>
+  createPortal(
+    <div
+      className={`fixed left-4 right-4 overflow-y-auto ${className}`}
+      style={{
+        zIndex: 'var(--z-tooltip, 1600)',
+        bottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+        maxHeight: 'calc(100dvh - max(1rem, env(safe-area-inset-bottom, 0px)) - max(1rem, env(safe-area-inset-top, 0px)))',
+      }}
+    >
+      {children}
+    </div>,
+    document.body,
+  );
 
 export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ className = '' }) => {
   const { t } = useTranslation();
@@ -117,21 +134,21 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ className = 
   }
 
   return (
-    <div className={`fixed bottom-4 left-4 right-4 z-50 ${className}`}>
-      <div className="bg-gradient-to-r from-purple-600 to-cyan-600 rounded-lg shadow-xl border border-white/20 backdrop-blur-sm">
+    <InstallPromptOverlay className={className}>
+      <div className="bg-gradient-to-r from-brand-400 to-brand-600 rounded-lg shadow-xl border border-border backdrop-blur-sm">
         <div className="p-4">
           <div className="flex items-start gap-3">
             <div className="flex-shrink-0">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <Smartphone className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 bg-secondary/80 rounded-lg flex items-center justify-center">
+                <Smartphone className="w-6 h-6 text-foreground" />
               </div>
             </div>
             
             <div className="flex-1 min-w-0">
-              <h3 className="text-white font-semibold text-sm mb-1">
+              <h3 className="text-foreground font-semibold text-sm mb-1">
                 {t('pwa.installTitle', 'Install Univoice')}
               </h3>
-              <p className="text-white/80 text-xs mb-3">
+              <p className="text-foreground/80 text-xs mb-3">
                 {t('pwa.installDescription', 'Add to your home screen for quick access and better experience')}
               </p>
               
@@ -139,7 +156,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ className = 
                 <Button
                   onClick={handleInstallClick}
                   size="sm"
-                  className="bg-white/20 hover:bg-white/30 text-white border-white/30 text-xs px-3 py-1"
+                  className="bg-secondary/80 hover:bg-secondary/90 text-foreground border-border text-xs px-3 py-1"
                 >
                   <Download className="w-3 h-3 mr-1" />
                   {t('pwa.installButton', 'Install')}
@@ -149,7 +166,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ className = 
                   onClick={handleDismiss}
                   variant="ghost"
                   size="sm"
-                  className="text-white/70 hover:text-white hover:bg-white/10 text-xs px-2 py-1"
+                  className="text-foreground/70 hover:text-foreground hover:bg-secondary/60 text-xs px-2 py-1"
                 >
                   <X className="w-3 h-3" />
                 </Button>
@@ -158,7 +175,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ className = 
           </div>
         </div>
       </div>
-    </div>
+    </InstallPromptOverlay>
   );
 };
 
@@ -180,33 +197,33 @@ export const IOSInstallInstructions: React.FC<{ className?: string }> = ({ class
   if (!showInstructions) return null;
 
   return (
-    <div className={`fixed bottom-4 left-4 right-4 z-50 ${className}`}>
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg shadow-xl border border-white/20 backdrop-blur-sm">
+    <InstallPromptOverlay className={className}>
+      <div className="bg-gradient-to-r from-brand-300 to-brand-600 rounded-lg shadow-xl border border-border backdrop-blur-sm">
         <div className="p-4">
           <div className="flex items-start gap-3">
             <div className="flex-shrink-0">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <Smartphone className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 bg-secondary/80 rounded-lg flex items-center justify-center">
+                <Smartphone className="w-6 h-6 text-foreground" />
               </div>
             </div>
             
             <div className="flex-1 min-w-0">
-              <h3 className="text-white font-semibold text-sm mb-1">
+              <h3 className="text-foreground font-semibold text-sm mb-1">
                 {t('pwa.iosInstallTitle', 'Install on iOS')}
               </h3>
-              <p className="text-white/80 text-xs mb-2">
+              <p className="text-foreground/80 text-xs mb-2">
                 {t('pwa.iosInstallDescription', 'Tap the Share button and select "Add to Home Screen"')}
               </p>
               
-              <div className="flex items-center gap-2 text-xs text-white/70">
+              <div className="flex items-center gap-2 text-xs text-foreground/70">
                 <span>1.</span>
                 <span>{t('pwa.iosStep1', 'Tap the Share button')}</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-white/70">
+              <div className="flex items-center gap-2 text-xs text-foreground/70">
                 <span>2.</span>
                 <span>{t('pwa.iosStep2', 'Scroll down and tap "Add to Home Screen"')}</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-white/70">
+              <div className="flex items-center gap-2 text-xs text-foreground/70">
                 <span>3.</span>
                 <span>{t('pwa.iosStep3', 'Tap "Add" to confirm')}</span>
               </div>
@@ -215,7 +232,7 @@ export const IOSInstallInstructions: React.FC<{ className?: string }> = ({ class
                 onClick={() => setShowInstructions(false)}
                 variant="ghost"
                 size="sm"
-                className="text-white/70 hover:text-white hover:bg-white/10 text-xs px-2 py-1 mt-2"
+                className="text-foreground/70 hover:text-foreground hover:bg-secondary/60 text-xs px-2 py-1 mt-2"
               >
                 <X className="w-3 h-3 mr-1" />
                 {t('common.dismiss', 'Dismiss')}
@@ -224,7 +241,7 @@ export const IOSInstallInstructions: React.FC<{ className?: string }> = ({ class
           </div>
         </div>
       </div>
-    </div>
+    </InstallPromptOverlay>
   );
 };
 

@@ -16,16 +16,16 @@ export const JSONViewer: React.FC<JSONViewerProps> = ({
   const isJsonRpc = data && data.jsonrpc === '2.0' && data.method;
 
   return (
-    <div className={`bg-gray-50 dark:bg-gray-900 rounded-lg p-4 ${className}`}>
+    <div className={`bg-secondary dark:bg-background rounded-lg p-4 ${className}`}>
       <div className="flex items-center justify-between mb-3">
-        <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <h4 className="text-sm font-medium text-foreground dark:text-muted-foreground">
           {isJsonRpc ? 'JSON-RPC Call' : 'Structured Data'}
         </h4>
         {isJsonRpc && onExecute && (
           <Button
             size="sm"
             onClick={() => onExecute(data.method, data.params)}
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-brand-100 hover:bg-brand-100"
           >
             Execute
           </Button>

@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useToast } from '../hooks/use-toast';
 import { AppHeader } from '../components/AppHeader';
-import { AppSidebar } from '../components/AppSidebar';
 import { PageLayout } from '../components/PageLayout';
 import { LoginScreen } from '../components/LoginScreen';
 import { RegisterScreen } from '../components/RegisterScreen';
@@ -923,7 +922,7 @@ const Gallery = () => {
     if (!item.gifResult) {
       return (
         <div className={`${styles.imageContainer}`}>
-          <div className="text-white/60 text-sm text-center p-4">
+          <div className="text-muted-foreground text-sm text-center p-4">
             <Palette className="h-8 w-8 mx-auto mb-2" />
             No Preview
           </div>
@@ -944,7 +943,7 @@ const Gallery = () => {
             const parent = target.parentElement;
             if (parent) {
               parent.innerHTML = `
-                <div class="text-white/60 text-sm text-center p-4">
+                <div class="text-muted-foreground text-sm text-center p-4">
                   <div class="text-4xl mb-2">🎨</div>
                   <div>Pixel Art Preview</div>
                 </div>
@@ -1003,7 +1002,7 @@ const Gallery = () => {
             const parent = target.parentElement;
             if (parent) {
               parent.innerHTML = `
-                <div class="text-white/60 text-sm text-center p-4">
+                <div class="text-muted-foreground text-sm text-center p-4">
                   <div class="text-4xl mb-2">🎬</div>
                   <div>GIF Preview</div>
                 </div>
@@ -1023,10 +1022,6 @@ const Gallery = () => {
         <AppHeader />
 
         <div className="flex h-[calc(100vh-65px)] w-full">
-          {/* Sidebar for desktop only */}
-          <div className="hidden lg:block">
-            <AppSidebar />
-          </div>
 
           {/* Main Content */}
           <div className="flex-1 min-w-0">
@@ -1053,7 +1048,7 @@ const Gallery = () => {
                     {/* Title */}
                     <div className="flex-1">
                       <h1 
-                        className={`text-lg sm:text-xl font-bold text-white ${styles.fontSmooth} ${styles.textOptimize} ${styles.systemFont}`}
+                        className={`text-lg sm:text-xl font-bold text-foreground ${styles.fontSmooth} ${styles.textOptimize} ${styles.systemFont}`}
                       >
                         {t('gallery.title')}
                       </h1>
@@ -1138,8 +1133,8 @@ const Gallery = () => {
                           <div className="grid grid-cols-2 gap-4">
                             {isProcessing && (
                               <div className="col-span-full text-center py-8">
-                                <div className="text-white/60 text-sm flex items-center justify-center gap-2">
-                                  <div className="w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
+                                <div className="text-muted-foreground text-sm flex items-center justify-center gap-2">
+                                  <div className="w-4 h-4 border-2 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
                                   {t('pixel.processing')}
                                 </div>
                               </div>
@@ -1154,13 +1149,13 @@ const Gallery = () => {
                                 </div>
                                 <div className="mt-3 space-y-2">
                                   <h3 
-                                    className={`text-white font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
+                                    className={`text-foreground font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
                                   >
                                     {item.title}
                                   </h3>
                                   <div className="flex items-center justify-between">
                                     <span 
-                                      className={`text-cyan-400 text-xs font-medium ${styles.fontSmooth}`}
+                                      className={`text-brand-600 text-xs font-medium ${styles.fontSmooth}`}
                                     >
                                       ❤️ {item.likes}
                                     </span>
@@ -1194,13 +1189,13 @@ const Gallery = () => {
                                 </div>
                                 <div className="mt-3 space-y-2">
                                   <h3 
-                                    className={`text-white font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
+                                    className={`text-foreground font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
                                   >
                                     {item.title}
                                   </h3>
                                   <div className="flex items-center justify-between">
                                     <span 
-                                      className={`text-cyan-400 text-xs font-medium ${styles.fontSmooth}`}
+                                      className={`text-brand-600 text-xs font-medium ${styles.fontSmooth}`}
                                     >
                                       ❤️ {item.likes}
                                     </span>
@@ -1214,7 +1209,7 @@ const Gallery = () => {
                                         Use
                                       </Button>
                                       <div 
-                                        className={`text-xs text-white/70 px-1 py-1 ${styles.buttonBase} rounded font-medium ${styles.fontSmooth}`}
+                                        className={`text-xs text-foreground/70 px-1 py-1 ${styles.buttonBase} rounded font-medium ${styles.fontSmooth}`}
                                       >
                                         {item.width}x{item.height}
                                       </div>
@@ -1235,14 +1230,14 @@ const Gallery = () => {
                           <div 
                             className={`${styles.emptyStateCard} rounded-lg p-6 max-w-md shadow-xl text-center ${styles.fontSmooth}`}
                           >
-                            <Palette className="h-12 w-12 mx-auto mb-4 text-cyan-400" />
+                            <Palette className="h-12 w-12 mx-auto mb-4 text-brand-600" />
                             <h3 
-                              className={`text-white font-semibold text-lg mb-2 ${styles.fontSmooth} ${styles.systemFont}`}
+                              className={`text-foreground font-semibold text-lg mb-2 ${styles.fontSmooth} ${styles.systemFont}`}
                             >
                               {t('auth.loginRequired')}
                             </h3>
                             <p 
-                              className={`text-white/80 text-sm mb-4 ${styles.fontSmooth} ${styles.systemFont}`}
+                              className={`text-foreground/80 text-sm mb-4 ${styles.fontSmooth} ${styles.systemFont}`}
                             >
                               {t('gallery.loginToViewCreations')}
                             </p>
@@ -1256,8 +1251,8 @@ const Gallery = () => {
                         </div>
                       ) : isLoadingUserCreations ? (
                         <div className="flex flex-col items-center justify-center h-full">
-                          <div className="text-white/60 text-sm flex items-center gap-2">
-                            <div className="w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
+                          <div className="text-muted-foreground text-sm flex items-center gap-2">
+                            <div className="w-4 h-4 border-2 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
                             {t('gallery.loadingCreations')}
                           </div>
                         </div>
@@ -1266,14 +1261,14 @@ const Gallery = () => {
                           <div 
                             className={`${styles.emptyStateCard} rounded-lg p-6 max-w-md shadow-xl ${styles.fontSmooth}`}
                           >
-                            <Palette className="h-12 w-12 mx-auto mb-4 text-cyan-400" />
+                            <Palette className="h-12 w-12 mx-auto mb-4 text-brand-600" />
                             <h3 
-                              className={`text-white font-semibold text-lg mb-2 ${styles.fontSmooth} ${styles.systemFont}`}
+                              className={`text-foreground font-semibold text-lg mb-2 ${styles.fontSmooth} ${styles.systemFont}`}
                             >
                               {t('gallery.noCreations')}
                             </h3>
                             <p 
-                              className={`text-white/80 text-sm mb-4 ${styles.fontSmooth} ${styles.systemFont}`}
+                              className={`text-foreground/80 text-sm mb-4 ${styles.fontSmooth} ${styles.systemFont}`}
                             >
                               {t('gallery.startCreating')}
                             </p>
@@ -1290,7 +1285,7 @@ const Gallery = () => {
                         <div>
                           {/* Total count indicator */}
                           {totalCreations > 0 && (
-                            <div className="mb-4 text-white/60 text-sm text-center">
+                            <div className="mb-4 text-muted-foreground text-sm text-center">
                               {t('gallery.totalCreations') || 'Total creations'}: {totalCreations}
                             </div>
                           )}
@@ -1306,14 +1301,14 @@ const Gallery = () => {
                                 </div>
                                 <div className="mt-3 space-y-2">
                                   <h3 
-                                    className={`text-white font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
+                                    className={`text-foreground font-semibold text-sm truncate ${styles.fontSmooth} ${styles.systemFont}`}
                                     title={item.title}
                                   >
                                     {item.title}
                                   </h3>
                                   {item.description && (
                                     <p 
-                                      className={`text-white/70 text-xs truncate ${styles.fontSmooth} ${styles.systemFont}`}
+                                      className={`text-foreground/70 text-xs truncate ${styles.fontSmooth} ${styles.systemFont}`}
                                       title={item.description}
                                     >
                                       {item.description}
@@ -1321,7 +1316,7 @@ const Gallery = () => {
                                   )}
                                   <div className="flex items-center justify-between">
                                     <span 
-                                      className={`text-cyan-400 text-xs font-medium ${styles.fontSmooth}`}
+                                      className={`text-brand-600 text-xs font-medium ${styles.fontSmooth}`}
                                     >
                                       ❤️ {item.likes}
                                     </span>
@@ -1344,7 +1339,7 @@ const Gallery = () => {
                                         title={t('gallery.delete')}
                                       >
                                         {deletingItemId === item.id ? (
-                                          <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                          <div className="w-3 h-3 border-2 border-border border-t-white rounded-full animate-spin"></div>
                                         ) : (
                                           <Trash2 className="h-3 w-3" />
                                         )}
@@ -1359,8 +1354,8 @@ const Gallery = () => {
                           {/* Loading More Indicator */}
                           {isLoadingMore && (
                             <div className="flex justify-center items-center py-6">
-                              <div className="text-white/60 text-sm flex items-center gap-2">
-                                <div className="w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
+                              <div className="text-muted-foreground text-sm flex items-center gap-2">
+                                <div className="w-4 h-4 border-2 border-brand-500/30 border-t-cyan-400 rounded-full animate-spin"></div>
                                 {t('gallery.loadingMore')}
                               </div>
                             </div>
@@ -1369,7 +1364,7 @@ const Gallery = () => {
                           {/* End of List Indicator */}
                           {!hasMoreCreations && userCreations.length > 0 && (
                             <div className="flex justify-center items-center py-6">
-                              <div className="text-white/40 text-sm">
+                              <div className="text-muted-foreground/70 text-sm">
                                 {t('gallery.allLoaded')} ({userCreations.length}/{totalCreations})
                               </div>
                             </div>

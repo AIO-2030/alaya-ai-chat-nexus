@@ -407,7 +407,7 @@ const createVisibleCopyButton = async (text: string): Promise<boolean> => {
     const copyBtn = document.createElement('button');
     copyBtn.textContent = 'Copy to Clipboard';
     copyBtn.style.cssText = `
-      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      background: linear-gradient(135deg, #6CB5D0, #59A3C2);
       color: white;
       border: none;
       border-radius: 8px;

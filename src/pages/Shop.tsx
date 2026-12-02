@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAuth } from '../lib/auth';
-import { AppSidebar } from '../components/AppSidebar';
 import { BottomNavigation } from '../components/BottomNavigation';
 import { AppHeader } from '../components/AppHeader';
 import { PageLayout } from '../components/PageLayout';
@@ -113,7 +112,7 @@ const Shop = () => {
       name: 'Timue',
       icon: '🛍️',
       description: 'Connect with Timue marketplace',
-      color: 'from-blue-500 to-cyan-500',
+      color: 'from-brand-300 to-brand-600',
       available: true
     },
     {
@@ -235,16 +234,16 @@ const Shop = () => {
             <line x1="25%" y1="25%" x2="75%" y2="75%" stroke="url(#gradient3)" strokeWidth="1" opacity="0.3"/>
             <defs>
               <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#8b5cf6" />
+                <stop offset="0%" stopColor="#6CB5D0" />
+                <stop offset="100%" stopColor="#59A3C2" />
               </linearGradient>
               <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#3b82f6" />
+                <stop offset="0%" stopColor="#59A3C2" />
+                <stop offset="100%" stopColor="#286786" />
               </linearGradient>
               <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#3b82f6" />
+                <stop offset="0%" stopColor="#6CB5D0" />
+                <stop offset="100%" stopColor="#286786" />
               </linearGradient>
             </defs>
           </svg>
@@ -254,11 +253,6 @@ const Shop = () => {
         <AppHeader />
 
         <div className={styles.layoutContainer}>
-          {/* Sidebar for desktop only */}
-          <div className={styles.sidebarContainer}>
-            <AppSidebar />
-          </div>
-
           {/* Main Content */}
           <div className={styles.mainContent}>
             {/* Shop Content */}
